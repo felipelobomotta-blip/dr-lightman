@@ -1,3 +1,5 @@
 * text=auto eol=lf
 *.cmd text eol=crlf
 reports/entrevista-v13.html -text -diff
+*.mp4 binary
+*.gif binary

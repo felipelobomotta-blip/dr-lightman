@@ -11,7 +11,7 @@ import webbrowser
 ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT / "src"))
 from lightman.interview_context import text_report
-from lightman.stream_hub import handle, hub
+from lightman.stream_hub import discard_rejected_body, handle, hub
 
 PAGES = {
     "/": "index.html",
@@ -70,6 +70,7 @@ class Handler(BaseHTTPRequestHandler):
             or self.headers.get("Origin") != "http://" + self.headers["Host"]
             or self.headers.get_content_type() != "application/json"
         ):
+            discard_rejected_body(self, 131072)
             return self._send_json({}, 403)
         try:
             size = int(self.headers["Content-Length"] or 0)

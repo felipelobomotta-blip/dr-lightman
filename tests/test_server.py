@@ -64,6 +64,16 @@ class Loopback(unittest.TestCase):
         )
         self.assertIsNone(hub.proc)
 
+    def test_cross_site_errors_reach_the_client(self):
+        for _ in range(12):
+            for endpoint in ("/api/realtime", "/api/studio/compare"):
+                status, _, body = self.send(
+                    endpoint, {"op": "state"}, "https://example.org"
+                )
+                self.assertEqual(status, 403)
+                self.assertIsInstance(json.loads(body), dict)
+        self.assertIsNone(hub.proc)
+
     def test_comparisons(self):
         for who, place, expected in [
             (1, "no galpão", 1),

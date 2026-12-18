@@ -1,6 +1,14 @@
-# Lightman Studio · Revisão de entrevistas
+# Lightman Studio
 
-[English](README.md) · [Resultados e método](docs/evaluation.md) · [Privacidade](SECURITY.md)
+**Encontre o trecho e ouça o contexto.** O Lightman sincroniza a fala, os movimentos do rosto e a gravação original. A análise roda na CPU do seu computador.
+
+[English](README.md) · [Método e resultados](docs/evaluation.md) · [Privacidade](SECURITY.md) · [MIT](LICENSE)
+
+[![Prévia da entrevista com a curva da voz, pontos faciais e transcrição em português.](docs/live-preview.gif)](https://raw.githubusercontent.com/felipelobomotta-blip/lightman-studio/main/docs/lightman-live.mp4)
+
+**[▶ Assistir com áudio · 34 segundos](https://raw.githubusercontent.com/felipelobomotta-blip/lightman-studio/main/docs/lightman-live.mp4)** &nbsp; · &nbsp; **[Baixar o projeto](https://github.com/felipelobomotta-blip/lightman-studio/archive/refs/heads/main.zip)**
+
+O vídeo mostra os dados de uma execução real com a entrevista pública em velocidade normal. As legendas dentro da imagem são do vídeo original. A transcrição automática aparece abaixo, com o atraso e os erros da execução. [Bastidores da demonstração](docs/demo.md)
 
 ## Comece pelo exemplo
 
@@ -23,3 +31,7 @@ O Whisper Small com a nova segmentação caiu de 2.156 para 818 edições em 2.6
 As regras eliminaram sete alertas em 28 exemplos fictícios sem divergência comparável e conservaram as 12 diferenças esperadas. Essa amostra serviu ao desenvolvimento. Não mede falsos positivos em pessoas reais. Nenhum resultado permite concluir mentira, intenção, culpa, emoção interna ou diagnóstico.
 
 O vídeo e os sinais ficam na máquina. As exportações podem conter texto sensível, medições e notas. Proteja esses arquivos. Se o Windows bloquear o acesso, confira as permissões para aplicativos de área de trabalho e se outro programa está usando a câmera. Se faltar algum modelo, execute o instalador novamente. Um arquivo alterado exige conferência antes de ser substituído.
+
+## Licença e créditos
+
+Código original de [Felipe Lobo](https://github.com/felipelobomotta-blip) sob a [licença MIT](LICENSE). Entrevista de Gustavo Alves Machado com Ana Beatriz Tuma. O trecho adaptado, a forma de onda, o GIF e o vídeo de demonstração usam a licença [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). [Fontes, alterações e termos dos modelos](THIRD_PARTY.md)

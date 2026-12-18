@@ -26,3 +26,4 @@ Thumbs.db
 
 /local-*.json
 .ruff_cache/
+!/docs/lightman-live.mp4

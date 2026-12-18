@@ -187,6 +187,18 @@ hub = Hub()
 atexit.register(hub.close)
 
 
+def discard_rejected_body(handler, limit):
+    # On Windows an unread POST can reset the socket before the client gets 403.
+    # Consume only a small, explicitly sized payload, without parsing or acting on it.
+    try:
+        size = int(handler.headers.get("Content-Length", 0))
+        if 0 < size <= limit and not handler.headers.get("Transfer-Encoding"):
+            handler.connection.settimeout(1)
+            handler.rfile.read(size)
+    except (ValueError, OSError):
+        pass
+
+
 def handle(handler):
     headers = handler.headers
     host = headers.get("Host", "")
@@ -202,6 +214,7 @@ def handle(handler):
         or headers.get_content_type() != "application/json"
         or headers.get("X-Lightman") != "live"
     ):
+        discard_rejected_body(handler, 2048)
         handler._send_json(dict(error="Use o painel local do Lightman."), 403)
         return
     try:

@@ -1,10 +1,10 @@
 # Scope and credits
 
-The original project code has no redistribution license selected yet. Keep this candidate local pending the owner's decision. Independent terms apply to third-party components.
+Original Lightman Studio code is released under the [MIT License](LICENSE) by Felipe Lobo. Independent terms apply to third-party components.
 
 ## Media included
 
-[Uma conversa sobre ética na pesquisa e no jornalismo científico](https://commons.wikimedia.org/wiki/File%3AUma_conversa_sobre_%C3%A9tica_na_pesquisa_e_no_jornalismo_cient%C3%ADfico_-_Entrevista_com_Dra._Ana_Beatriz_Tuma.webm), Gustavo Alves Machado with Ana Beatriz Tuma. The 01:00–01:30 excerpt, conversion to 25 fps, annotations and derived waveform are under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). The viewer documents corrections and displays the original transcription. No endorsement is implied.
+[Uma conversa sobre ética na pesquisa e no jornalismo científico](https://commons.wikimedia.org/wiki/File%3AUma_conversa_sobre_%C3%A9tica_na_pesquisa_e_no_jornalismo_cient%C3%ADfico_-_Entrevista_com_Dra._Ana_Beatriz_Tuma.webm), Gustavo Alves Machado with Ana Beatriz Tuma. The 01:00–01:30 excerpt, conversion to 25 fps, annotations, derived waveform, [demo film](docs/lightman-live.mp4) and [animated preview](docs/live-preview.gif) are under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). The viewer documents corrections and displays the original transcription. The film adds face and voice overlays, an automatic transcript, audio fades and credits. The preview is an excerpt of that film. No endorsement is implied.
 
 ## Code and weights
 
