@@ -26,7 +26,9 @@ class Handler(BaseHTTPRequestHandler):
 
     def respond(self, body, typ, status):
         self.send_response(status)
-        self.send_header("Content-Type", typ + "; charset=utf-8")
+        self.send_header(
+            "Content-Type", typ if typ == "video/mp4" else typ + "; charset=utf-8"
+        )
         self.send_header("Content-Length", str(len(body)))
         self.send_header("Cache-Control", "no-store")
         self.send_header("Referrer-Policy", "no-referrer")
@@ -56,6 +58,10 @@ class Handler(BaseHTTPRequestHandler):
         path = urlsplit(self.path).path
         if not self.local():
             return self._send_html("Local access only", 403)
+        if path == "/docs/lightman-live.mp4":
+            return self.respond(
+                (ROOT / "docs/lightman-live.mp4").read_bytes(), "video/mp4", 200
+            )
         if path not in PAGES:
             return self._send_html("Not found", 404)
         self.respond((ROOT / PAGES[path]).read_bytes(), "text/html", 200)

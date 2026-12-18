@@ -6,13 +6,13 @@
 
 [![Six seconds from the live replay. Eye and lip landmarks follow the speaker while the pitch curve, review markers and Portuguese transcript update.](docs/live-preview.gif)](https://raw.githubusercontent.com/felipelobomotta-blip/lightman-studio/main/docs/lightman-live.mp4)
 
-**[▶ Watch with sound · 34 seconds](https://raw.githubusercontent.com/felipelobomotta-blip/lightman-studio/main/docs/lightman-live.mp4)** &nbsp; · &nbsp; **[Download the offline demo](https://github.com/felipelobomotta-blip/lightman-studio/archive/refs/heads/main.zip)** &nbsp; · &nbsp; [Video credits](THIRD_PARTY.md)
+**[▶ Full video with sound · 34 s · MP4](https://raw.githubusercontent.com/felipelobomotta-blip/lightman-studio/main/docs/lightman-live.mp4)** &nbsp; · &nbsp; **[Download the offline demo](https://github.com/felipelobomotta-blip/lightman-studio/archive/refs/heads/main.zip)** &nbsp; · &nbsp; [Video credits](THIRD_PARTY.md)
 
 The film visualizes a real run on a public interview at 1× speed. The presenter’s original captions are inside the video. The text below it is the model’s output, shown when it arrived. [How the demo was recorded](docs/demo.md)
 
 ## Try it before installing anything
 
-Download the ZIP, extract it and open **`index.html`**. The interactive example works offline without a camera, microphone or account.
+Download the ZIP, extract it and open **`index.html`**. Choose **Watch the live demo with sound** to play the film in your browser. The interactive example works offline without a camera, microphone or account.
 
 | Try this | What to look for |
 | --- | --- |

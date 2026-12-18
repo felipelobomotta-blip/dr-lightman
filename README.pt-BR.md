@@ -6,13 +6,13 @@
 
 [![Prévia da entrevista com a curva da voz, pontos faciais e transcrição em português.](docs/live-preview.gif)](https://raw.githubusercontent.com/felipelobomotta-blip/lightman-studio/main/docs/lightman-live.mp4)
 
-**[▶ Assistir com áudio · 34 segundos](https://raw.githubusercontent.com/felipelobomotta-blip/lightman-studio/main/docs/lightman-live.mp4)** &nbsp; · &nbsp; **[Baixar o projeto](https://github.com/felipelobomotta-blip/lightman-studio/archive/refs/heads/main.zip)**
+**[▶ Vídeo com áudio · 34 s · MP4](https://raw.githubusercontent.com/felipelobomotta-blip/lightman-studio/main/docs/lightman-live.mp4)** &nbsp; · &nbsp; **[Baixar o projeto](https://github.com/felipelobomotta-blip/lightman-studio/archive/refs/heads/main.zip)**
 
 O vídeo mostra os dados de uma execução real com a entrevista pública em velocidade normal. As legendas dentro da imagem são do vídeo original. A transcrição automática aparece abaixo, com o atraso e os erros da execução. [Bastidores da demonstração](docs/demo.md)
 
 ## Comece pelo exemplo
 
-Extraia o ZIP e abra [index.html](index.html) no navegador. Escolha **Inclinação**, aos 7,96 s. Use **Rever a 0,5×** e **Ouvir contexto**. Na página inicial, alterne entre **Mesma entrega**, **Outra pessoa** e **Outro destino**. O horário continua diferente. A interpretação depende de quem respondeu e de qual episódio está em discussão.
+Extraia o ZIP e abra [index.html](index.html) no navegador. Abra **Assistir à demonstração com áudio** para ver o vídeo completo. Para explorar um quadro, escolha **Inclinação**, aos 7,96 s. Use **Rever a 0,5×** e **Ouvir contexto**. Na página inicial, alterne entre **Mesma entrega**, **Outra pessoa** e **Outro destino**. O horário continua diferente. A interpretação depende de quem respondeu e de qual episódio está em discussão.
 
 O vídeo é uma entrevista pública. O exemplo dos horários é fictício. A versão em arquivo usa resultados pré-calculados. Para executar a comparação pelo servidor local, use `python start.py`.
 

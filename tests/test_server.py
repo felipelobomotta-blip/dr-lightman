@@ -58,6 +58,14 @@ class Loopback(unittest.TestCase):
         ):
             self.assertEqual(self.send(path)[0], 404)
 
+    def test_public_film_only(self):
+        status, headers, body = self.send("/docs/lightman-live.mp4")
+        self.assertEqual(status, 200)
+        self.assertEqual(headers["Content-Type"], "video/mp4")
+        self.assertEqual(body[4:8], b"ftyp")
+        self.assertEqual(self.send("/docs/other.mp4")[0], 404)
+        self.assertIsNone(hub.proc)
+
     def test_cross_site_start_blocked(self):
         self.assertEqual(
             self.send("/api/realtime", {"op": "start"}, "https://example.org")[0], 403

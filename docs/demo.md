@@ -1,6 +1,6 @@
 # Inside the 34-second demo
 
-[Play the MP4](https://raw.githubusercontent.com/felipelobomotta-blip/lightman-studio/main/docs/lightman-live.mp4) · [Download the project](https://github.com/felipelobomotta-blip/lightman-studio/archive/refs/heads/main.zip) · [Credits](../THIRD_PARTY.md)
+[Download the MP4](https://raw.githubusercontent.com/felipelobomotta-blip/lightman-studio/main/docs/lightman-live.mp4) · [Download the project](https://github.com/felipelobomotta-blip/lightman-studio/archive/refs/heads/main.zip) · [Credits](../THIRD_PARTY.md)
 
 The first 30 seconds follow an interview at normal speed. The final four seconds show credits. This is an English presentation of the live engine's output. The browser studio itself is in Portuguese.
 

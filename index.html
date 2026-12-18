@@ -22,11 +22,17 @@ mark{background:transparent;color:#ffcf80;font-weight:660}#out{font-size:16px;ma
 footer{margin-top:28px;padding-top:20px;border-top:1px solid var(--rule);color:var(--dim);font-size:13px}footer a{color:var(--mint);text-decoration:underline}
 small{display:block;margin-top:14px;color:var(--dim)}[hidden]{display:none!important}
 @media(max-width:660px){.moments,.quotes{grid-template-columns:1fr}.hero{padding:30px 0 22px}.moments a{display:flex;gap:12px;align-items:center;flex-wrap:wrap;padding:12px}.num{margin-left:auto}.track svg{height:76px}nav{gap:6px}.brand{font-size:19px}.tabs button{font-size:13px;padding:8px}.hero p{font-size:16px}}
+.film{margin-bottom:22px;overflow:hidden;background:#10232f;border:1px solid #315061;border-radius:14px}
+.film summary{cursor:pointer;padding:16px 21px;color:var(--mint);font-weight:600}.film video{background:#081219;width:100%;aspect-ratio:16/9;display:block}
+.film small{margin:14px 21px 19px}
 </style></head><body><main>
 <header><div class="brand"><svg width="34" height="34" viewBox="0 0 36 36"><rect width="36" height="36" rx="10" fill="#84edca"/><path d="M7 16v4m5-10v16m6-20v24m6-18v12m5-9v6" stroke="#12323b" stroke-width="2.7" stroke-linecap="round"/></svg>Lightman <b>Studio</b></div><nav><button id="lang">Português</button><a class="btn" id="live" href="/live" data-pt="Abrir câmera e voz ↗">Open live studio ↗</a></nav></header>
 <div class="hero"><div class="eyebrow" data-pt="Revisão de entrevistas  /  Processamento local">Interview review &nbsp;/&nbsp; On device</div>
 <h1 data-pt="Do detalhe ao contexto.">Hear it. See it. Check it.</h1>
 <p data-pt="Escolha um instante para ouvir a fala, conferir o movimento e voltar ao contexto. Explore o exemplo sem ativar a câmera ou o microfone.">Jump from a change in voice to the exact frame. Hear the surrounding words and inspect the movement. This demo needs no camera or microphone.</p></div>
+<details class="film" id="film"><summary data-pt="Assistir à demonstração com áudio · 34 s">Watch the live demo with sound · 34 s</summary>
+<video id="movie" controls playsinline preload="none" src="docs/lightman-live.mp4" aria-label="Lightman Studio · 34 s"></video>
+<small data-pt="Entrevista pública processada a 1×. O texto de baixo é do Whisper e aparece com o atraso da execução.">Public interview processed at 1×. The text at the bottom is the Whisper output, shown with its original delay.</small></details>
 <section class="board"><div class="row"><div><span class="count" data-pt="Entrevista pública · Português · 30 s">Public interview · Portuguese · 30 s</span><h2 data-pt="Três momentos para conferir">Three moments to review</h2></div>
 <a class="cta" href="reports/entrevista-v13.html#voice" data-pt="▶  Abrir no vídeo">▶ &nbsp; Open in video</a></div>
 <div class="track"><svg viewBox="0 0 1000 116" preserveAspectRatio="none" aria-hidden="true" id="wave"></svg>
@@ -47,6 +53,7 @@ const peaks=[57, 52, 60, 39, 12, 76, 32, 61, 44, 65, 10, 51, 40, 26, 4, 11, 21, 
 const $=id=>document.getElementById(id),local=location.protocol==='http:'&&['127.0.0.1','localhost'].includes(location.hostname);
 $('wave').innerHTML=peaks.map((n,i)=>'<path stroke="#78dac0" opacity=".8" stroke-width="2.4" d="M'+i*1000/peaks.length+' '+(58-n*.52)+'v'+Math.max(n*1.04,2)+'"/>').join('')+[7.28,7.96,19.52].map(t=>'<path stroke="#ffd291" stroke-width="2" d="M'+t/30*1000+' 0v115"/>').join('');
 $('live').hidden=!local;$('setup').hidden=local;
+$('film').addEventListener('toggle',()=>{if(!$('film').open)$('movie').pause()});
 const labels=[...document.querySelectorAll('[data-pt]')];for(const el of labels)el.dataset.en=el.textContent;
 let pt=navigator.language.startsWith('pt'),mode=0,epoch=0;
 async function render(){
