@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ao vivo · Lightman Studio</title>
+<style>
+:root{color-scheme:dark;--base:#081119;--panel:#111e2a;--rule:#293c4c;--ink:#f2f6fb;--sub:#a4b6c8;--mint:#85edcb;--gold:#ffcd90;--violet:#cab8ff}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:radial-gradient(ellipse at 12% 0,#132c34,transparent 50%),var(--base);font:15px/1.5 "Segoe UI",system-ui,sans-serif;min-height:100vh}
+main{max-width:1460px;margin:auto;padding:16px 4vw 28px}header,.bar,.row,.group,.setup,.stack{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header,.bar{justify-content:space-between}header{padding-bottom:15px;border-bottom:1px solid var(--rule)}.brand{font-size:18px;font-weight:650}.brand span{font-weight:400;color:var(--sub)}.brand svg{vertical-align:middle;margin-right:10px}
+a{color:var(--mint);text-decoration:none}button,select{background:#1a2c3c;color:var(--ink);border:1px solid #34495d;border-radius:9px;font:600 14px/1.25 "Segoe UI",sans-serif;cursor:pointer;padding:10px 14px;min-height:40px;max-width:100%}button:hover,select:hover{border-color:var(--mint)}button:focus-visible,select:focus-visible{outline:2px solid var(--mint);outline-offset:3px}button:disabled{opacity:.5;cursor:default}
+.primary{background:var(--mint);color:#072820;border-color:transparent;font-weight:700}.danger{background:#42252b;border-color:#78454e;color:#ffc6c6}
+h1,h2,p,h3{margin:0}h1{font-size:clamp(25px,3.2vw,38px);letter-spacing:-1px;font-weight:640}h2{font-size:17px;font-weight:600}small,.hint,footer{color:var(--sub);font-size:13px}.k,.pill,.time{font:600 12px/1.5 Consolas,monospace;letter-spacing:1.1px;text-transform:uppercase;color:var(--mint)}.pill{border:1px solid #374b59;padding:5px 11px;border-radius:7px;letter-spacing:.65px;background:#10212a}.pill.on{color:#9dfce2;background:#143833;border-color:#286052}.time{color:#c0d2e3;font-size:14px}
+.title{margin:18px 0 14px}.setup{gap:12px;align-items:flex-end;margin:12px 0}.setup label{display:grid;gap:4px;color:var(--sub);font-size:12px}.setup select{padding:9px 10px;font-weight:450}.mic{min-width:160px;flex:1}.mic select{width:100%;min-width:0;text-overflow:ellipsis}.setup .group{margin-left:auto}
+#notice{font-size:14px;color:var(--gold);margin:9px 0}#notice:empty{display:none}.stage{display:grid;grid-template-columns:minmax(0,1.85fr) minmax(310px,1fr);gap:16px;margin:14px 0}.panel{background:var(--panel);border:1px solid var(--rule);border-radius:15px;min-width:0;overflow:hidden}.view{position:relative;background:#060d14;display:grid;place-items:center;min-height:350px}.view canvas{width:100%;display:block;max-height:55vh;object-fit:contain}.placeholder{position:absolute;text-align:center;max-width:400px;padding:20px}.placeholder p{color:var(--sub);margin:9px auto}.placeholder svg{width:76px;stroke:var(--mint);margin-bottom:10px}.float{position:absolute;inset:13px 15px auto;display:flex;gap:7px;justify-content:space-between;align-items:start}.float .pill{background:#07141ddd}.small{font-size:12px;padding:6px 10px;min-height:30px}#caption{position:absolute;bottom:15px;left:6%;width:88%;text-align:center;line-height:1.4;padding:6px 9px;border-radius:6px;background:#04101cce;font-size:16px}#caption:empty{display:none}
+.data{padding:18px;display:flex;flex-direction:column;gap:11px}.number{font-size:34px;letter-spacing:-1px;font-weight:650;line-height:1.2;font-variant-numeric:tabular-nums}.metrics{display:flex;align-items:center;gap:14px}.metrics b,.metrics small{display:block}.metrics b{color:var(--mint)}
+#plot{width:100%;height:63px;display:block}.meter{border-radius:4px;background:#26394b;overflow:hidden;height:5px}#level{background:var(--mint);width:0;height:100%}.detail{display:grid;grid-template-columns:1fr 1fr;gap:10px}.detail canvas{background:#09141d;width:100%;aspect-ratio:2.6;display:block;border-radius:6px;margin-bottom:3px}.signal{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;padding-top:10px;border-top:1px solid var(--rule)}.signal b{display:block;font-size:15px}.tagline{font-size:12px;color:var(--sub)}
+.pad{padding:16px 18px}.items{max-height:230px;overflow:auto;scrollbar-color:#365269 transparent;min-height:100px;margin-top:10px}.item{padding:10px 0;border-top:1px solid var(--rule);display:flex;gap:12px;align-items:baseline;overflow-wrap:anywhere}.item time{font:13px Consolas,monospace;flex:none;color:var(--mint)}.item span{flex:1}.item strong{font-size:14px;font-weight:500;color:var(--gold)}.section{display:grid;grid-template-columns:1.3fr 1fr;gap:16px}.muted{color:var(--sub);font-size:13px;padding:8px 0}.subrow{font-size:13px;color:var(--sub);margin:8px 0}footer{margin:17px 0}details{margin-top:10px}summary{cursor:pointer;color:#cde2f2}summary+p{margin-top:8px}.group button{white-space:nowrap}
+[hidden]{display:none!important}@media(max-width:960px){.stage,.section{grid-template-columns:1fr}.detail canvas{max-height:100px}.setup .group{margin-left:0}.view{min-height:300px}#plot{height:80px}}@media(max-width:620px){main{padding:14px}.setup label,.setup .mic{min-width:0;width:100%;flex:1 1 100%}.view{min-height:250px}.float{inset:9px 8px auto}.float .pill{font-size:10px}.setup .group{width:100%}.setup .group button{flex:1}.brand{font-size:16px}.group button{white-space:normal}.placeholder svg{width:52px}.placeholder{padding:14px}#caption{font-size:13px}.data{padding:13px}.bar{gap:7px}}
+.item select{font-size:12px;padding:6px;max-width:130px}#checks:not(:empty){margin-top:12px;padding:12px 14px;border:1px solid #475542;border-radius:12px;color:#ffe5ad;font-size:14px;white-space:pre-line}#checks p+p{margin-top:10px}
+</style></head><body><main>
+<header><a class="brand" href="/"><svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#80ebcb"/><path d="M7 16v4m5-10v16m6-20v24m6-18v12m5-9v6" stroke="#12323b" stroke-width="2.7" stroke-linecap="round"/></svg>Lightman <span>Studio</span></a><div class="row"><span class="pill" id="phase">● Em espera</span><a href="/">Voltar ao painel</a></div></header>
+<div class="bar title"><div><div class="k">SINCRONIA &nbsp; / &nbsp; AO VIVO</div><h1>Webcam e microfone</h1></div><div class="row"><span id="clock" class="time">00:00</span><span class="pill" id="fps">— FPS</span></div></div>
+<div id="setup" class="setup"><label>Câmera<select id="camera" aria-label="Câmera"></select></label><label class="mic">Microfone<select id="mic" aria-label="Microfone"><option value="">Padrão do Windows</option></select></label><label>Transcrição em português<select id="model"><option value="small">Small · recomendado</option></select></label>
+<div class="group"><button class="primary" id="start">● &nbsp; Iniciar captura</button><button id="demo">Testar sem câmera</button></div></div>
+<div id="actions" class="bar" hidden><div class="row"><button id="stop" class="danger">Parar e descartar</button><button class="primary" id="review" disabled>Parar e revisar até 45 s</button></div><button id="reset">Recalibrar rosto e voz</button></div>
+<div class="subrow" id="info">Use com autorização de todos. A captura começa ao clicar em Iniciar e mantém até 45 s de mídia na memória deste computador.</div>
+<p role="status" id="notice"></p>
+<div class="stage"><section class="panel view">
+<canvas id="screen" width="640" height="420" aria-label="Imagem da webcam com medições"></canvas>
+<div id="empty" class="placeholder"><svg viewBox="0 0 86 64" fill="none" stroke-width="2.4"><rect x="7" y="10" width="51" height="43" rx="10"/><path d="m58 25 19-11v35L58 38Z"/><circle cx="32" cy="32" r="10"/></svg><h2 id="ready">Câmera e microfone desligados</h2><p id="tip">Para explorar o painel primeiro, use o trecho público em “Testar sem câmera”.</p></div>
+<div class="float" id="tools" hidden><span id="face" class="pill"></span><div class="row"><button id="zoom" class="small">Ampliar rosto</button><button id="marks" class="small" aria-pressed="true">Ocultar pontos</button></div></div>
+<div id="caption"></div></section>
+<section class="panel data"><div class="bar"><b class="k">Frequência da voz</b><small id="micState">Aguardando áudio</small></div>
+<div class="metrics"><span class="number" id="hz">— Hz</span><div><b id="delta">Sem referência</b><small id="median">Mediana da sessão</small></div></div>
+<canvas id="plot" width="600" height="120" aria-label="Frequência dos últimos 12 segundos"></canvas>
+<div class="bar"><small>Nível do microfone</small><span id="db" class="time">— dBFS</span></div><div class="meter"><div id="level"></div></div>
+<div class="bar"><b class="k">Detalhes do rosto</b><small id="av">TalkNet em espera</small></div>
+<div class="detail"><div><canvas width="312" height="120" id="eyes"></canvas><small id="angle">Inclinação —</small></div><div><canvas width="312" height="120" id="lips"></canvas><small id="gap">Abertura —</small></div></div>
+<small id="visualRef">Referência visual em espera</small><div class="signal"><div><small>Pálpebras</small><b id="blink">—</b></div><div><small>Sobrancelhas</small><b id="brow">—</b></div><div><small>Cantos da boca</small><b id="smile">—</b></div></div>
+</section></div>
+<div class="section">
+<section class="panel pad"><div class="bar"><h2>Transcrição</h2><div><span class="k" id="asr">PT-BR</span><small id="suppressed"></small></div></div><div class="items" id="speech"></div><small>A fala aparece após uma pausa ou em até nove segundos de áudio, mais o tempo de transcrição. Marque as respostas da mesma pessoa com o mesmo número para comparar versões. Use 3 para quem pergunta. Falas em amarelo exigem conferência do áudio na revisão.</small><div id="checks" aria-live="polite"></div></section>
+<section class="panel pad"><div class="bar"><h2>Momentos para rever</h2><small id="quality">Nesta sessão</small></div><div class="items" id="events"></div><small>Os horários são relativos ao início da captura. A revisão cobre a janela mais recente.</small></section>
+</div>
+<footer>As medições descrevem o áudio e os movimentos observados. Não comprovam mentira, intenção, emoção interna ou diagnóstico.
+<details><summary>Como ler os sinais e encerrar com segurança</summary>
+<p>A referência vocal usa as primeiras 50 amostras com tom estimável. O rosto usa a mediana de 40 amostras espaçadas, com ajuste pela variação observada. Os marcadores de ângulo e abertura ao vivo exigem três quadros seguidos. Na revisão, os destaques gerais indicam extremos do trecho. Se houver troca de pessoa, recalibre após a troca. A linha dos olhos indica a inclinação na imagem. A abertura dos lábios é relativa à distância entre os olhos. Os coeficientes de fechamento das pálpebras, elevação das sobrancelhas e elevação dos cantos da boca variam de 0 a 1. Ombros visíveis aparecem com pontos lilás. A análise facial exige um único rosto utilizável. Os destaques em milissegundos indicam uma subida e um retorno do coeficiente em dois ou mais quadros, entre 60 e 500 ms. São regras experimentais. Piscadas, fala e mudanças de posição também podem gerar destaques.</p>
+<p>O TalkNet procura sincronia em blocos de aproximadamente 1,5 s. Baixa taxa de quadros, som ambiente e falas simultâneas podem afetar os sinais. Os modelos carregam em etapas. A transcrição usa o Whisper local. A revisão agrupa vozes de forma aproximada e permite corrigir as falas, definir papéis, comparar versões e ouvir trechos em câmera lenta.</p>
+<p>“Parar e descartar” apaga a sessão em memória. “Parar e revisar” desliga os dispositivos e monta o trecho nesta aba. O aplicativo não cria um arquivo da gravação. Uma revisão exportada contém informações sensíveis. Ao fechar esta página ou perder contato por 12 segundos, o processo de captura é encerrado.</p>
+</details><p id="credit" hidden>Ensaio com a entrevista pública de Gustavo Alves Machado com Ana Beatriz Tuma. Trecho de 01:00 a 01:30, conversão a 25 fps e anotações sob <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noreferrer">CC BY-SA 4.0</a>. <a href="/reports/entrevista-v13.html" target="_blank">Créditos e análise</a>.</p></footer>
+</main><script>
+'use strict';
+const $=id=>document.getElementById(id),text=(id,s)=>$(id).textContent=s;
+let key='',epoch=0,show=true,zoom=false,last=-1,busy=false,stopping=false,first=false;
+const fmt=ms=>[Math.floor(ms/60000),Math.floor(ms/1000)%60].map(v=>String(v).padStart(2,'0')).join(':');
+const dec=(v,n=1)=>v==null?'—':v.toFixed(n).replace('.',',');
+async function api(op,extra={},session=key){
+ const response=await fetch('/api/realtime',{method:'POST',cache:'no-store',keepalive:op==='stop',
+  headers:{'Content-Type':'application/json','X-Lightman':'live'},body:JSON.stringify({op,key:session,...extra})});
+ if(op==='review'&&response.ok&&response.headers.get('content-type').includes('text/html'))return response.text();
+ const d=await response.json();if(!response.ok||d.error&&op!=='state')throw Error(d.error||'Falha na conexão local.');return d
+}
+for(let i=0;i<10;i++)$('camera').add(new Option(i?'Câmera '+i:'0 · Principal',String(i)));
+api('devices').then(r=>{for(const m of r.mics)$('mic').add(new Option(m.name+' · '+m.api,String(m.id)))}).catch(()=>{});
+function clear(c){c.getContext('2d').clearRect(0,0,c.width,c.height)}
+let speech=[],comparison=0;
+const assignments=new Map(),turnId=t=>t.start_ms+'-'+t.end_ms;
+async function compareLive(){
+ const stamp=++comparison,box=$('checks');
+ box.replaceChildren();
+ const roles=[...assignments.values()];
+ if(!roles.length)return;
+ if(!['R:1','R:2'].some(v=>roles.filter(r=>v===r).length>=2)){
+  box.textContent='Marque outra resposta da mesma pessoa para comparar.';return
+ }
+ const text=speech.map(t=>[(t.start_ms/1000).toFixed(3),(t.end_ms/1000).toFixed(3),assignments.get(turnId(t))||'?',t.text.replace(/[\r\n]/g,' ')].join(' | ')).join('\n');
+ try{
+  const response=await fetch('/api/studio/compare',{method:'POST',cache:'no-store',headers:{'Content-Type':'application/json'},body:JSON.stringify({text})});
+  const result=await response.json();if(stamp!==comparison)return;
+  if(!response.ok)throw Error();
+  if(!result.pairs.length)box.textContent='Nenhuma diferença encontrada pelas regras locais. Confira a transcrição.';
+  for(const pair of result.pairs.slice(-3)){
+   const line=document.createElement('p');
+   line.textContent=fmt(pair.claim_a_ms)+' e '+fmt(pair.claim_b_ms)+' · '+pair.explanation+'\n'+pair.follow_up;
+   box.append(line)
+  }
+ }catch(e){if(stamp===comparison)box.textContent='Comparação indisponível. Confira os trechos na revisão.'}
+}
+
+function rows(id,items,empty){
+ const box=$(id),signature=JSON.stringify(items);if(box.dataset.view===signature)return;box.dataset.view=signature;box.replaceChildren();
+ if(id==='speech'){
+  speech=items;
+  const keep=new Set(items.map(turnId));
+  for(const id of assignments.keys())if(!keep.has(id))assignments.delete(id);
+  compareLive()
+ }
+ if(!items.length){const p=document.createElement('p');p.className='muted';p.textContent=empty;box.append(p);return}
+ for(const item of items.slice(id==='speech'?-24:-12).reverse()){
+  const row=document.createElement('div'),time=document.createElement('time'),label=document.createElement('span');
+  row.className='item';time.textContent=fmt(item.at??item.start_ms);label.textContent=item.label||item.text;row.append(time,label);
+  if(id==='speech'){
+   const id=turnId(item),sel=document.createElement('select');
+   sel.setAttribute('aria-label','Papel da fala em '+fmt(item.start_ms));
+   for(const [v,l] of [['?','A conferir'],['R:1','1 · Responde'],['R:2','2 · Responde'],['P','3 · Pergunta']])sel.add(new Option(l,v));
+   if(item.uncertain){
+    sel.disabled=true;sel.options[0].text='Rever áudio';
+    label.style.color='#ffd698';label.title='Ouça e confira este trecho na revisão antes de comparar.'
+   }
+   sel.value=assignments.get(id)||'?';
+   sel.onchange=()=>{if(sel.value==='?')assignments.delete(id);else assignments.set(id,sel.value);compareLive()};
+   row.append(sel)
+  }
+  if(item.value){const b=document.createElement('strong');b.textContent=item.value;row.append(b)}
+  box.append(row)
+ }
+}
+function meters(d){
+ text('clock',fmt(d.ms||0));text('fps',d.rate?dec(d.rate)+' FPS':'— FPS');
+ text('phase','● '+d.phase);text('hz',d.hz?Math.round(d.hz)+' Hz':'— Hz');
+ text('db',d.db==null?'— dBFS':(d.db<=-99?'≤ −99':Math.round(d.db))+' dBFS');
+ $('level').style.width=Math.max(0,Math.min(100,((d.db??-100)+60)*100/60))+'%';
+ text('micState',d.mic?(d.quiet>=300?'Som baixo · '+dec(d.quiet/1000)+' s':'Áudio ativo'):'Aguardando áudio');
+ const delta=d.hz&&d.median?Math.round((d.hz/d.median-1)*100):null;
+ text('delta',delta==null?'Sem comparação':(delta>=0?'+':'')+delta+'%');
+ text('median',d.median?'Mediana '+dec(d.median)+' Hz':'Calibração · '+Math.min(50,d.calibrated||0)+'/50');
+ text('av',d.talk==null?(d.av||'TalkNet em espera'):(d.talk>0?'Fala visível estimada':'Sincronia incerta'));
+ text('visualRef',d.visual_ref?'Referência · '+dec(d.visual_ref[0][0])+'° de inclinação / '+dec(d.visual_ref[1][0])+'% de abertura':'Calibração visual · '+(d.visual_samples||0)+'/40');
+ text('angle',d.face?'Inclinação '+dec(d.face[0])+'°':'Inclinação —');
+ text('gap',d.face?'Abertura '+dec(d.face[1])+'%':'Abertura —');
+ for(const k of ['blink','brow','smile'])text(k,dec(d[k],2));
+ text('face',d.faces>1?'Vários rostos':d.face?'Rosto em foco':d.faces?'Ajuste o enquadramento':'Sem rosto');
+ $('zoom').disabled=!d.face;
+ text('asr',(d.voiceModel||'PT-BR')+' · '+(d.asr||'Em espera')+(d.pending?' · fila '+d.pending:''));
+ text('suppressed',d.filtered?' · '+d.filtered+' segmentos omitidos pelo filtro':'');
+ text('quality',d.missed||d.delayed?'Blocos perdidos · '+(d.missed||0)+' áudio / '+(d.delayed||0)+' texto':'Nesta sessão');
+ rows('speech',d.turns||[],'Aguardando uma fala.');rows('events',d.events||[],'Ainda não há destaques.');
+ const phrase=d.turns?.at(-1);
+ text('caption',phrase&&d.ms-phrase.end_ms<5500?phrase.text:'');
+ const el=$('plot'),c=el.getContext('2d');clear(el);
+ for(let y of [20,60,100]){c.fillStyle='#2a404d';c.fillRect(0,y,600,1)}
+ const height=f=>116-(Math.max(60,Math.min(400,f))-60)*.33;
+ if(d.median){c.fillStyle='#99aeba';for(let x=0;x<600;x+=10)c.fillRect(x,height(d.median),5,1.5)}
+ c.strokeStyle='#80edca';c.lineWidth=3;c.beginPath();let pen=false;
+ for(const [ms,hz,db] of d.trend||[]){
+  const x=600-(d.audio_ms-ms)/20;
+  if(hz){if(pen)c.lineTo(x,height(hz));else c.moveTo(x,height(hz));pen=true}else pen=false;
+  if(db<-40){c.fillStyle='#f7c58b';c.fillRect(x,117,4,3)}
+ }
+ c.stroke()
+}
+async function picture(d,run){
+ if(!d.jpg||last===d.ms)return;
+ const img=new Image();img.src='data:image/jpeg;base64,'+d.jpg;await img.decode();
+ if(run!==epoch||!key)return;
+ last=d.ms;const el=$('screen'),w=img.width,h=img.height;
+ if(el.width!==w||el.height!==h){el.width=w;el.height=h}
+ const c=el.getContext('2d');$('empty').hidden=true;$('tools').hidden=false;
+ clear($('eyes'));clear($('lips'));c.save();
+ let pts=[];
+ if(d.face){
+  for(let i=2;i<d.face.length;i+=2)pts.push([d.face[i]*w/10000,d.face[i+1]*h/10000]);
+  const center=(a,b)=>[(a[0]+b[0])/2,(a[1]+b[1])/2],eye=center(pts[0],pts[1]),mouth=center(pts[2],pts[3]);
+  const span=Math.hypot(pts[1][0]-pts[0][0],pts[1][1]-pts[0][1]);
+  const crop=(id,[x,y],width)=>{const a=$(id),s=a.width/width;a.getContext('2d').drawImage(img,a.width/2-x*s,a.height/2-y*s,w*s,h*s)};
+  crop('eyes',eye,span*1.65);crop('lips',mouth,span*1.2);
+  if(zoom){
+   const [x,y]=center(eye,mouth),z=Math.max(1,Math.min(3.5,h/(span*1.9)));
+   c.translate(Math.min(0,Math.max(w*(1-z),w/2-x*z)),Math.min(0,Math.max(h*(1-z),h/2-y*z)));c.scale(z,z)
+  }
+ }
+ c.drawImage(img,0,0);
+ function line(a,b,color){c.strokeStyle=c.fillStyle=color;c.beginPath();c.setLineDash([3,3]);c.moveTo(...a);c.lineTo(...b);c.stroke();for(const p of [a,b]){c.beginPath();c.arc(...p,2,0,Math.PI*2);c.fill()}}
+ if(pts.length&&show){
+  line(pts[0],pts[1],'#74ffdf');for(const a of [2,3])for(const b of [4,5])line(pts[a],pts[b],'#ffd485');
+  if(d.pose)line([d.pose[0]*w,d.pose[1]*h],[d.pose[2]*w,d.pose[3]*h],'#ccb6ff')
+ }
+ c.restore()
+}
+function mode(active){
+ $('setup').hidden=active;$('actions').hidden=!active;$('phase').classList.toggle('on',active);
+ $('review').disabled=true;$('stop').disabled=false;$('reset').disabled=false;
+ $('start').disabled=$('demo').disabled=false
+}
+function reset(message=''){
+ key='';epoch++;busy=stopping=false;last=-1;mode(false);meters({phase:'Em espera'});
+ for(const id of ['screen','eyes','lips'])clear($(id));
+ $('empty').hidden=false;$('tools').hidden=true;$('credit').hidden=true;
+ text('ready','Câmera e microfone desligados');text('tip','Use Iniciar captura ou experimente sem câmera.');
+ text('info','A sessão é local. A revisão cobre até 45 s de mídia em memória, sem gravação automática em arquivo.');text('notice',message)
+}
+async function poll(run){
+ if(!key||run!==epoch||stopping)return;
+ const start=performance.now();
+ try{
+  const d=await api('state');if(run!==epoch)return;
+  if(d.error){await end(false,d.error);return}
+  meters(d);await picture(d,run);if(run!==epoch)return;
+  $('review').disabled=!(d.ms>=1400&&d.mic);
+  if(!d.jpg)text('ready',d.phase);
+  if(d.released)text('info','Ensaio concluído. Revise o trecho ou descarte a sessão.');
+  setTimeout(()=>poll(run),d.released?1200:Math.max(10,85-(performance.now()-start)))
+ }catch(e){if(run===epoch)await end(false,e.message)}
+}
+async function begin(demo){
+ if(busy||key)return;busy=true;const run=++epoch;
+ $('start').disabled=$('demo').disabled=true;text('notice','');text('phase','● Abrindo sessão');
+ try{
+  const result=await api('start',{demo,camera:Number($('camera').value),mic:$('mic').value===''?null:Number($('mic').value),model:$('model').value});
+  if(run!==epoch){api('stop',{},result.key).catch(()=>{});return}
+  key=result.key;mode(true);$('credit').hidden=!demo;
+  text('info',demo?'Ensaio com vídeo público. A webcam e o microfone permanecem desligados.':'Mantenha o rosto em foco e fale normalmente para calibrar. Recalibre sempre que mudar de pessoa. Processamento local.');
+  text('ready','Preparando modelos');text('tip','O primeiro carregamento pode levar alguns segundos.');
+  poll(run)
+ }catch(e){reset(e.message)}
+}
+async function end(review,message=''){
+ if(!key||stopping)return;stopping=true;++epoch;
+ $('stop').disabled=$('review').disabled=$('reset').disabled=true;
+ text('phase','● Encerrando');text('notice',review?'Desligando os dispositivos e preparando a revisão local…':'Encerrando a sessão…');
+ try{
+  const output=await api(review?'review':'stop',review?{roles:Object.fromEntries(assignments)}:{});
+  if(review&&typeof output==='string'){key='';speech=[];assignments.clear();comparison++;const frame=document.createElement('iframe');
+   frame.title='Revisão em memória';frame.style.cssText='position:fixed;inset:0;width:100%;height:100%;border:0;background:#081119';
+   frame.srcdoc=output;document.body.replaceChildren(frame);document.title='Revisão · Lightman';return}
+  reset(message||'Captura encerrada. A sessão foi descartada.')
+ }catch(e){reset(message||e.message)}
+}
+$('demo').onclick=()=>begin(true);$('start').onclick=()=>begin(false);
+$('stop').onclick=()=>end(false);$('review').onclick=()=>end(true);
+$('reset').onclick=()=>api('calibrate').catch(e=>text('notice',e.message));
+$('marks').onclick=()=>{show=!show;$('marks').setAttribute('aria-pressed',String(show));text('marks',show?'Ocultar pontos':'Mostrar pontos')};
+$('zoom').onclick=()=>{zoom=!zoom;text('zoom',zoom?'Quadro inteiro':'Ampliar rosto')};
+window.addEventListener('pagehide',()=>{epoch++;if(key&&!stopping)api('stop').catch(()=>{});key=''});
+window.addEventListener('pageshow',e=>{if(e.persisted)location.reload()});
+meters({phase:'Em espera'});
+</script></body></html>

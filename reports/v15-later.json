@@ -1,0 +1,51 @@
+{
+  "summary": {
+    "model": "small",
+    "later": true,
+    "filtered": 3,
+    "elapsed_seconds": 135.73,
+    "setting": "segmented offline replay with live ASR, no queue drops, no camera",
+    "recordings": 6,
+    "words": 521,
+    "edits": 153,
+    "wer": 29.37
+  },
+  "rows": [
+    {
+      "id": "AL1",
+      "ref": 97,
+      "hyp": 81,
+      "edits": 30
+    },
+    {
+      "id": "ES1",
+      "ref": 97,
+      "hyp": 86,
+      "edits": 19
+    },
+    {
+      "id": "MS1",
+      "ref": 83,
+      "hyp": 76,
+      "edits": 13
+    },
+    {
+      "id": "PE1",
+      "ref": 58,
+      "hyp": 48,
+      "edits": 22
+    },
+    {
+      "id": "RJ1",
+      "ref": 75,
+      "hyp": 57,
+      "edits": 33
+    },
+    {
+      "id": "SE1",
+      "ref": 111,
+      "hyp": 92,
+      "edits": 36
+    }
+  ]
+}

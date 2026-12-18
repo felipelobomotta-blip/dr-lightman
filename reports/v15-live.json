@@ -1,0 +1,28 @@
+{
+  "sample": "30 s public clip at playback speed, CPU, Windows x64, model files in clean environment",
+  "model": "small",
+  "demo_start_seconds": 5.3,
+  "frames": 743,
+  "audio_blocks": 300,
+  "missed": 0,
+  "delayed": 0,
+  "asr_turns_at_stop": 6,
+  "asr_turns_after_review": 8,
+  "review_seconds": 11.8,
+  "review_positions": 750,
+  "talknet_scored": 646,
+  "decoded_video_frames": 750,
+  "video_streams": 1,
+  "audio_streams": 1,
+  "repeat_after_packaging": {
+    "frames": 746,
+    "audio_blocks": 300,
+    "missed": 0,
+    "delayed": 0,
+    "review_seconds": 11.6,
+    "talknet_scored": 722,
+    "review_positions": 750,
+    "turns": 8,
+    "decoded_video_frames": 750
+  }
+}

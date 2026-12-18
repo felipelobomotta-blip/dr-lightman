@@ -1,0 +1,445 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Sincronia · Lightman Studio</title>
+<style>
+:root{color-scheme:dark;--bg:#0a1017;--panel:#101a25;--line:#243344;--ink:#edf3fb;--sub:#a2b4c8;--mint:#80ebcb;--purple:#bba4ff;--gold:#ffd28d}
+*{box-sizing:border-box}body{background:radial-gradient(ellipse at 12% -20%,#14313b,transparent 52%),var(--bg);margin:0;color:var(--ink);font:15px/1.5 "Segoe UI",system-ui,sans-serif;min-height:100vh}
+main{max-width:1420px;margin:auto;padding:18px 4vw 36px}header,.row,.controls,.top,.split{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header,.split{justify-content:space-between}header{border-bottom:1px solid var(--line);padding-bottom:16px}.logo{display:flex;align-items:center;gap:10px;letter-spacing:-.4px;font-size:18px}.logo b span{font-weight:400;color:var(--sub)}
+small,.sub,footer{color:var(--sub);font-size:13px}.tag,.time,.badge{font:600 11px/1.5 Consolas,monospace;letter-spacing:1.45px;text-transform:uppercase;color:var(--mint)}.badge{background:#16342f;padding:5px 10px;border-radius:6px;letter-spacing:.8px}.time{letter-spacing:.2px;font-size:14px}h1,h2,h3,p{margin:0}h1{font-size:clamp(26px,3vw,40px);line-height:1.2;font-weight:630;letter-spacing:-1.25px;margin:4px 0 6px}h2{font-size:18px;letter-spacing:-.35px}h3{font-size:16px}.top{margin:24px 0 19px;justify-content:space-between}
+button,select,.button,input,textarea{border-radius:8px;border:1px solid #324157;background:#192635;color:var(--ink);padding:8px 12px;font:inherit;font-size:13px}button,.button,select{cursor:pointer;font-weight:550}button:hover,.button:hover,button[aria-pressed=true]{background:#243c46;border-color:var(--mint);color:var(--mint)}button:disabled{opacity:.5;cursor:default}button:focus-visible,input:focus-visible,select:focus-visible,canvas:focus-visible{outline:2px solid var(--mint);outline-offset:2px}.primary,.primary:hover{background:var(--mint);color:#09271f;border-color:transparent;font-weight:700}.primary:hover{filter:brightness(1.1)}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:15px;min-width:0}.player{padding:18px 22px;margin-bottom:18px;background:linear-gradient(115deg,#122531,#101925 70%)}.controls{gap:8px}.spacer{flex:1}#clock{font:600 18px Consolas,monospace;font-variant-numeric:tabular-nums}#screen{display:block;width:100%;max-height:300px;background:#070d11;border-radius:10px;margin-bottom:16px}
+#wave{display:block;width:100%;height:123px;margin:12px 0 4px;cursor:crosshair;touch-action:pan-y}#signal{color:var(--gold);font-size:13px}#words{min-height:36px;margin:8px 0 0;line-height:1.7}#words button{background:none;border:0;padding:2px 4px;font-size:17px;font-weight:450}#words .lit{background:var(--mint);color:#10242b}
+.columns{display:grid;grid-template-columns:minmax(0,1.27fr) minmax(335px,1fr);gap:18px;align-items:start}.head{padding:18px 20px;border-bottom:1px solid var(--line)}#search{width:145px;background:#0c141e}#list{overflow:auto;max-height:485px;scrollbar-color:#354456 var(--panel)}.turn{display:grid;grid-template-columns:62px 1fr auto;gap:12px;padding:13px 18px;border-bottom:1px solid var(--line);border-left:3px solid transparent;align-items:center}.turn:last-child{border-bottom:0}.turn.now{background:#163039;border-left-color:var(--mint)}.turn .listen,.txt{border:0;background:none;padding:0;text-align:left}.txt{line-height:1.5;font-size:15px;font-weight:400;overflow-wrap:anywhere}.txt strong{font:600 11px/1.8 Consolas,monospace;letter-spacing:.7px;display:block}.listen{color:var(--sub);font:13px Consolas,monospace}.turn select{font-size:12px;padding:6px 5px;max-width:110px}.edit{padding:4px 7px;margin-left:5px}.right{padding:18px 20px}.pair{margin-top:16px;padding-bottom:18px;border-bottom:1px solid var(--line)}.pair h3{color:var(--gold);margin-bottom:10px}.pair .row{display:grid;grid-template-columns:1fr 1fr}.quote{text-align:left;align-self:stretch;line-height:1.5;font-weight:400;background:#141f2e;padding:12px;overflow-wrap:anywhere}.quote b{display:block;color:var(--purple);font:600 12px Consolas,monospace;margin-bottom:8px}.pair p{font-size:14px;color:#c2d0e1;margin:10px 0}#more{margin-top:14px}.notes{margin-top:14px;display:grid;gap:8px}textarea{width:100%;resize:vertical;min-height:77px;background:#0e1722}
+footer{padding:18px 0}summary{cursor:pointer;color:#cdd7e8}details{margin:12px 0}#status{color:var(--gold);margin-bottom:8px}#status:empty{display:none}dialog{max-width:min(500px,93vw);border:1px solid #425570;background:var(--panel);color:var(--ink);border-radius:14px}dialog::backdrop{background:#050b12bc}dialog form{display:grid;gap:16px}dialog input{width:85px}[hidden]{display:none!important}
+@media(max-width:900px){.columns{grid-template-columns:1fr}.right{grid-row:1}.player{padding:14px}.spacer{display:none}main{padding:12px 3vw}.turn{gap:7px;padding:12px 9px;grid-template-columns:49px 1fr}.turn>div{grid-column:2}.head,.right{padding:15px}.top{margin:15px 0}#words button{font-size:15px}#search{width:130px}}
+.scope{display:grid;grid-template-columns:minmax(0,1fr) minmax(270px,29%);gap:20px;margin-bottom:14px;align-items:stretch}
+.stage{background:#060f16;min-width:0;border-radius:10px;overflow:hidden;display:grid;align-items:center;position:relative}
+.viewport{position:relative;overflow:hidden;width:100%;line-height:0}
+.viewport #screen{width:100%;height:auto;max-height:54vh;object-fit:contain;display:block;margin:0;border-radius:0}
+#overlay{position:absolute;pointer-events:none;inset:0;width:100%;height:100%}
+#subtitle,#quote{line-height:1.4;font-size:clamp(14px,1.36vw,19px);font-weight:520;text-align:center;text-wrap:balance;overflow-wrap:anywhere}
+#subtitle{position:absolute;bottom:4%;left:6%;width:88%;text-shadow:0 2px 4px #000;background:#030a10c9;border-radius:5px;padding:6px 10px}
+#subtitle:empty{display:none}
+.framebadge,#zoom{position:absolute;top:12px;font:600 11px/1.5 Consolas,monospace;background:#06121edf;letter-spacing:.6px}
+.framebadge{left:13px;color:var(--mint);padding:5px 10px;border-radius:4px}
+#zoom{right:13px;color:#fff;padding:5px 9px}
+#soundstage{padding:20px 24px;min-width:0}
+#soundchart,#pitchchart{width:100%;height:63px;display:block}
+#soundchart{height:100px;margin:12px 0}
+.instruments{min-width:0;align-self:center}.metrics{display:flex;align-items:center;gap:16px;margin:5px 0}
+.metrics strong{font-size:clamp(26px,2.4vw,37px);letter-spacing:-1.2px;font-weight:650;font-variant-numeric:tabular-nums}
+.metrics b,.metrics small{display:block}#difference{color:var(--mint)}
+#precise,#loudness{font:13px Consolas,monospace;color:#d6e9f6}
+.meter{height:5px;background:#28394a;border-radius:4px;overflow:hidden;margin-top:6px}
+#level{height:100%;background:var(--mint)}#visions{margin-top:14px;border-top:1px solid #304152;padding-top:12px}
+.insets{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}
+.insets canvas{width:100%;aspect-ratio:2.25;display:block;background:#0b121a;border-radius:5px}
+.insets small{font-size:12px}
+.inspector{padding:13px 0;border-top:1px solid #304152;margin:10px 0}
+.inspector button{padding:6px 10px}
+#moments{max-height:212px;overflow:auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(126px,1fr));gap:8px;margin-top:10px}
+#moments button{text-align:left;background:#0c1722;display:grid;gap:3px}
+#moments button:hover,#moments button[aria-pressed=true]{border-color:var(--mint);background:#173237;color:var(--ink)}
+#moments small{font:12px Consolas,monospace;color:var(--mint)}
+#moments b{font-size:14px;font-weight:580}
+#evidence{margin-top:10px;background:#172a38;border-radius:8px;padding:12px 14px}
+#evidence>div:first-child{flex:1 1 275px}#evidence p{color:#b7cad9;font-size:13px}
+#evidence b{font-size:14px;color:var(--gold)}
+#howmany{font-size:12px}.scope #quote{min-height:54px}
+@media(max-width:840px){.scope{grid-template-columns:1fr;gap:10px}.instruments{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:4px 12px}.instruments>.split:first-child,#visions{grid-column:1/-1}.metrics{gap:8px}.metrics strong{font-size:24px}.metrics small{font-size:11px}#visions{margin-top:6px;padding-top:6px}.insets canvas{max-height:85px}#moments{display:flex;overflow-x:auto}#moments button{min-width:142px}.framebadge,#zoom{font-size:10px}#subtitle{font-size:12px;bottom:2%}.inspector .row{gap:5px}}
+
+
+</style></head><body><main>
+<header><div class="logo"><svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#80ebcb"/><path d="M7 16v4m5-10v16m6-20v24m6-18v12m5-9v6" stroke="#12323b" stroke-width="2.7" stroke-linecap="round"/></svg><b>Lightman <span>Studio</span></b></div>
+<div class="row"><span class="badge">● &nbsp; Local</span><button id="vtt">Legendas .vtt</button><button id="save">↓ &nbsp; Exportar revisão</button></div></header>
+<div class="top"><div><span class="tag" id="mode"></span><h1 id="title"></h1><p class="sub" id="intro"></p></div><div id="attach"><label class="button" for="file">Vincular mídia original</label><input type="file" id="file" hidden></div></div>
+<p id="status" role="status"></p>
+<section class="panel player"><div class="scope" id="scope">
+ <div class="stage">
+  <div class="viewport" id="viewport" hidden>
+   <video id="screen" playsinline preload="metadata" hidden></video>
+   <canvas id="overlay" aria-hidden="true"></canvas>
+   <div class="framebadge" id="framebadge">VÍDEO ORIGINAL</div>
+   <button id="quick" style="position:absolute;bottom:10px;left:12px;z-index:2;background:#051521df;color:white" aria-label="Reproduzir ou pausar o vídeo">▶</button><button id="zoom">Ampliar rosto</button>
+   <div id="subtitle"></div>
+  </div>
+  <div id="soundstage"><span class="tag">Janela de áudio · 4 segundos</span><canvas id="soundchart"></canvas><div id="quote"></div></div>
+ </div>
+ <div class="instruments">
+  <div class="split"><b class="tag" id="vlabel">Frequência da voz</b><small id="precise"></small></div>
+  <div class="metrics"><strong id="frequency">—</strong><div><b id="difference">—</b><small id="reference">Sem referência</small></div></div>
+  <canvas id="pitchchart" aria-label="Frequência da voz nos quatro segundos ao redor do cursor"></canvas>
+  <div class="split"><small>Nível do áudio</small><span id="loudness"></span></div><div class="meter"><div id="level"></div></div>
+  <div id="visions" hidden><div class="split"><b class="tag">Detalhes do quadro</b><small>MediaPipe</small></div>
+   <div class="insets"><div><canvas id="eyes"></canvas><small id="tilt">Olhos</small></div><div><canvas id="mouth"></canvas><small id="gap">Lábios</small></div></div>
+  </div>
+ </div>
+</div>
+<div class="inspector">
+ <div class="split"><div class="row"><b class="tag">Em foco</b><small id="howmany"></small></div><div class="row"><button id="freeze">Congelar</button><button id="stepL" aria-label="Voltar 40 milissegundos">−40 ms</button><button id="stepR" aria-label="Avançar 40 milissegundos">+40 ms</button></div></div>
+ <div id="moments"></div>
+ <div class="split" id="evidence" hidden><div><b id="reason"></b><p id="measure"></p></div><div class="row"><button id="slow" class="primary">▶ Rever a 0,5×</button><button id="context">Ouvir contexto</button></div></div>
+</div>
+
+<div class="controls"><button class="primary" id="play">▶ &nbsp; Reproduzir</button><button id="back" aria-label="Fala anterior">❮</button><button id="next" aria-label="Próxima fala">❯</button>
+<span id="clock"></span><small id="total"></small><span class="spacer"></span>
+<button id="loop" aria-pressed="false">↻ &nbsp; Repetir fala</button>
+<select id="speed" aria-label="Velocidade"><option value="0.25">0,25×</option><option value="0.5">0,5×</option><option value="0.65">0,65×</option><option value="0.85">0,85×</option><option value="1" selected>1×</option><option value="1.25">1,25×</option><option value="1.5">1,5×</option></select></div>
+<canvas id="wave" tabindex="0" role="slider" aria-label="Posição na gravação em segundos" aria-valuemin="0"></canvas>
+<div class="split"><small id="legend"></small><span id="signal"></span></div><div id="words"></div><div class="controls" style="margin-top:8px"><small>Comparação manual</small><button id="markA">Marcar A</button><button id="markB">Marcar B</button><button id="manual" disabled>▶ Ouvir seleção</button></div></section>
+<div class="columns"><section class="panel"><div class="head">
+<div class="split"><h2 id="count"></h2><input type="search" id="search" placeholder="Buscar na fala" aria-label="Buscar na fala"></div>
+<div id="guidance" class="sub" style="margin-top:10px">Confira cada voz e marque quem pergunta e quem responde. Use o lápis para corrigir a transcrição ou separar pessoas por número.</div></div>
+<details id="automatic" style="margin:14px 20px" hidden><summary>Auditar a transcrição automática</summary><small>Segunda análise do áudio sintético, sem fornecer o roteiro ou os papéis. Confira como o modelo escreveu “recibo” e dividiu a resposta final.</small><div id="unreviewed"></div></details><div id="list"></div></section>
+<aside class="panel right"><div class="split"><h2>Comparar versões</h2><button id="compare">Recalcular</button></div>
+<p id="summary" class="sub" style="margin-top:6px"></p><div id="pairs"></div>
+<button id="more" class="primary">▶ &nbsp; Ouvir a última resposta</button>
+<div class="notes"><label for="note"><b>Notas de revisão</b></label><textarea id="note" placeholder="O que precisa ser conferido?"></textarea><small>As edições ficam nesta aba. Exporte a revisão antes de sair.</small></div></aside></div>
+<footer><p id="credit" hidden style="margin-bottom:12px"><a style="color:#93dccc" rel="noreferrer" href="https://commons.wikimedia.org/wiki/File%3AUma_conversa_sobre_%C3%A9tica_na_pesquisa_e_no_jornalismo_cient%C3%ADfico_-_Entrevista_com_Dra._Ana_Beatriz_Tuma.webm">Entrevista com Ana Beatriz Tuma</a> de Gustavo Alves Machado · 01:00 a 01:30 · Corte, conversão a 25 fps e anotações visuais sob <a style="color:#93dccc" href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noreferrer">CC BY-SA 4.0</a>. Uso didático, sem endosso.</p><b>Para revisão humana.</b> Uma divergência pode refletir contexto, memória ou erro de transcrição. Nenhum sinal comprova mentira, emoção ou diagnóstico.
+<details><summary>Método e limitações</summary><p id="method"></p></details></footer>
+<dialog id="editor"><form id="editform"><h2>Corrigir fala</h2><textarea maxlength="5000" required id="phrase"></textarea><label>Número da pessoa <input id="person" placeholder="?" maxlength="4" pattern="[1-9][0-9]{0,3}|[?]" required></label><small>Use o mesmo número para a mesma pessoa. Se não souber, use ?. Correções de texto mantêm apenas o tempo da fala inteira.</small>
+<div class="row"><button type="button" id="cancel">Cancelar</button><button class="primary">Aplicar</button></div></form></dialog>
+</main><script>
+'use strict';
+const data=__SESSION__;
+const $=id=>document.getElementById(id),m=$('screen'),wave=$('wave'),turns=data.turns,dur=data.duration,offset=data.offset||0;
+const fmt=ms=>[Math.floor(ms/60000),Math.floor(ms/1000)%60].map(v=>String(v).padStart(2,'0')).join(':');
+const color=t=>t.voice==='?'?'#8c9cae':Number(t.voice)%2?'#80ebcb':'#bba4ff';
+const notice=text=>$('status').textContent=text;
+const node=(tag,str,cls)=>{const el=document.createElement(tag);el.textContent=str;if(cls)el.className=cls;return el};
+const btn=(str,run,cls)=>{const b=node('button',str,cls);b.onclick=run;return b};
+let selected=-1,repeat=false,queue=[],bound=null,editing=0,url='',position=0,revision=0;
+$('mode').textContent=data.demo?'SINCRONIA  /  DEMONSTRAÇÃO':'SINCRONIA  /  ENTREVISTA';
+$('title').textContent=data.demo?'A entrega no galpão':'Revisão da entrevista';
+$('intro').textContent=data.demo?'Caso fictício · Duas vozes sintéticas em português · Texto e papéis do roteiro':'Confira a transcrição e os papéis antes de comparar as respostas.';
+$('total').textContent='/ '+fmt(dur);
+$('attach').hidden=data.demo;$('more').hidden=!data.demo;
+$('compare').hidden=location.protocol==='file:';
+$('guidance').hidden=data.demo;
+$('legend').textContent='Áudio  /  '+data.engine+'  ·  '+data.video.status;
+const aligned=turns.flatMap(t=>t.words).filter(w=>w.origin==='WhisperX').length;
+$('method').textContent=(data.demo?'O roteiro forneceu o texto, as duas vozes e os papéis. ':'Whisper Small em português. O agrupamento de voz pode misturar pessoas ou dividir uma voz, especialmente com sobreposição. ')+aligned+' palavras com tempo do WhisperX. Os tempos são aproximados. '+(data.trace.length?'TalkNet recebeu '+data.video.scored+' de '+data.video.frames+' posições de 40 ms. A linha inferior marca escores positivos de fala visível. Traços em laranja indicam som baixo e marcas amarelas indicam destaques. Quadros sem um único rosto utilizável ou sem sequência suficiente ficam sem avaliação. A abertura da mandíbula vem do MediaPipe. ':'')+'O comparador procura diferenças literais entre falas atribuídas à mesma pessoa. Confira o contexto completo. '+(data.sha256?'SHA-256 do original '+data.sha256:'');
+if(data.demo||data.publicDemo||data.live)m.src=data.sound;
+else notice('Vincule a gravação original para ouvir os trechos. '+data.warnings.join(' '));
+$('file').onchange=async e=>{
+ const f=e.target.files[0];if(!f)return;
+ try{
+  notice('Conferindo a gravação…');
+  if(f.size!==data.size)throw Error('Tamanho diferente do original.');
+  const digest=await crypto.subtle.digest('SHA-256',await f.arrayBuffer());
+  if([...new Uint8Array(digest)].map(x=>x.toString(16).padStart(2,'0')).join('')!==data.sha256)throw Error('Esta gravação não corresponde ao relatório.');
+  if(url)URL.revokeObjectURL(url);url=URL.createObjectURL(f);m.src=url;notice('Original conferido. '+data.warnings.join(' '));
+ }catch(err){notice(err.message)}
+};
+m.onloadedmetadata=()=>{m.hidden=!m.videoWidth;mediaReady();m.currentTime=(position+offset)/1000};
+m.onerror=()=>notice('O navegador não conseguiu abrir este formato de mídia. A transcrição continua disponível.');
+function draw(){
+ const w=wave.clientWidth,h=wave.clientHeight,r=window.devicePixelRatio||1;
+ if(wave.width!==Math.round(w*r)||wave.height!==Math.round(h*r)){wave.width=Math.round(w*r);wave.height=Math.round(h*r)}
+ const c=wave.getContext('2d');c.setTransform(r,0,0,r,0,0);c.clearRect(0,0,w,h);
+ const x=t=>w*t/dur;
+ c.font='11px Consolas,monospace';
+ const ticks=Math.max(2,Math.floor(w/115));
+ for(let i=0;i<ticks;i++){let a=w*i/ticks;c.fillStyle='#273946';c.fillRect(a,17,1,102);c.fillStyle='#90a7b7';c.fillText(fmt(i*dur/ticks),a+3,11)}
+ for(const t of turns){c.fillStyle=color(t);c.globalAlpha=.12;c.fillRect(x(t.start_ms),22,x(t.end_ms-t.start_ms),79);c.globalAlpha=.9;c.fillRect(x(t.start_ms),104,Math.max(1,x(t.end_ms-t.start_ms)-1),4)}
+ c.globalAlpha=1;
+ let j=0;
+ for(let i=0;i<w;i+=3){
+  let ms=i/w*dur;while(j<turns.length&&ms>turns[j].end_ms)j++;
+  let p=0;for(let k=Math.floor(data.peaks.length*i/w);k<Math.ceil(data.peaks.length*(i+3)/w);k++)p=Math.max(p,data.peaks[k]||0);
+  const a=Math.max(1,35*Math.sqrt(p/100));
+  c.fillStyle=turns[j]&&turns[j].start_ms<=ms?color(turns[j]):'#4e6577';c.fillRect(i,61-a,2,a*2);
+ }
+ for(const [ms,s] of data.trace)if(s>0){c.fillStyle='#ffd28d';c.fillRect(x(ms),112,Math.max(1,x(40)),4)}
+ for(const [a,b] of scope.quiet){c.fillStyle='#f9b27b';c.fillRect(x(a),97,Math.max(1,x(b-a)),4)}
+ for(const e of scope.events){if(revision&&['pitch','repeat'].includes(e.kind))continue;c.fillStyle='#f7dc7a';c.fillRect(x(e.at),17,2,15)}
+ c.fillStyle='#fff';c.fillRect(x(position),17,1.6,103);c.beginPath();c.arc(x(position),18,3.8,0,2*Math.PI);c.fill();
+ wave.setAttribute('aria-valuenow',Math.round(position/1000));
+}
+function active(i){
+ if(i===selected)return;
+ if(selected>=0)$('row'+selected)?.classList.remove('now');
+ selected=i;const t=turns[i], row=$('row'+i);
+ row?.classList.add('now');
+ if(row&&!row.hidden&&!m.paused&&!$('list').matches(':hover'))$('list').scrollTop=row.offsetTop-$('list').offsetTop-85;
+ $('words').replaceChildren();
+ for(const w of t.words){const b=btn(w.text,()=>go(w.start_ms,true));b.title=w.origin+' · '+fmt(w.start_ms);$('words').append(b)}
+}
+function update(ms){
+ position=Math.min(dur,Math.max(0,ms));
+ $('clock').textContent=fmt(position);
+ if(!turns.length){instrument();draw();return}
+ const i=turns.findIndex(t=>position>=t.start_ms&&position<t.end_ms);
+ if(i>=0)active(i);else if(selected<0||position<turns[selected].start_ms||position>turns[selected].end_ms){const next=turns.findIndex(t=>t.start_ms>position);active(next<0?turns.length-1:Math.max(0,next-1))}
+ [...$('words').children].forEach((b,j)=>{let w=turns[selected].words[j];b.classList.toggle('lit',position>=w.start_ms&&position<w.end_ms)});
+ if(data.trace.length){const [,s,j]=data.trace[Math.floor(position/40)]||[];
+ $('signal').textContent=s==null?'Sem avaliação visual':(s>0?'Fala visível estimada':'Fala visível incerta')+(j==null?'':' · Mandíbula '+j.toFixed(2))}
+ instrument();draw();
+}
+function go(ms,play=false,keep=false){
+ if(!keep){restoreSpeed();queue=[];bound=null}
+ update(ms);
+ if(!m.src){if(play)notice('Vincule a mídia original para ouvir.');return}
+ m.currentTime=Math.max(0,(position+offset)/1000);
+ if(play)m.play().catch(()=>notice('Confira a mídia e pressione Reproduzir.'));
+}
+function sequence(items,preview=false){
+ if(!preview)restoreSpeed();
+ repeat=false;$('loop').setAttribute('aria-pressed','false');queue=[...items];advance()
+}
+function advance(){
+ bound=queue.shift();
+ if(!bound){m.pause();restoreSpeed();return}
+ go(bound[0],true,true)
+}
+function tick(){
+ if(m.paused)return;
+ const ms=m.currentTime*1000-offset;
+ if(bound&&ms>=bound[1])advance();
+ else if(repeat&&ms>=turns[selected].end_ms)go(turns[selected].start_ms,true);
+ else update(ms);
+}
+let timer;
+m.onplay=()=>{$('play').textContent='Ⅱ  Pausar';clearInterval(timer);timer=setInterval(tick,50)};m.addEventListener('pause',()=>clearInterval(timer));m.onpause=()=>$('play').textContent='▶  Reproduzir';
+m.onended=()=>{if(queue.length)advance();else if(repeat)go(turns[selected].start_ms,true);else{bound=null;restoreSpeed();update(dur)}};
+$('play').onclick=()=>m.paused?go(position>=dur-10?0:position,true,true):m.pause();
+$('loop').onclick=()=>{repeat=!repeat;$('loop').setAttribute('aria-pressed',String(repeat));if(repeat)go(turns[selected].start_ms,true)};
+$('speed').onchange=e=>{savedSpeed=null;m.playbackRate=Number(e.target.value)};
+$('back').onclick=()=>go(turns[Math.max(0,selected-1)].start_ms,true);
+$('next').onclick=()=>go(turns[Math.min(turns.length-1,selected+1)].start_ms,true);
+wave.onpointerdown=e=>go((e.clientX-wave.getBoundingClientRect().left)/wave.clientWidth*dur);
+wave.setAttribute('aria-valuemax',Math.ceil(dur/1000));
+wave.onkeydown=e=>{if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();go(position+(e.key==='ArrowLeft'?-1000:1000))}};
+new ResizeObserver(draw).observe(wave);
+const pins={};
+for(const key of ['A','B'])$('mark'+key).onclick=()=>{
+ const t=turns[selected];pins[key]=[t.start_ms,t.end_ms+100];
+ $('mark'+key).textContent=key+' · '+fmt(t.start_ms);
+ $('manual').disabled=!(pins.A&&pins.B);
+};
+$('manual').onclick=()=>sequence([pins.A,pins.B]);
+if(data.automatic){
+ $('automatic').hidden=false;
+ for(const t of data.automatic){
+  const b=btn('▶ '+fmt(t.start_ms)+'  ·  Voz '+t.voice+'  ·  '+t.text,()=>sequence([[t.start_ms,t.end_ms+120]]));
+  b.style.cssText='text-align:left;margin-top:6px;width:100%';$('unreviewed').append(b)
+ }
+}
+function changed(){
+ revision++;markers();instrument();data.pairs=[];renderPairs();$('summary').textContent=location.protocol==='file:'?'Para recalcular, abra o relatório pelo painel local.':'Recalcule as diferenças após confirmar as pessoas.';
+}
+function renderTurns(){
+ $('list').replaceChildren();
+ turns.forEach((t,i)=>{
+  const row=node('div','','turn');row.id='row'+i;
+  const label=btn(fmt(t.start_ms),()=>go(t.start_ms,true),'listen');
+  const speech=btn(t.text,()=>sequence([[t.start_ms,t.end_ms+120]]),'txt');
+  const badge=node('strong',t.voice==='?'?'VOZ A CONFERIR':'VOZ '+t.voice);
+  if(t.uncertain)badge.textContent='CONFERIR ÁUDIO · ✎';
+  badge.style.color=t.uncertain?'#ffce88':color(t);speech.prepend(badge);
+  const tools=node('div',''),menu=document.createElement('select');
+  menu.setAttribute('aria-label','Papel na fala '+(i+1));
+  for(const [k,v] of [['?','A conferir'],['P','Pergunta'],['R','Responde']])menu.add(new Option(v,k));
+  menu.disabled=!!t.uncertain;
+  menu.value=t.role;
+  menu.onchange=()=>{t.role=menu.value;changed()};
+  const ed=btn('✎',()=>{editing=i;$('person').value=t.voice;$('phrase').value=t.text;$('editor').showModal()},'edit');
+  ed.setAttribute('aria-label','Editar fala '+(i+1));tools.append(menu,ed);
+  row.append(label,speech,tools);$('list').append(row);
+ });
+ $('search').oninput();selected=-1;update(position);
+}
+$('cancel').onclick=()=>$('editor').close();
+$('editform').onsubmit=e=>{
+ e.preventDefault();const t=turns[editing],s=$('phrase').value.trim().replace(/\s+/g,' ');if(!s)return;
+ t.voice=$('person').value;t.uncertain=false;
+ if(s!==t.text){t.text=s;t.words=[{start_ms:t.start_ms,end_ms:t.end_ms,text:s,origin:'Revisão'}]}
+ $('editor').close();changed();renderTurns()
+};
+$('search').oninput=()=>{
+ let n=0;turns.forEach((t,i)=>{let show=t.text.toLowerCase().includes($('search').value.toLowerCase().trim());$('row'+i).hidden=!show;if(show)n++});
+ $('count').textContent='Transcrição · '+n+' falas';
+};
+function renderPairs(){
+ $('pairs').replaceChildren();
+ $('summary').textContent=data.pairs.length?data.pairs.length+' diferenças para esclarecer. Ouça também as perguntas.':'Marque as respostas da mesma pessoa para buscar diferenças de horário, quantidade e outros fatos.';
+ for(const pair of data.pairs){
+  const box=node('div','','pair'),quotes=node('div','','row'),seq=[];
+  box.append(node('h3',pair.explanation));
+  for(let s of ['a','b']){
+   const a=pair['claim_'+s+'_ms'],b=pair['claim_'+s+'_end_ms'],q=pair['question_'+s];
+   const segment=[Math.max(0,a-80),b+110];seq.push(segment);
+   const card=btn(pair['claim_'+s+'_text'],()=>sequence([segment]),'quote');
+   card.prepend(node('b','▶ '+s.toUpperCase()+'  /  '+fmt(a)));quotes.append(card);
+  }
+  const actions=node('div','','controls');
+  actions.append(btn('▶  Ouvir A → B',()=>sequence(seq)));
+  if(pair.question_a&&pair.question_b)actions.append(btn('Com perguntas',()=>sequence([[pair.question_a.start_ms,seq[0][1]],[pair.question_b.start_ms,seq[1][1]]])));
+  box.append(quotes,node('p',pair.follow_up),actions);$('pairs').append(box)
+ }
+}
+$('more').onclick=()=>sequence([[turns.at(-2).start_ms,turns.at(-1).end_ms]]);
+function raw(){
+ return turns.map(t=>[(t.start_ms/1000).toFixed(3),(t.end_ms/1000).toFixed(3),t.uncertain||t.voice==='?'?'?':t.role==='R'?'R:'+t.voice:t.role,t.text].join(' | ')).join('\n')
+}
+$('compare').onclick=async()=>{
+ const stamp=revision;
+ try{
+  const res=await fetch('/api/studio/compare',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text:raw()})});
+  const x=await res.json();if(!res.ok)throw Error(x.error);if(stamp!==revision)return;
+  data.pairs=x.pairs;renderPairs();
+  if(!data.pairs.length)$('summary').textContent='Nenhuma diferença encontrada pelas regras locais. '+x.unknown+' falas sem atribuição. O resultado não confirma veracidade.';
+ }catch(e){notice('Comparação local indisponível. '+e.message)}
+};
+function download(name,value,type){
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([value],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)
+}
+$('save').onclick=()=>download('lightman-revisao.json',JSON.stringify({version:data.version,scope:{...scope,events:scope.events.filter(e=>!revision||!['pitch','repeat'].includes(e.kind)),medians:revision?{}:scope.medians},demo:data.demo,publicDemo:!!data.publicDemo,original_sha256:data.sha256,notes:$('note').value,manual:pins,transcript:raw(),turns:turns.map(({text,words,role,voice,start_ms,end_ms,uncertain})=>({text,words,role,voice,start_ms,end_ms,uncertain})),comparisons:data.pairs,warnings:data.warnings,video:data.video,trace:data.trace},null,2),'application/json');
+const ts=ms=>new Date(Math.max(0,ms+offset)).toISOString().slice(11,23);
+$('vtt').onclick=()=>download('lightman.vtt','WEBVTT\n\n'+turns.map(t=>ts(t.start_ms)+' --> '+ts(t.end_ms)+'\nVoz '+t.voice+' — '+t.text.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')).join('\n\n')+'\n','text/vtt');
+$('quick').onclick=()=>$('play').click();
+m.addEventListener('play',()=>{$('quick').textContent='Ⅱ'});
+m.addEventListener('pause',()=>{$('quick').textContent='▶'});
+const scope=data.scope||{samples:[],quiet:[],medians:{},events:[],step_ms:40};
+let focusEvent=null,zoomed=false,savedSpeed=null;
+function restoreSpeed(){
+ if(savedSpeed!==null){$('speed').value=String(savedSpeed);m.playbackRate=savedSpeed;savedSpeed=null}
+}
+const precise=ms=>fmt(ms)+'.'+String(Math.floor(ms%1000)).padStart(3,'0');
+function graph(canvas,mode,baseline){
+ if(!canvas.clientWidth)return;
+ const w=canvas.clientWidth,h=canvas.clientHeight,ratio=window.devicePixelRatio||1;
+ if(canvas.width!==Math.round(w*ratio)||canvas.height!==Math.round(h*ratio)){
+  canvas.width=Math.round(w*ratio);canvas.height=Math.round(h*ratio)
+ }
+ const c=canvas.getContext('2d');c.setTransform(ratio,0,0,ratio,0,0);c.clearRect(0,0,w,h);
+ const x=ms=>w/2+(ms-position)*w/4000;
+ const y=v=>mode==='pitch'?h-(Math.max(60,Math.min(400,v))-60)*h/340:h/2;
+ c.fillStyle='#253745';for(let i=0;i<5;i++)c.fillRect(w*i/4,0,1,h);
+ if(baseline&&mode==='pitch'){c.fillStyle='#a5b7cb';for(let i=0;i<w;i+=6)c.fillRect(i,y(baseline),3,1)}
+ c.strokeStyle='#88efd0';c.lineWidth=1.8;c.beginPath();let pen=false;
+ for(let i=Math.max(0,Math.floor((position-2000)/40));i<Math.min(scope.samples.length,(position+2000)/40);i++){
+  const [hz,db]=scope.samples[i],left=x(i*40);
+  if(mode==='pitch'){if(hz){if(pen)c.lineTo(left,y(hz));else c.moveTo(left,y(hz));pen=true}else pen=false}
+  else{const a=Math.max(1,(60+db)*h/120);c.fillStyle=db<-40?'#eab27e':'#80ebcb';c.fillRect(left,h/2-a,Math.max(1,w/100-2),2*a)}
+ }
+ c.stroke();c.fillStyle='#fff';c.fillRect(w/2,0,1,h);
+}
+function drawFace(marks){
+ const available=m.readyState>=2&&m.videoWidth&&!m.seeking;
+ const canvas=$('overlay'),W=m.clientWidth,H=m.clientHeight;
+ if(!W||!H)return;
+ canvas.width=W;canvas.height=H;
+ const c=canvas.getContext('2d');
+ const eye=$('eyes'),mouth=$('mouth');
+ for(const el of [eye,mouth]){el.width=340;el.height=150}
+ m.style.transform='none';
+ $('zoom').disabled=!marks;
+ if(!available||!marks){if(data.publicDemo)$('subtitle').hidden=true;$('framebadge').textContent='SEM RASTREIO';return}
+ const vw=m.videoWidth,vh=m.videoHeight,k=Math.min(W/vw,H/vh),ox=(W-vw*k)/2,oy=(H-vh*k)/2;
+ let points=[];for(let i=2;i<marks.length;i+=2)points.push([marks[i]*vw/10000,marks[i+1]*vh/10000]);
+ const mid=(a,b)=>[(a[0]+b[0])/2,(a[1]+b[1])/2];
+ const distance=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]);
+ const eyeCenter=mid(points[0],points[1]),lipCenter=mid(points[2],points[3]),center=mid(eyeCenter,lipCenter);
+ const span=distance(points[0],points[1]);
+ function crop(target,pt,width){
+  const scale=target.width/width;
+  target.getContext('2d').drawImage(m,target.width/2-pt[0]*scale,target.height/2-pt[1]*scale,vw*scale,vh*scale);
+ }
+ crop(eye,eyeCenter,span*1.62);crop(mouth,lipCenter,span*1.23);
+ if(data.publicDemo)$('subtitle').hidden=!zoomed;
+ const z=zoomed?Math.max(1,Math.min(3.5,H/(span*k*1.85))):1;
+ const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+ const dx=clamp(W/2-(ox+center[0]*k)*z,W*(1-z),0),dy=clamp(H/2-(oy+center[1]*k)*z,H*(1-z),0);
+ m.style.transformOrigin='0 0';m.style.transform='translate('+dx+'px,'+dy+'px) scale('+z+')';
+ $('framebadge').textContent=zoomed?'DETALHE · '+z.toFixed(1).replace('.',',')+'×':'RASTREIO  /  25 Hz';
+ const p=points.map(([x,y])=>[(ox+x*k)*z+dx,(oy+y*k)*z+dy]);
+ function line(a,b,tone){
+  c.strokeStyle=tone;c.fillStyle=tone;c.lineWidth=1.5;c.setLineDash([3,3]);c.beginPath();c.moveTo(...a);c.lineTo(...b);c.stroke();
+  for(let pt of [a,b]){c.beginPath();c.arc(...pt,2.6,0,Math.PI*2);c.fill()}
+ }
+ line(p[0],p[1],'#7afbea');line(p[2],p[4],'#ffe193');line(p[4],p[3],'#ffe193');line(p[2],p[5],'#ffe193');line(p[5],p[3],'#ffe193');
+}
+function instrument(){
+ const frame=Math.floor(position/40),[hz,db]=scope.samples[frame]||[],marks=data.trace[frame]?.[3];
+ const t=turns[selected],live=t&&t.start_ms<=position&&t.end_ms>position;
+ const voice=live?t.voice:'?',base=!revision&&voice!=='?'?scope.medians[voice]:null;
+ $('precise').textContent=precise(position);
+ $('vlabel').textContent=voice==='?'?'Frequência da voz':'Frequência · Voz '+voice;
+ $('frequency').textContent=hz?Math.round(hz)+' Hz':'—';
+ const delta=hz&&base?Math.round((hz/base-1)*100):null;
+ $('difference').textContent=delta==null?'Sem comparação':(delta>0?'+':'')+delta+'%';
+ $('reference').textContent=base?'Mediana '+Math.round(base)+' Hz':'Sem referência';
+ $('loudness').textContent=db==null?'—':(db<=-99?'≤ −99':Math.round(db))+' dBFS';
+ $('level').style.width=Math.max(0,Math.min(100,((db??-100)+60)*100/60))+'%';
+ $('tilt').textContent=marks?'Olhos  '+marks[0].toFixed(1).replace('.',',')+'°':'Olhos  —';
+ $('gap').textContent=marks?'Lábios  '+marks[1].toFixed(1).replace('.',',')+'%':'Lábios  —';
+ graph($('pitchchart'),'pitch',base);
+ const words=live?t.text:'';
+ $('quote').textContent=words||'Intervalo entre falas';
+ $('subtitle').textContent=words;
+ if(m.videoWidth)drawFace(marks);else graph($('soundchart'),'level',null)
+}
+function markers(){
+ $('moments').replaceChildren();$('evidence').hidden=true;focusEvent=null;
+ const events=scope.events.filter(e=>!revision||!['repeat','pitch'].includes(e.kind));
+ $('howmany').textContent=events.length?'Selecione um trecho para examinar':'Sem destaques nesta amostra';
+ events.forEach((e,i)=>{
+  const b=btn('',()=>{
+   focusEvent=e;repeat=false;$('loop').setAttribute('aria-pressed','false');
+   m.pause();go(e.at);$('evidence').hidden=false;
+   $('reason').textContent=e.label+' · '+e.value+'  /  '+precise(e.at);
+   $('measure').textContent=e.detail;
+   for(const el of $('moments').children)el.setAttribute('aria-pressed',String(el===b))
+  });
+  b.append(node('small',String(i+1).padStart(2,'0')+'  /  '+precise(e.at)),node('b',e.label),node('span',e.value));
+  $('moments').append(b)
+ })
+}
+function hold(ms){repeat=false;$('loop').setAttribute('aria-pressed','false');m.pause();go(ms)}
+$('freeze').onclick=()=>hold(position);
+$('stepL').onclick=()=>hold(position-40);$('stepR').onclick=()=>hold(position+40);
+$('zoom').onclick=()=>{zoomed=!zoomed;$('zoom').textContent=zoomed?'Ver quadro inteiro':'Ampliar rosto';instrument()};
+function playWindow(margin,speed){
+ if(!focusEvent)return;
+ if(savedSpeed===null)savedSpeed=m.playbackRate;
+ $('speed').value=String(speed);m.playbackRate=speed;
+ sequence([[Math.max(0,focusEvent.at-margin),Math.min(dur,focusEvent.end+margin)]],true)
+}
+$('slow').onclick=()=>playWindow(950,.5);
+$('context').onclick=()=>playWindow(4000,1);
+function mediaReady(){
+ const video=Boolean(m.videoWidth);
+ $('viewport').hidden=!video;$('soundstage').hidden=video;
+ $('visions').hidden=!data.trace.length||!video;
+ if(selected>=0)instrument()
+}
+m.addEventListener('loadeddata',mediaReady);m.addEventListener('seeked',mediaReady);
+window.addEventListener('resize',mediaReady);
+if(data.live){
+ const again=node('a','Nova sessão');again.href='/live';again.target='_top';again.style.color='#80ebcb';$('save').parentElement.append(again);
+ $('mode').textContent='SINCRONIA  /  REVISÃO EM MEMÓRIA';
+ $('title').textContent=data.live_demo?'Ensaio com a entrevista pública':'Revisão da webcam';
+ $('intro').textContent='Captura encerrada · Janela a partir de '+fmt(data.from_ms)+' · A mídia fica nesta aba.';
+ $('attach').hidden=true;$('more').hidden=true;$('credit').hidden=!data.live_demo;
+ $('method').textContent=$('method').textContent.replace('Whisper Small','Whisper '+data.live_model).replace('A faixa âmbar','A faixa âmbar')+' TalkNet agregado em blocos. Os quadros são reamostrados a 25 Hz. Não há identificação de pessoas.';
+ notice(data.warnings.join(' '));
+ if(!turns.length){
+  for(const k of ['loop','back','next','markA','markB','vtt','compare'])$(k).disabled=true;
+ }
+}
+if(data.publicDemo){
+ $('title').textContent='Ética na pesquisa';
+ $('intro').textContent='Entrevista pública · 30 segundos · Três correções pela legenda original';
+ $('mode').textContent='SINCRONIA  /  ANÁLISE DE VÍDEO';
+ $('attach').hidden=true;$('more').hidden=true;$('guidance').hidden=false;
+ $('credit').hidden=false;
+ $('automatic').querySelector('small').textContent='Saída original do Whisper. A revisão usou as legendas do vídeo para corrigir Pós-Graduação, tríplice mimese e Ricoeur. Os tempos das correções são aproximados.';
+ $('subtitle').hidden=true;
+}
+$('method').textContent+=' A curva mostra F0 estimada por autocorrelação em janelas de 64 ms. A linha pontilhada indica a mediana da voz agrupada quando há pelo menos 2 segundos sonoros. O ângulo usa os cantos externos dos olhos. A distância entre eles serve de referência para a abertura labial. Destaques resumem até cinco ocorrências. Ao revisar falas, a comparação de frequência e as repetições originais são ocultadas.';
+markers();
+
+renderTurns();renderPairs();
+</script></body></html>

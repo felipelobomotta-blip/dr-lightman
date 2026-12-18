@@ -1,0 +1,17 @@
+{
+  "scope": "scripted development cases only, validation/pairs.py",
+  "negative": 28,
+  "positive": 12,
+  "before_fp": [
+    17,
+    18,
+    20,
+    22,
+    23,
+    24,
+    25
+  ],
+  "before_fn": [],
+  "after_fp": [],
+  "after_fn": []
+}

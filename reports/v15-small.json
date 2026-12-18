@@ -1,0 +1,195 @@
+{
+  "summary": {
+    "model": "small",
+    "later": false,
+    "filtered": 1,
+    "elapsed_seconds": 665.69,
+    "setting": "segmented offline replay with live ASR, no queue drops, no camera",
+    "recordings": 30,
+    "words": 2691,
+    "edits": 818,
+    "wer": 30.4
+  },
+  "rows": [
+    {
+      "id": "AL1",
+      "ref": 85,
+      "hyp": 79,
+      "edits": 12
+    },
+    {
+      "id": "AL2",
+      "ref": 80,
+      "hyp": 73,
+      "edits": 28
+    },
+    {
+      "id": "BA1",
+      "ref": 91,
+      "hyp": 89,
+      "edits": 20
+    },
+    {
+      "id": "BA2",
+      "ref": 91,
+      "hyp": 86,
+      "edits": 25
+    },
+    {
+      "id": "CE1",
+      "ref": 115,
+      "hyp": 109,
+      "edits": 17
+    },
+    {
+      "id": "CE2",
+      "ref": 87,
+      "hyp": 80,
+      "edits": 41
+    },
+    {
+      "id": "ES1",
+      "ref": 99,
+      "hyp": 97,
+      "edits": 19
+    },
+    {
+      "id": "GO1",
+      "ref": 83,
+      "hyp": 71,
+      "edits": 39
+    },
+    {
+      "id": "GO2",
+      "ref": 70,
+      "hyp": 63,
+      "edits": 23
+    },
+    {
+      "id": "MG1",
+      "ref": 91,
+      "hyp": 92,
+      "edits": 29
+    },
+    {
+      "id": "MG2",
+      "ref": 78,
+      "hyp": 60,
+      "edits": 22
+    },
+    {
+      "id": "MS1",
+      "ref": 96,
+      "hyp": 86,
+      "edits": 23
+    },
+    {
+      "id": "PA1",
+      "ref": 99,
+      "hyp": 89,
+      "edits": 44
+    },
+    {
+      "id": "PA2",
+      "ref": 109,
+      "hyp": 66,
+      "edits": 57
+    },
+    {
+      "id": "PB1",
+      "ref": 79,
+      "hyp": 73,
+      "edits": 24
+    },
+    {
+      "id": "PB2",
+      "ref": 69,
+      "hyp": 57,
+      "edits": 17
+    },
+    {
+      "id": "PE1",
+      "ref": 64,
+      "hyp": 57,
+      "edits": 24
+    },
+    {
+      "id": "PE2",
+      "ref": 69,
+      "hyp": 63,
+      "edits": 11
+    },
+    {
+      "id": "PI1",
+      "ref": 79,
+      "hyp": 76,
+      "edits": 21
+    },
+    {
+      "id": "PR1",
+      "ref": 77,
+      "hyp": 76,
+      "edits": 18
+    },
+    {
+      "id": "PR2",
+      "ref": 98,
+      "hyp": 85,
+      "edits": 17
+    },
+    {
+      "id": "RJ1",
+      "ref": 78,
+      "hyp": 67,
+      "edits": 29
+    },
+    {
+      "id": "RJ2",
+      "ref": 118,
+      "hyp": 103,
+      "edits": 22
+    },
+    {
+      "id": "RO1",
+      "ref": 68,
+      "hyp": 64,
+      "edits": 41
+    },
+    {
+      "id": "RO2",
+      "ref": 119,
+      "hyp": 115,
+      "edits": 50
+    },
+    {
+      "id": "RS1",
+      "ref": 80,
+      "hyp": 76,
+      "edits": 12
+    },
+    {
+      "id": "RS2",
+      "ref": 121,
+      "hyp": 114,
+      "edits": 26
+    },
+    {
+      "id": "SE1",
+      "ref": 102,
+      "hyp": 85,
+      "edits": 34
+    },
+    {
+      "id": "SP1",
+      "ref": 77,
+      "hyp": 66,
+      "edits": 42
+    },
+    {
+      "id": "SP2",
+      "ref": 119,
+      "hyp": 115,
+      "edits": 31
+    }
+  ]
+}
