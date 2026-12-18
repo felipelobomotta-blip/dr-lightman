@@ -1,8 +1,16 @@
 # Scope and credits
 
-Original Lightman Studio code is released under the [MIT License](LICENSE) by Felipe Lobo. Independent terms apply to third-party components.
+Original Dr. Lightman code is released under the [MIT License](LICENSE) by Felipe Lobo. Independent terms apply to third-party components.
 
-## Media included
+## Historic recordings
+
+The source pages identify these works as public domain in the United States. Check the rules in your jurisdiction. No affiliation or endorsement is implied. The archive includes unaltered speech, cuts, format conversion, derived measurements, automatic transcripts and a screenshot from the Kennedy recording.
+
+- [President Kennedy’s Speech at Rice University](https://commons.wikimedia.org/wiki/File:President_Kennedy%27s_Speech_at_Rice_University.ogv) · NASA Video, 12 September 1962. Excerpt 09:02.100–09:22.900, H.264 at 25 fps with AAC audio.
+- [Neil Armstrong small step](https://commons.wikimedia.org/wiki/File:Neil_Armstrong_small_step.wav) · Neil Armstrong / NASA, 20 July 1969. Full recording converted to mono AAC.
+- [Tear down this wall](https://commons.wikimedia.org/wiki/File:Tear_down_this_wall.ogv) · White House / Miller Center, 12 June 1987. Excerpt 11:20–12:04, H.264 at 25 fps with AAC audio.
+
+## Brazilian interview
 
 [Uma conversa sobre ética na pesquisa e no jornalismo científico](https://commons.wikimedia.org/wiki/File%3AUma_conversa_sobre_%C3%A9tica_na_pesquisa_e_no_jornalismo_cient%C3%ADfico_-_Entrevista_com_Dra._Ana_Beatriz_Tuma.webm), Gustavo Alves Machado with Ana Beatriz Tuma. The 01:00–01:30 excerpt, conversion to 25 fps, annotations, derived waveform, [demo film](docs/lightman-live.mp4) and [animated preview](docs/live-preview.gif) are under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). The viewer documents corrections and displays the original transcription. The film adds face and voice overlays, an automatic transcript, audio fades and credits. The preview is an excerpt of that film. No endorsement is implied.
 

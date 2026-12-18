@@ -30,3 +30,7 @@ The [public 30 s clip at media rate](../reports/v15-live.json) yielded 743 image
 Visual references use medians and median absolute deviations. Markers for tilt and lip aperture require three consecutive frames above their respective thresholds. A break in tracking longer than 600 ms resets the visual reference. A brief movement marker describes a coefficient excursion over 60–500 ms with at least two elevated samples. Camera angle, ordinary blinks and frame loss all affect it. There is no validated link here between these markers and a person's honesty or internal experience.
 
 A prospective study would need consented new participants, independent annotations, speaker-separated evaluation, and denominators for false prompts and missed differences. No such study was run.
+
+## English archive checks
+
+[Archive Lab](archive.md) documents two recognition passes, the camera-cut control, 20 English comparison cases and the latest media-rate replay. No English population word error rate is available.

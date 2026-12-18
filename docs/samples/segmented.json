@@ -1,0 +1,165 @@
+[
+  {
+    "source": "kennedy.mp4",
+    "turns": [
+      {
+        "start_ms": 400,
+        "end_ms": 2020,
+        "timed_words": 7,
+        "text": "We choose to go to the moon!",
+        "check_audio": false
+      },
+      {
+        "start_ms": 3000,
+        "end_ms": 4720,
+        "timed_words": 7,
+        "text": "We choose to go to the moon.",
+        "check_audio": false
+      },
+      {
+        "start_ms": 10970,
+        "end_ms": 11970,
+        "timed_words": 2,
+        "text": "We choose...",
+        "check_audio": false
+      },
+      {
+        "start_ms": 12000,
+        "end_ms": 15160,
+        "timed_words": 13,
+        "text": "to go to the moon in this decade and do the other things.",
+        "check_audio": true
+      },
+      {
+        "start_ms": 15700,
+        "end_ms": 18880,
+        "timed_words": 10,
+        "text": "not because they are easy, but because they are hard.",
+        "check_audio": false
+      },
+      {
+        "start_ms": 19600,
+        "end_ms": 20880,
+        "timed_words": 0,
+        "text": "Because that go-",
+        "check_audio": true
+      }
+    ],
+    "markers": [
+      {
+        "start_ms": 400,
+        "label": "Repeated phrase"
+      }
+    ]
+  },
+  {
+    "source": "reagan.mp4",
+    "turns": [
+      {
+        "start_ms": 0,
+        "end_ms": 380,
+        "timed_words": 1,
+        "text": "Europe.",
+        "check_audio": false
+      },
+      {
+        "start_ms": 1430,
+        "end_ms": 3090,
+        "timed_words": 4,
+        "text": "If you seek liberalization,",
+        "check_audio": false
+      },
+      {
+        "start_ms": 3780,
+        "end_ms": 5360,
+        "timed_words": 5,
+        "text": "come here to this gate.",
+        "check_audio": false
+      },
+      {
+        "start_ms": 6750,
+        "end_ms": 6770,
+        "timed_words": 1,
+        "text": "Mr.",
+        "check_audio": false
+      },
+      {
+        "start_ms": 7330,
+        "end_ms": 8630,
+        "timed_words": 2,
+        "text": "Gorbachev, open.",
+        "check_audio": false
+      },
+      {
+        "start_ms": 9000,
+        "end_ms": 9700,
+        "timed_words": 2,
+        "text": "This gate.",
+        "check_audio": false
+      },
+      {
+        "start_ms": 29220,
+        "end_ms": 29820,
+        "timed_words": 1,
+        "text": "Mr.",
+        "check_audio": false
+      },
+      {
+        "start_ms": 29940,
+        "end_ms": 30700,
+        "timed_words": 1,
+        "text": "Gorbachev,",
+        "check_audio": false
+      },
+      {
+        "start_ms": 34080,
+        "end_ms": 34980,
+        "timed_words": 1,
+        "text": "Mr.",
+        "check_audio": false
+      },
+      {
+        "start_ms": 35220,
+        "end_ms": 35980,
+        "timed_words": 1,
+        "text": "Gorbachev.",
+        "check_audio": false
+      },
+      {
+        "start_ms": 36460,
+        "end_ms": 38580,
+        "timed_words": 4,
+        "text": "Tear down this wall.",
+        "check_audio": false
+      }
+    ],
+    "markers": []
+  },
+  {
+    "source": "armstrong.m4a",
+    "turns": [
+      {
+        "start_ms": 3470,
+        "end_ms": 5110,
+        "timed_words": 8,
+        "text": "I'm going to step off the limb now.",
+        "check_audio": true
+      },
+      {
+        "start_ms": 15290,
+        "end_ms": 17530,
+        "timed_words": 6,
+        "text": "That's one small step for man.",
+        "check_audio": false
+      },
+      {
+        "start_ms": 20480,
+        "end_ms": 22960,
+        "timed_words": 5,
+        "text": "One science leap for mankind.",
+        "check_audio": true
+      }
+    ],
+    "markers": []
+  }
+]

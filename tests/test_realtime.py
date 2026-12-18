@@ -33,7 +33,7 @@ LOUD = np.full(1600, 0.3, np.float32)
 class LocalOnly(unittest.TestCase):
     def test_options(self):
         self.assertEqual(
-            validate({}), dict(camera=0, mic=None, demo=False, model="small")
+            validate({}), dict(camera=0, mic=None, demo=False, model="small", language="en")
         )
         for bad in (
             dict(camera=True),
@@ -237,7 +237,7 @@ class Movement(unittest.TestCase):
                 onset=1440,
                 at=1520,
                 end=1600,
-                label="Pálpebras",
+                label="Eyelids",
                 value="160 ms",
                 detail="Teste",
             )

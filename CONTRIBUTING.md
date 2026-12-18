@@ -22,3 +22,5 @@ $py = ".\.venv\Scripts\python.exe"
 The last command streams part of a pinned FLEURS archive over HTTPS. The older Tiny counts are archived. Running the current pipeline with a different checkpoint would not reconstruct the old segmenter.
 
 For a behavior change, add one case that should produce a review prompt and one nearby case where the system should abstain. Describe limitations, settings and denominators. Keep third-party model files, private recordings and test transcripts out of Git. Use [the protocol](docs/protocol.md) to distinguish a regression test from independent evaluation.
+
+See [Archive Lab](docs/archive.md) to rebuild the English recordings, transcripts and single-file demo.

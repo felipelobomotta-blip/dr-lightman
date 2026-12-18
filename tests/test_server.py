@@ -22,7 +22,7 @@ class Loopback(unittest.TestCase):
         cls.server.server_close()
         cls.thread.join(2)
 
-    def send(self, path, body=None, origin=None):
+    def send(self, path, body=None, origin=None, byte_range=None):
         c = http.client.HTTPConnection(*self.server.server_address, timeout=5)
         try:
             headers = {
@@ -30,6 +30,8 @@ class Loopback(unittest.TestCase):
                 "Content-Type": "application/json",
                 "X-Lightman": "live",
             }
+            if byte_range:
+                headers["Range"] = byte_range
             c.request(
                 "GET" if body is None else "POST",
                 path,
@@ -65,6 +67,39 @@ class Loopback(unittest.TestCase):
         self.assertEqual(body[4:8], b"ftyp")
         self.assertEqual(self.send("/docs/other.mp4")[0], 404)
         self.assertIsNone(hub.proc)
+
+    def test_seekable_clips(self):
+        for name in ("kennedy.mp4", "reagan.mp4", "armstrong.m4a"):
+            url = "/docs/samples/" + name
+            raw = (Path(__file__).resolve().parents[1] / url[1:]).read_bytes()
+            for spec, expected in (
+                ("3-9", raw[3:10]),
+                ("-7", raw[-7:]),
+                (f"{len(raw)-7}-", raw[-7:]),
+            ):
+                code, headers, body = self.send(url, byte_range="bytes=" + spec)
+                self.assertEqual(code, 206)
+                self.assertEqual(headers["Accept-Ranges"], "bytes")
+                self.assertEqual(body, expected)
+                self.assertEqual(int(headers["Content-Length"]), len(expected))
+
+    def test_past_end(self):
+        code, headers, body = self.send(
+            "/docs/samples/kennedy.mp4", byte_range="bytes=999999999-"
+        )
+        self.assertEqual(code, 416)
+        self.assertTrue(headers["Content-Range"].startswith("bytes */"))
+        self.assertEqual(body, b"")
+
+    def test_gallery_allowlist(self):
+        for name in ("/docs/gallery.html", "/docs/logo.svg"):
+            self.assertEqual(self.send(name)[0], 200)
+        for name in (
+            "/docs/samples/../logo.svg",
+            "/docs/samples/other.mp4",
+            "/docs/samples/segmented.json",
+        ):
+            self.assertEqual(self.send(name)[0], 404)
 
     def test_cross_site_start_blocked(self):
         self.assertEqual(

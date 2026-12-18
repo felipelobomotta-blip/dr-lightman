@@ -144,7 +144,7 @@ def bundle(audio, turns, engine):
         turns=turns,
         engine=engine,
         trace=[],
-        video={"status": "Somente áudio"},
+        video={"status": "Audio only"},
         warnings=[],
         pairs=[],
         demo=False,

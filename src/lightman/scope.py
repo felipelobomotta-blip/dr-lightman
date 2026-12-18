@@ -71,23 +71,61 @@ def landmarks(face, width, height):
     return [tilt, gap, *coords.flatten().tolist()]
 
 
+def adjacent_repeat(previous, current):
+    """Check neighboring ASR turns. No assumption about speaker identity."""
+    if not previous or previous.get("uncertain") or current.get("uncertain"):
+        return None
+    a, b = previous["words"], current["words"]
+    if not 2 <= len(a) <= 12 or len(a) != len(b):
+        return None
+    # Allow a breath between two complete, longer clauses.
+    limit = 1500 if len(a) >= 5 else 800
+    if not 0 <= b[0]["start_ms"] - a[-1]["end_ms"] <= limit:
+        return None
+    if any(w["origin"] not in ("Whisper", "WhisperX") for w in a + b):
+        return None
+
+    def tokens(words):
+        return [re.sub(r"[^\w]", "", w["text"].casefold()) for w in words]
+
+    key = tokens(a)
+    if not all(key) or key != tokens(b):
+        return None
+    return dict(
+        kind="repeat",
+        at=a[0]["start_ms"],
+        end=b[-1]["end_ms"],
+        label="Repeated phrase",
+        value="2×",
+        detail="“" + " ".join(key) + "” occurs in adjacent turns. Verify the speakers.",
+    )
+
+
 def repetitions(turns):
     events = []
     for turn in turns:
+        if turn.get("uncertain"):
+            continue
         words = turn["words"]
         tokens = [re.sub(r"[^\wÀ-ÿ]", "", x["text"].casefold()) for x in words]
         i = 0
         while i < len(words):
-            for n in (3, 2, 1):
+            # Prefer the shortest repeating unit, including a full repeated clause.
+            for n in range(1, min(12, (len(words) - i) // 2) + 1):
                 part = tokens[i : i + n]
                 if not all(part) or len(part) != n:
                     continue
                 j = i + n
-                while (
-                    tokens[j : j + n] == part
-                    and words[j]["start_ms"] - words[j - 1]["end_ms"] <= 800
+                while tokens[j : j + n] == part and all(
+                    0 <= words[k]["start_ms"] - words[k - 1]["end_ms"] <= 800
+                    for k in range(j, j + n)
                 ):
                     j += n
+                if any(
+                    not 0 <= words[k]["start_ms"] - words[k - 1]["end_ms"] <= 800
+                    for k in range(i + 1, i + n)
+                ):
+                    continue
                 if j == i + n or any(
                     w["origin"] not in ("WhisperX", "Whisper") for w in words[i:j]
                 ):
@@ -97,18 +135,22 @@ def repetitions(turns):
                         kind="repeat",
                         at=words[i]["start_ms"],
                         end=words[j - 1]["end_ms"],
-                        label="Repetição",
+                        label="Repetition",
                         value=f"{(j - i) // n}×",
                         detail="“"
                         + " ".join(part)
-                        + "” aparece em sequência na transcrição. Confira o áudio.",
+                        + "” repeats in the transcript. Check the audio.",
                     )
                 )
                 i = j
                 break
             else:
                 i += 1
-    return events
+    for prev, current in zip(turns, turns[1:]):
+        hit = adjacent_repeat(prev, current)
+        if hit:
+            events.append(hit)
+    return sorted(events, key=lambda e: e["at"])
 
 
 def summarize(data, samples, quiet):
@@ -135,9 +177,9 @@ def summarize(data, samples, quiet):
                 kind="quiet",
                 at=a,
                 end=b,
-                label="Som baixo",
+                label="Low audio",
                 value=f"{b - a} ms",
-                detail="O nível ficou abaixo de −40 dBFS. Pode haver uma pausa, edição ou mudança de microfone.",
+                detail="Audio fell below −40 dBFS. Check for pauses, edits or microphone changes.",
             )
         )
     best = {}
@@ -169,14 +211,14 @@ def summarize(data, samples, quiet):
             hz = round(float(np.median(local)))
             delta = (hz / ref - 1) * 100
             if delta >= 15:
-                ref_label = str(ref).replace(".", ",")
+                ref_label = str(ref)
                 rank(
                     "pitch",
                     delta,
                     i * 40,
-                    "Voz mais aguda",
+                    "Pitch increase",
                     f"+{delta:.0f}%",
-                    f"Mediana de 200 ms em {hz} Hz. Referência da voz {v} em {ref_label} Hz. O valor instantâneo pode variar.",
+                    f"200 ms median of {hz} Hz. Voice {v} baseline of {ref_label} Hz. Instantaneous pitch can vary.",
                 )
     trace = data["trace"]
     for i in range(1, len(trace) - 1):
@@ -190,18 +232,18 @@ def summarize(data, samples, quiet):
                 "tilt",
                 abs(angle),
                 i * 40,
-                "Inclinação",
-                f"{angle:+.1f}°".replace(".", ","),
-                "Ângulo da linha dos olhos em relação à imagem. A câmera também pode estar inclinada.",
+                "Eye-line tilt",
+                f"{angle:+.1f}°",
+                "Eye-line angle in the image. The camera can also be tilted.",
             )
         if gap >= 4:
             rank(
                 "lips",
                 gap,
                 i * 40,
-                "Abertura labial",
-                f"{gap:.1f}%".replace(".", ","),
-                "Distância entre os lábios dividida pela distância entre os cantos externos dos olhos.",
+                "Lip gap",
+                f"{gap:.1f}%",
+                "Lip separation divided by the distance between the outer eye corners.",
             )
     selected = []
     for event in (

@@ -31,7 +31,7 @@ def evaluate():
         }
     rows = []
     seen = set()
-    session = Session({"model": "small"})
+    session = Session({"language": "pt", "model": "small"})
     session.speech_q = Queue()
     with (
         urllib.request.urlopen(URL + "audio/test.tar.gz", timeout=90) as response,

@@ -2,6 +2,7 @@
 
 import argparse
 import json
+import re
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 import sys
@@ -15,8 +16,18 @@ from lightman.stream_hub import discard_rejected_body, handle, hub
 
 PAGES = {
     "/": "index.html",
+    "/docs/gallery.html": "docs/gallery.html",
     "/live": "src/lightman/realtime.html",
     "/reports/entrevista-v13.html": "reports/entrevista-v13.html",
+}
+
+
+ASSETS = {
+    "/docs/lightman-live.mp4": "video/mp4",
+    "/docs/samples/kennedy.mp4": "video/mp4",
+    "/docs/samples/reagan.mp4": "video/mp4",
+    "/docs/samples/armstrong.m4a": "audio/mp4",
+    "/docs/logo.svg": "image/svg+xml",
 }
 
 
@@ -25,9 +36,33 @@ class Handler(BaseHTTPRequestHandler):
         pass
 
     def respond(self, body, typ, status):
+        media = typ in ("video/mp4", "audio/mp4")
+        size = len(body)
+        content_range = None
+        if media and "Range" in self.headers:
+            # A single range is sufficient for native HTML audio/video seeking.
+            match = re.fullmatch(
+                r"bytes=([0-9]{0,16})-([0-9]{0,16})", self.headers["Range"]
+            )
+            if match and any(match.groups()):
+                a, b = match.groups()
+                first = int(a) if a else max(0, size - int(b))
+                last = min(size - 1, int(b)) if a and b else size - 1
+                if first <= last:
+                    status = 206
+                    content_range = f"bytes {first}-{last}/{size}"
+                    body = body[first : last + 1]
+                else:
+                    status = 416
+                    content_range = f"bytes */{size}"
+                    body = b""
         self.send_response(status)
+        if media:
+            self.send_header("Accept-Ranges", "bytes")
+        if content_range:
+            self.send_header("Content-Range", content_range)
         self.send_header(
-            "Content-Type", typ if typ == "video/mp4" else typ + "; charset=utf-8"
+            "Content-Type", typ if typ in ASSETS.values() else typ + "; charset=utf-8"
         )
         self.send_header("Content-Length", str(len(body)))
         self.send_header("Cache-Control", "no-store")
@@ -39,7 +74,11 @@ class Handler(BaseHTTPRequestHandler):
             "default-src 'self'; connect-src 'self'; img-src data: 'self'; media-src data: blob: 'self'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; object-src 'none'; base-uri 'none'",
         )
         self.end_headers()
-        self.wfile.write(body)
+        try:
+            self.wfile.write(body)
+        except (BrokenPipeError, ConnectionResetError, ConnectionAbortedError):
+            # Navigation, seeking and switching clips can cancel an in-flight response.
+            self.close_connection = True
 
     def _send_json(self, data, status=200):
         self.respond(
@@ -58,10 +97,8 @@ class Handler(BaseHTTPRequestHandler):
         path = urlsplit(self.path).path
         if not self.local():
             return self._send_html("Local access only", 403)
-        if path == "/docs/lightman-live.mp4":
-            return self.respond(
-                (ROOT / "docs/lightman-live.mp4").read_bytes(), "video/mp4", 200
-            )
+        if path in ASSETS:
+            return self.respond((ROOT / path[1:]).read_bytes(), ASSETS[path], 200)
         if path not in PAGES:
             return self._send_html("Not found", 404)
         self.respond((ROOT / PAGES[path]).read_bytes(), "text/html", 200)
@@ -90,7 +127,7 @@ class Handler(BaseHTTPRequestHandler):
                 raise ValueError
             ctx = text_report(body["text"])["interview_context"]
         except (ValueError, TypeError, RecursionError):
-            return self._send_json({"error": "Confira o texto e os horários."}, 400)
+            return self._send_json({"error": "Check the text and timestamps."}, 400)
         self._send_json(dict(pairs=ctx["contradictions"], unknown=ctx["unknown_turns"]))
 
 
@@ -102,7 +139,7 @@ def main():
     args = parser.parse_args()
     with ThreadingHTTPServer(("127.0.0.1", args.port), Handler) as server:
         url = f"http://127.0.0.1:{server.server_port}/" + ("live" if args.live else "")
-        print("Lightman Studio", url, flush=True)
+        print("Dr. Lightman", url, flush=True)
         if not args.no_browser:
             webbrowser.open(url)
         try:

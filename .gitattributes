@@ -2,4 +2,5 @@
 *.cmd text eol=crlf
 reports/entrevista-v13.html -text -diff
 *.mp4 binary
+*.m4a binary
 *.gif binary

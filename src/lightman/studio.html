@@ -1,7 +1,7 @@
-<!doctype html><html lang="pt-BR"><head><meta charset="utf-8">
+<!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer">
-<title>Sincronia · Lightman Studio</title>
+<title>Review · Dr. Lightman</title>
 <style>
 :root{color-scheme:dark;--bg:#0a1017;--panel:#101a25;--line:#243344;--ink:#edf3fb;--sub:#a2b4c8;--mint:#80ebcb;--purple:#bba4ff;--gold:#ffd28d}
 *{box-sizing:border-box}body{background:radial-gradient(ellipse at 12% -20%,#14313b,transparent 52%),var(--bg);margin:0;color:var(--ink);font:15px/1.5 "Segoe UI",system-ui,sans-serif;min-height:100vh}
@@ -51,55 +51,58 @@ footer{padding:18px 0}summary{cursor:pointer;color:#cdd7e8}details{margin:12px 0
 
 
 </style></head><body><main>
-<header><div class="logo"><svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#80ebcb"/><path d="M7 16v4m5-10v16m6-20v24m6-18v12m5-9v6" stroke="#12323b" stroke-width="2.7" stroke-linecap="round"/></svg><b>Lightman <span>Studio</span></b></div>
-<div class="row"><span class="badge">● &nbsp; Local</span><button id="vtt">Legendas .vtt</button><button id="save">↓ &nbsp; Exportar revisão</button></div></header>
-<div class="top"><div><span class="tag" id="mode"></span><h1 id="title"></h1><p class="sub" id="intro"></p></div><div id="attach"><label class="button" for="file">Vincular mídia original</label><input type="file" id="file" hidden></div></div>
+<header><div class="logo"><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Dr. Lightman" viewBox="0 0 96 96" width="36" height="36"><rect width="96" height="96" rx="24" fill="#83f4d0"/>
+<g fill="none" stroke="#09212c" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+<path d="M12 48Q48 1 84 48Q48 95 12 48Z"/>
+<path d="M30 48h5m7-10v20m10-28v36m10-24v12m7-6h1"/></g></svg><b>Dr. <span>Lightman</span></b></div>
+<div class="row"><span class="badge">● &nbsp; Local</span><button id="vtt">Captions .vtt</button><button id="save">↓ &nbsp; Export review</button></div></header>
+<div class="top"><div><span class="tag" id="mode"></span><h1 id="title"></h1><p class="sub" id="intro"></p></div><div id="attach"><label class="button" for="file">Link original media</label><input type="file" id="file" hidden></div></div>
 <p id="status" role="status"></p>
 <section class="panel player"><div class="scope" id="scope">
  <div class="stage">
   <div class="viewport" id="viewport" hidden>
    <video id="screen" playsinline preload="metadata" hidden></video>
    <canvas id="overlay" aria-hidden="true"></canvas>
-   <div class="framebadge" id="framebadge">VÍDEO ORIGINAL</div>
-   <button id="quick" style="position:absolute;bottom:10px;left:12px;z-index:2;background:#051521df;color:white" aria-label="Reproduzir ou pausar o vídeo">▶</button><button id="zoom">Ampliar rosto</button>
+   <div class="framebadge" id="framebadge">ORIGINAL VIDEO</div>
+   <button id="quick" style="position:absolute;bottom:10px;left:12px;z-index:2;background:#051521df;color:white" aria-label="Play or pause video">▶</button><button id="zoom">Zoom to face</button>
    <div id="subtitle"></div>
   </div>
-  <div id="soundstage"><span class="tag">Janela de áudio · 4 segundos</span><canvas id="soundchart"></canvas><div id="quote"></div></div>
+  <div id="soundstage"><span class="tag">Audio window · 4 seconds</span><canvas id="soundchart"></canvas><div id="quote"></div></div>
  </div>
  <div class="instruments">
-  <div class="split"><b class="tag" id="vlabel">Frequência da voz</b><small id="precise"></small></div>
-  <div class="metrics"><strong id="frequency">—</strong><div><b id="difference">—</b><small id="reference">Sem referência</small></div></div>
-  <canvas id="pitchchart" aria-label="Frequência da voz nos quatro segundos ao redor do cursor"></canvas>
-  <div class="split"><small>Nível do áudio</small><span id="loudness"></span></div><div class="meter"><div id="level"></div></div>
-  <div id="visions" hidden><div class="split"><b class="tag">Detalhes do quadro</b><small>MediaPipe</small></div>
-   <div class="insets"><div><canvas id="eyes"></canvas><small id="tilt">Olhos</small></div><div><canvas id="mouth"></canvas><small id="gap">Lábios</small></div></div>
+  <div class="split"><b class="tag" id="vlabel">Estimated pitch</b><small id="precise"></small></div>
+  <div class="metrics"><strong id="frequency">—</strong><div><b id="difference">—</b><small id="reference">No baseline</small></div></div>
+  <canvas id="pitchchart" aria-label="Pitch in the four seconds around the cursor"></canvas>
+  <div class="split"><small>Audio level</small><span id="loudness"></span></div><div class="meter"><div id="level"></div></div>
+  <div id="visions" hidden><div class="split"><b class="tag">Frame details</b><small>MediaPipe</small></div>
+   <div class="insets"><div><canvas id="eyes"></canvas><small id="tilt">Eyes</small></div><div><canvas id="mouth"></canvas><small id="gap">Lips</small></div></div>
   </div>
  </div>
 </div>
 <div class="inspector">
- <div class="split"><div class="row"><b class="tag">Em foco</b><small id="howmany"></small></div><div class="row"><button id="freeze">Congelar</button><button id="stepL" aria-label="Voltar 40 milissegundos">−40 ms</button><button id="stepR" aria-label="Avançar 40 milissegundos">+40 ms</button></div></div>
+ <div class="split"><div class="row"><b class="tag">In focus</b><small id="howmany"></small></div><div class="row"><button id="freeze">Freeze</button><button id="stepL" aria-label="Back 40 milliseconds">−40 ms</button><button id="stepR" aria-label="Forward 40 milliseconds">+40 ms</button></div></div>
  <div id="moments"></div>
- <div class="split" id="evidence" hidden><div><b id="reason"></b><p id="measure"></p></div><div class="row"><button id="slow" class="primary">▶ Rever a 0,5×</button><button id="context">Ouvir contexto</button></div></div>
+ <div class="split" id="evidence" hidden><div><b id="reason"></b><p id="measure"></p></div><div class="row"><button id="slow" class="primary">▶ Replay at 0.5×</button><button id="context">Hear context</button></div></div>
 </div>
 
-<div class="controls"><button class="primary" id="play">▶ &nbsp; Reproduzir</button><button id="back" aria-label="Fala anterior">❮</button><button id="next" aria-label="Próxima fala">❯</button>
+<div class="controls"><button class="primary" id="play">▶ &nbsp; Play</button><button id="back" aria-label="Previous turn">❮</button><button id="next" aria-label="Next turn">❯</button>
 <span id="clock"></span><small id="total"></small><span class="spacer"></span>
-<button id="loop" aria-pressed="false">↻ &nbsp; Repetir fala</button>
-<select id="speed" aria-label="Velocidade"><option value="0.25">0,25×</option><option value="0.5">0,5×</option><option value="0.65">0,65×</option><option value="0.85">0,85×</option><option value="1" selected>1×</option><option value="1.25">1,25×</option><option value="1.5">1,5×</option></select></div>
-<canvas id="wave" tabindex="0" role="slider" aria-label="Posição na gravação em segundos" aria-valuemin="0"></canvas>
-<div class="split"><small id="legend"></small><span id="signal"></span></div><div id="words"></div><div class="controls" style="margin-top:8px"><small>Comparação manual</small><button id="markA">Marcar A</button><button id="markB">Marcar B</button><button id="manual" disabled>▶ Ouvir seleção</button></div></section>
+<button id="loop" aria-pressed="false">↻ &nbsp; Loop turn</button>
+<select id="speed" aria-label="Speed"><option value="0.25">0.25×</option><option value="0.5">0.5×</option><option value="0.65">0.65×</option><option value="0.85">0.85×</option><option value="1" selected>1×</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option></select></div>
+<canvas id="wave" tabindex="0" role="slider" aria-label="Recording position in seconds" aria-valuemin="0"></canvas>
+<div class="split"><small id="legend"></small><span id="signal"></span></div><div id="words"></div><div class="controls" style="margin-top:8px"><small>Manual comparison</small><button id="markA">Mark A</button><button id="markB">Mark B</button><button id="manual" disabled>▶ Play selection</button></div></section>
 <div class="columns"><section class="panel"><div class="head">
-<div class="split"><h2 id="count"></h2><input type="search" id="search" placeholder="Buscar na fala" aria-label="Buscar na fala"></div>
-<div id="guidance" class="sub" style="margin-top:10px">Confira cada voz e marque quem pergunta e quem responde. Use o lápis para corrigir a transcrição ou separar pessoas por número.</div></div>
-<details id="automatic" style="margin:14px 20px" hidden><summary>Auditar a transcrição automática</summary><small>Segunda análise do áudio sintético, sem fornecer o roteiro ou os papéis. Confira como o modelo escreveu “recibo” e dividiu a resposta final.</small><div id="unreviewed"></div></details><div id="list"></div></section>
-<aside class="panel right"><div class="split"><h2>Comparar versões</h2><button id="compare">Recalcular</button></div>
+<div class="split"><h2 id="count"></h2><input type="search" id="search" placeholder="Search speech" aria-label="Search speech"></div>
+<div id="guidance" class="sub" style="margin-top:10px">Verify each voice and assign questions and answers. Use the pencil to edit the transcript or separate speakers by number.</div></div>
+<details id="automatic" style="margin:14px 20px" hidden><summary>Audit automatic transcript</summary><small>Second pass over synthetic audio without the script or roles. Check how the model transcribed “recibo” and split the last answer.</small><div id="unreviewed"></div></details><div id="list"></div></section>
+<aside class="panel right"><div class="split"><h2>Compare answers</h2><button id="compare">Recalculate</button></div>
 <p id="summary" class="sub" style="margin-top:6px"></p><div id="pairs"></div>
-<button id="more" class="primary">▶ &nbsp; Ouvir a última resposta</button>
-<div class="notes"><label for="note"><b>Notas de revisão</b></label><textarea id="note" placeholder="O que precisa ser conferido?"></textarea><small>As edições ficam nesta aba. Exporte a revisão antes de sair.</small></div></aside></div>
-<footer><p id="credit" hidden style="margin-bottom:12px"><a style="color:#93dccc" rel="noreferrer" href="https://commons.wikimedia.org/wiki/File%3AUma_conversa_sobre_%C3%A9tica_na_pesquisa_e_no_jornalismo_cient%C3%ADfico_-_Entrevista_com_Dra._Ana_Beatriz_Tuma.webm">Entrevista com Ana Beatriz Tuma</a> de Gustavo Alves Machado · 01:00 a 01:30 · Corte, conversão a 25 fps e anotações visuais sob <a style="color:#93dccc" href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noreferrer">CC BY-SA 4.0</a>. Uso didático, sem endosso.</p><b>Para revisão humana.</b> Uma divergência pode refletir contexto, memória ou erro de transcrição. Nenhum sinal comprova mentira, emoção ou diagnóstico.
-<details><summary>Método e limitações</summary><p id="method"></p></details></footer>
-<dialog id="editor"><form id="editform"><h2>Corrigir fala</h2><textarea maxlength="5000" required id="phrase"></textarea><label>Número da pessoa <input id="person" placeholder="?" maxlength="4" pattern="[1-9][0-9]{0,3}|[?]" required></label><small>Use o mesmo número para a mesma pessoa. Se não souber, use ?. Correções de texto mantêm apenas o tempo da fala inteira.</small>
-<div class="row"><button type="button" id="cancel">Cancelar</button><button class="primary">Aplicar</button></div></form></dialog>
+<button id="more" class="primary">▶ &nbsp; Play last answer</button>
+<div class="notes"><label for="note"><b>Review notes</b></label><textarea id="note" placeholder="What needs checking?"></textarea><small>Edits stay in this tab. Export before leaving.</small></div></aside></div>
+<footer><p id="credit" hidden style="margin-bottom:12px"><a style="color:#93dccc" rel="noreferrer" href="https://commons.wikimedia.org/wiki/File%3AUma_conversa_sobre_%C3%A9tica_na_pesquisa_e_no_jornalismo_cient%C3%ADfico_-_Entrevista_com_Dra._Ana_Beatriz_Tuma.webm">Interview with Ana Beatriz Tuma</a> by Gustavo Alves Machado · 01:00 to 01:30 · Excerpt, conversion to 25 fps and visual annotations under <a style="color:#93dccc" href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noreferrer">CC BY-SA 4.0</a>. Educational use. No endorsement implied.</p><b>For human review.</b> Differences can reflect context, memory or transcription errors. Signals cannot establish dishonesty, emotions or a diagnosis.
+<details><summary>Method and limitations</summary><p id="method"></p></details></footer>
+<dialog id="editor"><form id="editform"><h2>Edit speech</h2><textarea maxlength="5000" required id="phrase"></textarea><label>Speaker number <input id="person" placeholder="?" maxlength="4" pattern="[1-9][0-9]{0,3}|[?]" required></label><small>Use one number per person. Choose ? when unsure. Text edits preserve timing for the full turn only.</small>
+<div class="row"><button type="button" id="cancel">Cancel</button><button class="primary">Apply</button></div></form></dialog>
 </main><script>
 'use strict';
 const data=__SESSION__;
@@ -110,30 +113,30 @@ const notice=text=>$('status').textContent=text;
 const node=(tag,str,cls)=>{const el=document.createElement(tag);el.textContent=str;if(cls)el.className=cls;return el};
 const btn=(str,run,cls)=>{const b=node('button',str,cls);b.onclick=run;return b};
 let selected=-1,repeat=false,queue=[],bound=null,editing=0,url='',position=0,revision=0;
-$('mode').textContent=data.demo?'SINCRONIA  /  DEMONSTRAÇÃO':'SINCRONIA  /  ENTREVISTA';
-$('title').textContent=data.demo?'A entrega no galpão':'Revisão da entrevista';
-$('intro').textContent=data.demo?'Caso fictício · Duas vozes sintéticas em português · Texto e papéis do roteiro':'Confira a transcrição e os papéis antes de comparar as respostas.';
+$('mode').textContent=data.demo?'SYNCHRONY  /  DEMO':'SYNCHRONY  /  INTERVIEW';
+$('title').textContent=data.demo?'Warehouse delivery':'Interview review';
+$('intro').textContent=data.demo?'Fictional case · Two synthetic Portuguese voices · Scripted words and roles':'Check wording and speaker roles before comparing answers.';
 $('total').textContent='/ '+fmt(dur);
 $('attach').hidden=data.demo;$('more').hidden=!data.demo;
 $('compare').hidden=location.protocol==='file:';
 $('guidance').hidden=data.demo;
-$('legend').textContent='Áudio  /  '+data.engine+'  ·  '+data.video.status;
+$('legend').textContent='Audio  /  '+data.engine+'  ·  '+data.video.status;
 const aligned=turns.flatMap(t=>t.words).filter(w=>w.origin==='WhisperX').length;
-$('method').textContent=(data.demo?'O roteiro forneceu o texto, as duas vozes e os papéis. ':'Whisper Small em português. O agrupamento de voz pode misturar pessoas ou dividir uma voz, especialmente com sobreposição. ')+aligned+' palavras com tempo do WhisperX. Os tempos são aproximados. '+(data.trace.length?'TalkNet recebeu '+data.video.scored+' de '+data.video.frames+' posições de 40 ms. A linha inferior marca escores positivos de fala visível. Traços em laranja indicam som baixo e marcas amarelas indicam destaques. Quadros sem um único rosto utilizável ou sem sequência suficiente ficam sem avaliação. A abertura da mandíbula vem do MediaPipe. ':'')+'O comparador procura diferenças literais entre falas atribuídas à mesma pessoa. Confira o contexto completo. '+(data.sha256?'SHA-256 do original '+data.sha256:'');
+$('method').textContent=(data.demo?'Words, voices and roles come from a script. ':'Local Whisper Small. Voice clustering can merge different people or split one voice, especially during overlap. ')+aligned+' words timed by WhisperX. Timing is approximate. '+(data.trace.length?'TalkNet received '+data.video.scored+' of '+data.video.frames+' 40 ms positions. The bottom trace indicates positive visible speech scores. Orange dashes indicate low audio and yellow marks highlight moments for review. Frames without one usable face or sufficient tracking history have no score. MediaPipe estimates jaw opening. ':'')+'The rules compare literal details from the same speaker. Check the full context. '+(data.sha256?'Original SHA-256 '+data.sha256:'');
 if(data.demo||data.publicDemo||data.live)m.src=data.sound;
-else notice('Vincule a gravação original para ouvir os trechos. '+data.warnings.join(' '));
+else notice('Link the original recording to listen. '+data.warnings.join(' '));
 $('file').onchange=async e=>{
  const f=e.target.files[0];if(!f)return;
  try{
-  notice('Conferindo a gravação…');
-  if(f.size!==data.size)throw Error('Tamanho diferente do original.');
+  notice('Checking recording…');
+  if(f.size!==data.size)throw Error('File size differs from original.');
   const digest=await crypto.subtle.digest('SHA-256',await f.arrayBuffer());
-  if([...new Uint8Array(digest)].map(x=>x.toString(16).padStart(2,'0')).join('')!==data.sha256)throw Error('Esta gravação não corresponde ao relatório.');
-  if(url)URL.revokeObjectURL(url);url=URL.createObjectURL(f);m.src=url;notice('Original conferido. '+data.warnings.join(' '));
+  if([...new Uint8Array(digest)].map(x=>x.toString(16).padStart(2,'0')).join('')!==data.sha256)throw Error('Recording does not match this report.');
+  if(url)URL.revokeObjectURL(url);url=URL.createObjectURL(f);m.src=url;notice('Original verified. '+data.warnings.join(' '));
  }catch(err){notice(err.message)}
 };
 m.onloadedmetadata=()=>{m.hidden=!m.videoWidth;mediaReady();m.currentTime=(position+offset)/1000};
-m.onerror=()=>notice('O navegador não conseguiu abrir este formato de mídia. A transcrição continua disponível.');
+m.onerror=()=>notice('This browser could not open the media. The transcript remains available.');
 function draw(){
  const w=wave.clientWidth,h=wave.clientHeight,r=window.devicePixelRatio||1;
  if(wave.width!==Math.round(w*r)||wave.height!==Math.round(h*r)){wave.width=Math.round(w*r);wave.height=Math.round(h*r)}
@@ -174,15 +177,15 @@ function update(ms){
  if(i>=0)active(i);else if(selected<0||position<turns[selected].start_ms||position>turns[selected].end_ms){const next=turns.findIndex(t=>t.start_ms>position);active(next<0?turns.length-1:Math.max(0,next-1))}
  [...$('words').children].forEach((b,j)=>{let w=turns[selected].words[j];b.classList.toggle('lit',position>=w.start_ms&&position<w.end_ms)});
  if(data.trace.length){const [,s,j]=data.trace[Math.floor(position/40)]||[];
- $('signal').textContent=s==null?'Sem avaliação visual':(s>0?'Fala visível estimada':'Fala visível incerta')+(j==null?'':' · Mandíbula '+j.toFixed(2))}
+ $('signal').textContent=s==null?'No visual reading':(s>0?'Estimated visible speech':'Uncertain visible speech')+(j==null?'':' · Jaw '+j.toFixed(2))}
  instrument();draw();
 }
 function go(ms,play=false,keep=false){
  if(!keep){restoreSpeed();queue=[];bound=null}
  update(ms);
- if(!m.src){if(play)notice('Vincule a mídia original para ouvir.');return}
+ if(!m.src){if(play)notice('Link the original media to listen.');return}
  m.currentTime=Math.max(0,(position+offset)/1000);
- if(play)m.play().catch(()=>notice('Confira a mídia e pressione Reproduzir.'));
+ if(play)m.play().catch(()=>notice('Check the media and press Play.'));
 }
 function sequence(items,preview=false){
  if(!preview)restoreSpeed();
@@ -201,7 +204,7 @@ function tick(){
  else update(ms);
 }
 let timer;
-m.onplay=()=>{$('play').textContent='Ⅱ  Pausar';clearInterval(timer);timer=setInterval(tick,50)};m.addEventListener('pause',()=>clearInterval(timer));m.onpause=()=>$('play').textContent='▶  Reproduzir';
+m.onplay=()=>{$('play').textContent='Ⅱ  Pause';clearInterval(timer);timer=setInterval(tick,50)};m.addEventListener('pause',()=>clearInterval(timer));m.onpause=()=>$('play').textContent='▶  Play';
 m.onended=()=>{if(queue.length)advance();else if(repeat)go(turns[selected].start_ms,true);else{bound=null;restoreSpeed();update(dur)}};
 $('play').onclick=()=>m.paused?go(position>=dur-10?0:position,true,true):m.pause();
 $('loop').onclick=()=>{repeat=!repeat;$('loop').setAttribute('aria-pressed',String(repeat));if(repeat)go(turns[selected].start_ms,true)};
@@ -222,12 +225,12 @@ $('manual').onclick=()=>sequence([pins.A,pins.B]);
 if(data.automatic){
  $('automatic').hidden=false;
  for(const t of data.automatic){
-  const b=btn('▶ '+fmt(t.start_ms)+'  ·  Voz '+t.voice+'  ·  '+t.text,()=>sequence([[t.start_ms,t.end_ms+120]]));
+  const b=btn('▶ '+fmt(t.start_ms)+'  ·  Voice '+t.voice+'  ·  '+t.text,()=>sequence([[t.start_ms,t.end_ms+120]]));
   b.style.cssText='text-align:left;margin-top:6px;width:100%';$('unreviewed').append(b)
  }
 }
 function changed(){
- revision++;markers();instrument();data.pairs=[];renderPairs();$('summary').textContent=location.protocol==='file:'?'Para recalcular, abra o relatório pelo painel local.':'Recalcule as diferenças após confirmar as pessoas.';
+ revision++;markers();instrument();data.pairs=[];renderPairs();$('summary').textContent=location.protocol==='file:'?'Open the report through the local dashboard to recalculate.':'Recalculate differences after verifying speakers.';
 }
 function renderTurns(){
  $('list').replaceChildren();
@@ -235,17 +238,17 @@ function renderTurns(){
   const row=node('div','','turn');row.id='row'+i;
   const label=btn(fmt(t.start_ms),()=>go(t.start_ms,true),'listen');
   const speech=btn(t.text,()=>sequence([[t.start_ms,t.end_ms+120]]),'txt');
-  const badge=node('strong',t.voice==='?'?'VOZ A CONFERIR':'VOZ '+t.voice);
-  if(t.uncertain)badge.textContent='CONFERIR ÁUDIO · ✎';
+  const badge=node('strong',t.voice==='?'?'VERIFY VOICE':'VOICE '+t.voice);
+  if(t.uncertain)badge.textContent='CHECK AUDIO · ✎';
   badge.style.color=t.uncertain?'#ffce88':color(t);speech.prepend(badge);
   const tools=node('div',''),menu=document.createElement('select');
-  menu.setAttribute('aria-label','Papel na fala '+(i+1));
-  for(const [k,v] of [['?','A conferir'],['P','Pergunta'],['R','Responde']])menu.add(new Option(v,k));
+  menu.setAttribute('aria-label','Role in turn '+(i+1));
+  for(const [k,v] of [['?','Unassigned'],['P','Question'],['R','Answer']])menu.add(new Option(v,k));
   menu.disabled=!!t.uncertain;
   menu.value=t.role;
   menu.onchange=()=>{t.role=menu.value;changed()};
   const ed=btn('✎',()=>{editing=i;$('person').value=t.voice;$('phrase').value=t.text;$('editor').showModal()},'edit');
-  ed.setAttribute('aria-label','Editar fala '+(i+1));tools.append(menu,ed);
+  ed.setAttribute('aria-label','Edit turn '+(i+1));tools.append(menu,ed);
   row.append(label,speech,tools);$('list').append(row);
  });
  $('search').oninput();selected=-1;update(position);
@@ -254,16 +257,16 @@ $('cancel').onclick=()=>$('editor').close();
 $('editform').onsubmit=e=>{
  e.preventDefault();const t=turns[editing],s=$('phrase').value.trim().replace(/\s+/g,' ');if(!s)return;
  t.voice=$('person').value;t.uncertain=false;
- if(s!==t.text){t.text=s;t.words=[{start_ms:t.start_ms,end_ms:t.end_ms,text:s,origin:'Revisão'}]}
+ if(s!==t.text){t.text=s;t.words=[{start_ms:t.start_ms,end_ms:t.end_ms,text:s,origin:'Review'}]}
  $('editor').close();changed();renderTurns()
 };
 $('search').oninput=()=>{
  let n=0;turns.forEach((t,i)=>{let show=t.text.toLowerCase().includes($('search').value.toLowerCase().trim());$('row'+i).hidden=!show;if(show)n++});
- $('count').textContent='Transcrição · '+n+' falas';
+ $('count').textContent='Transcript · '+n+' turns';
 };
 function renderPairs(){
  $('pairs').replaceChildren();
- $('summary').textContent=data.pairs.length?data.pairs.length+' diferenças para esclarecer. Ouça também as perguntas.':'Marque as respostas da mesma pessoa para buscar diferenças de horário, quantidade e outros fatos.';
+ $('summary').textContent=data.pairs.length?data.pairs.length+' differences to clarify. Listen to the questions too.':'Assign answers to the same person to compare times, quantities and other details.';
  for(const pair of data.pairs){
   const box=node('div','','pair'),quotes=node('div','','row'),seq=[];
   box.append(node('h3',pair.explanation));
@@ -274,8 +277,8 @@ function renderPairs(){
    card.prepend(node('b','▶ '+s.toUpperCase()+'  /  '+fmt(a)));quotes.append(card);
   }
   const actions=node('div','','controls');
-  actions.append(btn('▶  Ouvir A → B',()=>sequence(seq)));
-  if(pair.question_a&&pair.question_b)actions.append(btn('Com perguntas',()=>sequence([[pair.question_a.start_ms,seq[0][1]],[pair.question_b.start_ms,seq[1][1]]])));
+  actions.append(btn('▶  Play A → B',()=>sequence(seq)));
+  if(pair.question_a&&pair.question_b)actions.append(btn('Include questions',()=>sequence([[pair.question_a.start_ms,seq[0][1]],[pair.question_b.start_ms,seq[1][1]]])));
   box.append(quotes,node('p',pair.follow_up),actions);$('pairs').append(box)
  }
 }
@@ -289,15 +292,15 @@ $('compare').onclick=async()=>{
   const res=await fetch('/api/studio/compare',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text:raw()})});
   const x=await res.json();if(!res.ok)throw Error(x.error);if(stamp!==revision)return;
   data.pairs=x.pairs;renderPairs();
-  if(!data.pairs.length)$('summary').textContent='Nenhuma diferença encontrada pelas regras locais. '+x.unknown+' falas sem atribuição. O resultado não confirma veracidade.';
- }catch(e){notice('Comparação local indisponível. '+e.message)}
+  if(!data.pairs.length)$('summary').textContent='No difference found by local rules. '+x.unknown+' unassigned turns. This result cannot establish truthfulness.';
+ }catch(e){notice('Local comparison unavailable. '+e.message)}
 };
 function download(name,value,type){
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([value],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)
 }
-$('save').onclick=()=>download('lightman-revisao.json',JSON.stringify({version:data.version,scope:{...scope,events:scope.events.filter(e=>!revision||!['pitch','repeat'].includes(e.kind)),medians:revision?{}:scope.medians},demo:data.demo,publicDemo:!!data.publicDemo,original_sha256:data.sha256,notes:$('note').value,manual:pins,transcript:raw(),turns:turns.map(({text,words,role,voice,start_ms,end_ms,uncertain})=>({text,words,role,voice,start_ms,end_ms,uncertain})),comparisons:data.pairs,warnings:data.warnings,video:data.video,trace:data.trace},null,2),'application/json');
+$('save').onclick=()=>download('lightman-review.json',JSON.stringify({version:data.version,scope:{...scope,events:scope.events.filter(e=>!revision||!['pitch','repeat'].includes(e.kind)),medians:revision?{}:scope.medians},demo:data.demo,publicDemo:!!data.publicDemo,original_sha256:data.sha256,notes:$('note').value,manual:pins,transcript:raw(),turns:turns.map(({text,words,role,voice,start_ms,end_ms,uncertain})=>({text,words,role,voice,start_ms,end_ms,uncertain})),comparisons:data.pairs,warnings:data.warnings,video:data.video,trace:data.trace},null,2),'application/json');
 const ts=ms=>new Date(Math.max(0,ms+offset)).toISOString().slice(11,23);
-$('vtt').onclick=()=>download('lightman.vtt','WEBVTT\n\n'+turns.map(t=>ts(t.start_ms)+' --> '+ts(t.end_ms)+'\nVoz '+t.voice+' — '+t.text.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')).join('\n\n')+'\n','text/vtt');
+$('vtt').onclick=()=>download('lightman.vtt','WEBVTT\n\n'+turns.map(t=>ts(t.start_ms)+' --> '+ts(t.end_ms)+'\nVoice '+t.voice+' — '+t.text.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')).join('\n\n')+'\n','text/vtt');
 $('quick').onclick=()=>$('play').click();
 m.addEventListener('play',()=>{$('quick').textContent='Ⅱ'});
 m.addEventListener('pause',()=>{$('quick').textContent='▶'});
@@ -336,7 +339,7 @@ function drawFace(marks){
  for(const el of [eye,mouth]){el.width=340;el.height=150}
  m.style.transform='none';
  $('zoom').disabled=!marks;
- if(!available||!marks){if(data.publicDemo)$('subtitle').hidden=true;$('framebadge').textContent='SEM RASTREIO';return}
+ if(!available||!marks){if(data.publicDemo)$('subtitle').hidden=true;$('framebadge').textContent='NO TRACKING';return}
  const vw=m.videoWidth,vh=m.videoHeight,k=Math.min(W/vw,H/vh),ox=(W-vw*k)/2,oy=(H-vh*k)/2;
  let points=[];for(let i=2;i<marks.length;i+=2)points.push([marks[i]*vw/10000,marks[i+1]*vh/10000]);
  const mid=(a,b)=>[(a[0]+b[0])/2,(a[1]+b[1])/2];
@@ -353,7 +356,7 @@ function drawFace(marks){
  const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
  const dx=clamp(W/2-(ox+center[0]*k)*z,W*(1-z),0),dy=clamp(H/2-(oy+center[1]*k)*z,H*(1-z),0);
  m.style.transformOrigin='0 0';m.style.transform='translate('+dx+'px,'+dy+'px) scale('+z+')';
- $('framebadge').textContent=zoomed?'DETALHE · '+z.toFixed(1).replace('.',',')+'×':'RASTREIO  /  25 Hz';
+ $('framebadge').textContent=zoomed?'DETAIL · '+z.toFixed(1)+'×':'TRACKING  /  25 Hz';
  const p=points.map(([x,y])=>[(ox+x*k)*z+dx,(oy+y*k)*z+dy]);
  function line(a,b,tone){
   c.strokeStyle=tone;c.fillStyle=tone;c.lineWidth=1.5;c.setLineDash([3,3]);c.beginPath();c.moveTo(...a);c.lineTo(...b);c.stroke();
@@ -366,25 +369,25 @@ function instrument(){
  const t=turns[selected],live=t&&t.start_ms<=position&&t.end_ms>position;
  const voice=live?t.voice:'?',base=!revision&&voice!=='?'?scope.medians[voice]:null;
  $('precise').textContent=precise(position);
- $('vlabel').textContent=voice==='?'?'Frequência da voz':'Frequência · Voz '+voice;
+ $('vlabel').textContent=voice==='?'?'Estimated pitch':'Pitch · Voice '+voice;
  $('frequency').textContent=hz?Math.round(hz)+' Hz':'—';
  const delta=hz&&base?Math.round((hz/base-1)*100):null;
- $('difference').textContent=delta==null?'Sem comparação':(delta>0?'+':'')+delta+'%';
- $('reference').textContent=base?'Mediana '+Math.round(base)+' Hz':'Sem referência';
+ $('difference').textContent=delta==null?'No comparison':(delta>0?'+':'')+delta+'%';
+ $('reference').textContent=base?'Median '+Math.round(base)+' Hz':'No baseline';
  $('loudness').textContent=db==null?'—':(db<=-99?'≤ −99':Math.round(db))+' dBFS';
  $('level').style.width=Math.max(0,Math.min(100,((db??-100)+60)*100/60))+'%';
- $('tilt').textContent=marks?'Olhos  '+marks[0].toFixed(1).replace('.',',')+'°':'Olhos  —';
- $('gap').textContent=marks?'Lábios  '+marks[1].toFixed(1).replace('.',',')+'%':'Lábios  —';
+ $('tilt').textContent=marks?'Eyes  '+marks[0].toFixed(1)+'°':'Eyes  —';
+ $('gap').textContent=marks?'Lips  '+marks[1].toFixed(1)+'%':'Lips  —';
  graph($('pitchchart'),'pitch',base);
  const words=live?t.text:'';
- $('quote').textContent=words||'Intervalo entre falas';
+ $('quote').textContent=words||'Between turns';
  $('subtitle').textContent=words;
  if(m.videoWidth)drawFace(marks);else graph($('soundchart'),'level',null)
 }
 function markers(){
  $('moments').replaceChildren();$('evidence').hidden=true;focusEvent=null;
  const events=scope.events.filter(e=>!revision||!['repeat','pitch'].includes(e.kind));
- $('howmany').textContent=events.length?'Selecione um trecho para examinar':'Sem destaques nesta amostra';
+ $('howmany').textContent=events.length?'Select a passage to inspect':'No highlights in this sample';
  events.forEach((e,i)=>{
   const b=btn('',()=>{
    focusEvent=e;repeat=false;$('loop').setAttribute('aria-pressed','false');
@@ -400,7 +403,7 @@ function markers(){
 function hold(ms){repeat=false;$('loop').setAttribute('aria-pressed','false');m.pause();go(ms)}
 $('freeze').onclick=()=>hold(position);
 $('stepL').onclick=()=>hold(position-40);$('stepR').onclick=()=>hold(position+40);
-$('zoom').onclick=()=>{zoomed=!zoomed;$('zoom').textContent=zoomed?'Ver quadro inteiro':'Ampliar rosto';instrument()};
+$('zoom').onclick=()=>{zoomed=!zoomed;$('zoom').textContent=zoomed?'Show full frame':'Zoom to face';instrument()};
 function playWindow(margin,speed){
  if(!focusEvent)return;
  if(savedSpeed===null)savedSpeed=m.playbackRate;
@@ -418,27 +421,27 @@ function mediaReady(){
 m.addEventListener('loadeddata',mediaReady);m.addEventListener('seeked',mediaReady);
 window.addEventListener('resize',mediaReady);
 if(data.live){
- const again=node('a','Nova sessão');again.href='/live';again.target='_top';again.style.color='#80ebcb';$('save').parentElement.append(again);
- $('mode').textContent='SINCRONIA  /  REVISÃO EM MEMÓRIA';
- $('title').textContent=data.live_demo?'Ensaio com a entrevista pública':'Revisão da webcam';
- $('intro').textContent='Captura encerrada · Janela a partir de '+fmt(data.from_ms)+' · A mídia fica nesta aba.';
+ const again=node('a','New session');again.href='/live';again.target='_top';again.style.color='#80ebcb';$('save').parentElement.append(again);
+ $('mode').textContent='SYNCHRONY  /  IN-MEMORY REVIEW';
+ $('title').textContent=data.live_demo?'Public interview replay':'Webcam review';
+ $('intro').textContent='Capture ended · Window starting at '+fmt(data.from_ms)+' · Media stays in this tab.';
  $('attach').hidden=true;$('more').hidden=true;$('credit').hidden=!data.live_demo;
- $('method').textContent=$('method').textContent.replace('Whisper Small','Whisper '+data.live_model).replace('A faixa âmbar','A faixa âmbar')+' TalkNet agregado em blocos. Os quadros são reamostrados a 25 Hz. Não há identificação de pessoas.';
+ $('method').textContent=$('method').textContent.replace('Whisper Small','Whisper '+data.live_model)+' Block-level TalkNet scores. Frames are resampled at 25 Hz. The app does not identify people.';
  notice(data.warnings.join(' '));
  if(!turns.length){
   for(const k of ['loop','back','next','markA','markB','vtt','compare'])$(k).disabled=true;
  }
 }
 if(data.publicDemo){
- $('title').textContent='Ética na pesquisa';
- $('intro').textContent='Entrevista pública · 30 segundos · Três correções pela legenda original';
- $('mode').textContent='SINCRONIA  /  ANÁLISE DE VÍDEO';
+ $('title').textContent='Research ethics';
+ $('intro').textContent='Public interview · 30 seconds · Three corrections based on the original captions';
+ $('mode').textContent='Raw Whisper output. Original captions were used to correct Pós-Graduação, tríplice mimese and Ricoeur. Edit times are approximate.';
  $('attach').hidden=true;$('more').hidden=true;$('guidance').hidden=false;
  $('credit').hidden=false;
- $('automatic').querySelector('small').textContent='Saída original do Whisper. A revisão usou as legendas do vídeo para corrigir Pós-Graduação, tríplice mimese e Ricoeur. Os tempos das correções são aproximados.';
+ $('automatic').querySelector('small').textContent=' Pitch uses autocorrelation over 64 ms windows. The dotted line shows the grouped voice median with at least two voiced seconds. Eye tilt uses the outer corners. Lip gap is relative to the eye span. Up to five moments are highlighted. Editing turns hides the original pitch comparisons and repeated phrases.';
  $('subtitle').hidden=true;
 }
-$('method').textContent+=' A curva mostra F0 estimada por autocorrelação em janelas de 64 ms. A linha pontilhada indica a mediana da voz agrupada quando há pelo menos 2 segundos sonoros. O ângulo usa os cantos externos dos olhos. A distância entre eles serve de referência para a abertura labial. Destaques resumem até cinco ocorrências. Ao revisar falas, a comparação de frequência e as repetições originais são ocultadas.';
+$('method').textContent+=' Pitch uses 64 ms autocorrelation windows. The dotted line shows the median when a voice has at least two voiced seconds. Tilt follows the outer eye corners. Lip gap is relative to eye span. Up to five moments are highlighted. Editing turns hides original pitch comparisons and repetitions.';
 markers();
 
 renderTurns();renderPairs();

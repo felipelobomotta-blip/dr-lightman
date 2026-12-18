@@ -76,11 +76,11 @@ def review(session, roles=None):
         motions = [e for e in session.events if e.get("kind") == "motion"]
         stats = dict(session.status)
     if not frames or not blocks:
-        raise ValueError("Aguarde o primeiro quadro com áudio.")
+        raise ValueError("Wait for the first frame with sound.")
     end = min(frames[-1][0] + 40, blocks[-1][0] + 100)
     start = max(frames[0][0], blocks[0][0], end - WINDOW)
     if end - start < 1000:
-        raise ValueError("É necessário pelo menos um segundo de câmera e áudio.")
+        raise ValueError("At least one second of video and audio is required.")
     audio = audio_window(blocks, start, end)
     raw, trace = mux(frames, audio, start, end)
     for a, b, score in sync:
@@ -109,28 +109,28 @@ def review(session, roles=None):
     warnings = []
     if stats.get("filtered"):
         warnings.append(
-            f"{stats['filtered']} segmentos de áudio omitidos pelo filtro de transcrição."
+            f"{stats['filtered']} audio segments suppressed by the transcript filter."
         )
     if any(t["uncertain"] for t in turns):
-        warnings.append("Confira as falas marcadas pelo lápis antes de comparar.")
+        warnings.append("Check flagged turns before comparing.")
     if stats["missed"] or stats["delayed"]:
-        warnings.append("Houve lacunas de áudio ou transcrição.")
+        warnings.append("There were gaps in audio or transcription.")
     if not session.speech_done.is_set():
-        warnings.append("Transcrição parcial ao encerrar.")
+        warnings.append("Partial transcript at shutdown.")
     if not turns:
         warnings.append(
-            "Nenhuma fala transcrita. A revisão visual e acústica continua disponível."
+            "No words transcribed. Visual and audio review remain available."
         )
-    engine = "WeSpeaker · grupos aproximados"
+    engine = "WeSpeaker · approximate grouping"
     manual = any(t["role"] != "?" for t in turns)
     if manual:
-        engine = "Atribuição manual · demais falas a conferir"
+        engine = "Manual assignment · verify remaining turns"
     elif turns:
         try:
             voice_groups(audio, turns)
         except Exception:
-            engine = "Vozes sem atribuição"
-            warnings.append("Não foi possível agrupar as vozes.")
+            engine = "Unassigned voices"
+            warnings.append("Unable to group voices.")
     data = bundle(audio, turns, engine)
     if manual:
         from .interview_context import text_report
@@ -153,7 +153,7 @@ def review(session, roles=None):
         warnings=warnings,
         live_demo=session.demo,
         video=dict(
-            status="MediaPipe · TalkNet por janela",
+            status="MediaPipe · TalkNet by window",
             frames=len(trace),
             scored=sum(t[1] is not None for t in trace),
             positive=sum((t[1] or 0) > 0 for t in trace),

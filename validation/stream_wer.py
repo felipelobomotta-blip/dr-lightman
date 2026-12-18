@@ -21,7 +21,7 @@ def run(folder, model, output, later=False):
     )
     rows = []
     # Fila sem limite para medir erros do reconhecedor, sem descartar trechos por lentidão.
-    session = Session({"model": model})
+    session = Session({"language": "pt", "model": model})
     session.speech_q = Queue()
     stride = 60000
     files = (

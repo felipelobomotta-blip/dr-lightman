@@ -51,7 +51,7 @@ def public_clip():
         hashlib.sha256(raw).hexdigest()
         != "fecbbd8e722b6434818abfa205b3b2a851d229df11e370d6afe87a58475bddf8"
     ):
-        raise ValueError("Exemplo não reconhecido")
+        raise ValueError("Unrecognized clip")
     from faster_whisper.audio import decode_audio
 
     return av.open(io.BytesIO(raw)), decode_audio(io.BytesIO(raw))
@@ -61,9 +61,9 @@ class BriefMotion:
     """Subida e retorno observados em vídeo. Limiares exploratórios, sem rótulo emocional."""
 
     channels = {
-        "blink": ("Pálpebras", 0.38),
-        "brow": ("Sobrancelhas", 0.21),
-        "smile": ("Cantos da boca", 0.23),
+        "blink": ("Eyelids", 0.38),
+        "brow": ("Eyebrows", 0.21),
+        "smile": ("Mouth corners", 0.23),
     }
 
     def __init__(self):
@@ -110,9 +110,9 @@ class BriefMotion:
                             label=label,
                             value=f"{duration} ms",
                             detail=(
-                                f"Coeficiente de {ref:.2f} a {high:.2f} e retorno em {duration} ms. "
-                                f"{count} quadros acima do limiar de retorno. Confira o movimento no vídeo."
-                            ).replace(".", ",", 2),
+                                f"Coefficient from {ref:.2f} to {high:.2f} and back in {duration} ms. "
+                                f"{count} frames above the return threshold. Check the video."
+                            ),
                         )
                     )
         self.history.append((ms, {k: view[k] for k in self.channels}))
@@ -209,7 +209,7 @@ class Reference:
             return []
         events = []
         for i, (label, floor, unit) in enumerate(
-            (("Inclinação", 8, "°"), ("Abertura labial", 12, "%"))
+            (("Eye-line tilt", 8, "°"), ("Lip gap", 12, "%"))
         ):
             center, mad = self.values[i]
             offset = mark[i] - center
@@ -245,10 +245,10 @@ class Session:
         self.sync_q = Queue(1)
         self.segmenter = Segmenter(90)
         self.status = dict(
-            phase="Preparando modelos locais",
+            phase="Loading local models",
             face=None,
             mic=False,
-            asr="Iniciando",
+            asr="Starting",
             talk=None,
             talk_ms=None,
             pose=None,
@@ -284,7 +284,7 @@ class Session:
 
     def fail(self, msg):
         if not self.halt.is_set():
-            self.status.update(phase="Sessão interrompida", error=msg)
+            self.status.update(phase="Session interrupted", error=msg)
         self.halt.set()
 
     def spawn(self, fn):
@@ -327,7 +327,7 @@ class Session:
                         quiet = t
                 elif quiet is not None:
                     if quiet > 0 and t - quiet >= 300:
-                        self.event(quiet, "Som baixo", f"{t - quiet} ms", 300)
+                        self.event(quiet, "Low audio", f"{t - quiet} ms", 300)
                     quiet = None
                 with self.lock:
                     if hz and t >= self.reset_at and len(self.pitches) < 50:
@@ -362,15 +362,15 @@ class Session:
                             for _, f, _ in list(self.trend)[-3:]
                         )
                     ):
-                        self.event(t, "Voz mais aguda", f"{hz:.0f} Hz")
+                        self.event(t, "Pitch increase", f"{hz:.0f} Hz")
         except Exception as exc:
-            self.fail("Falha no áudio · " + type(exc).__name__)
+            self.fail("Audio failed · " + type(exc).__name__)
         finally:
             self.enqueue(self.segmenter.finish())
             self.audio_done.set()
 
     def speech_loop(self):
-        from .scope import repetitions
+        from .scope import adjacent_repeat, repetitions
         from .studio_engine import words_for, split_groups
 
         try:
@@ -385,7 +385,7 @@ class Session:
                 local_files_only=True,
                 cpu_threads=4,
             )
-            self.status["asr"] = "Pronto"
+            self.status["asr"] = "Ready"
             while not self.exit.is_set():
                 try:
                     t, x = self.speech_q.get(timeout=0.2)
@@ -393,10 +393,10 @@ class Session:
                     if self.audio_done.is_set():
                         break
                     continue
-                self.status["asr"] = "Transcrevendo"
+                self.status["asr"] = "Transcribing"
                 segments, _ = model.transcribe(
                     x,
-                    language="pt",
+                    language="pt" if self.demo else self.opts.get("language", "en"),
                     beam_size=2,
                     temperature=0.0,
                     max_new_tokens=min(200, 24 + int(16 * len(x) / 16000)),
@@ -437,17 +437,23 @@ class Session:
                     for turn in split_groups([words]):
                         turn["uncertain"] = uncertain
                         with self.lock:
+                            pair = adjacent_repeat(
+                                self.turns[-1] if self.turns else None, turn
+                            )
                             self.turns.append(turn)
-                            for hit in repetitions([turn]):
+                            hits = repetitions([turn])
+                            if pair:
+                                hits.append(pair)
+                            for hit in hits:
                                 self.event(
                                     hit["at"],
                                     hit["label"],
                                     hit["value"] + " · " + hit["detail"],
                                     0,
                                 )
-                self.status["asr"] = "Pronto"
+                self.status["asr"] = "Ready"
         except Exception as exc:
-            self.status["asr"] = "Indisponível · " + type(exc).__name__
+            self.status["asr"] = "Unavailable · " + type(exc).__name__
         finally:
             self.speech_done.set()
 
@@ -456,7 +462,7 @@ class Session:
             from .stream_models import ActiveVoice
 
             detector = ActiveVoice()
-            self.status["av"] = "Aguardando rosto e voz"
+            self.status["av"] = "Waiting for face and speech"
             while not self.halt.is_set():
                 try:
                     points = self.sync_q.get(timeout=0.2)
@@ -489,7 +495,7 @@ class Session:
                             talk=score, talk_ms=int(indexes[-1]), av="TalkNet"
                         )
         except Exception as exc:
-            self.status["av"] = "Indisponível · " + type(exc).__name__
+            self.status["av"] = "Unavailable · " + type(exc).__name__
 
     def feed_audio(self, ms, x):
         if not push_latest(self.audio_q, (ms, x)):
@@ -507,9 +513,7 @@ class Session:
                 if self.halt.is_set():
                     return
                 self.status["phase"] = (
-                    "Abrindo dispositivos"
-                    if not self.demo
-                    else "Carregando trecho público"
+                    "Opening devices" if not self.demo else "Loading public clip"
                 )
                 if self.demo:
                     media, track = public_clip()
@@ -525,7 +529,7 @@ class Session:
                         cap.release()
                     if not cap.isOpened():
                         self.fail(
-                            "Câmera indisponível. Confira a câmera escolhida e as permissões do Windows."
+                            "Camera unavailable. Check the selected camera and Windows permissions."
                         )
                         return
                     cap.set(cv2.CAP_PROP_FRAME_WIDTH, 640)
@@ -561,13 +565,13 @@ class Session:
                 self.start_time = clock()
                 if stream is not None:
                     stream.start()
-                self.status["phase"] = "Demonstração" if self.demo else "Ao vivo"
+                self.status["phase"] = "Demo" if self.demo else "Live"
                 audio_index = 0
                 while not self.halt.is_set():
                     if self.demo:
                         f = next(video, None)
                         if f is None:
-                            self.status["phase"] = "Demonstração concluída"
+                            self.status["phase"] = "Demo complete"
                             self.halt.set()
                             break
                         ms = round(f.time * 1000)
@@ -589,12 +593,12 @@ class Session:
                         ok, frame = cap.read()
                         ms = self.now()
                         if not ok:
-                            raise RuntimeError("Câmera desconectada")
+                            raise RuntimeError("Camera disconnected")
                         if ms > 4000 and (
                             not stream.active
                             or ms - self.status.get("audio_ms", 0) > 2500
                         ):
-                            self.fail("O microfone parou de enviar amostras.")
+                            self.fail("Microphone stopped sending samples.")
                             break
                     view = vision.inspect(frame, ms)
                     if view.pop("batch", None):
@@ -639,10 +643,10 @@ class Session:
                             self.frames.popleft()
         except sd.PortAudioError:
             self.fail(
-                "Microfone indisponível. Selecione outra entrada ou confira as permissões de áudio."
+                "Microphone unavailable. Select another input or check audio permissions."
             )
         except Exception as exc:
-            self.fail("Falha na captura · " + type(exc).__name__)
+            self.fail("Capture failed · " + type(exc).__name__)
         finally:
             if stream is not None:
                 try:

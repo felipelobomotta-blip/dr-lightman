@@ -47,7 +47,7 @@ def worker(conn, options):
                 except ValueError as exc:
                     conn.send(dict(error=str(exc)))
                 except Exception as exc:
-                    conn.send(dict(error="Falha na revisão · " + type(exc).__name__))
+                    conn.send(dict(error="Review failed · " + type(exc).__name__))
                 break
     except (EOFError, BrokenPipeError):
         pass
@@ -80,6 +80,7 @@ def devices():
 def validate(payload):
     camera = payload.get("camera", 0)
     mic = payload.get("mic")
+    language = payload.get("language", "en")
     demo = payload.get("demo", False)
     model = payload.get("model", "small")
     if (
@@ -88,10 +89,11 @@ def validate(payload):
         or mic is not None
         and (type(mic) != int or not 0 <= mic < 2048)
         or type(demo) != bool
+        or language not in ("en", "pt")
         or model not in ("tiny", "base", "small")
     ):
-        raise ValueError("Seleção de dispositivos ou modelo inválida.")
-    return dict(camera=camera, mic=mic, demo=demo, model=model)
+        raise ValueError("Invalid device, language or model selection.")
+    return dict(camera=camera, mic=mic, demo=demo, model=model, language="pt" if demo else language)
 
 
 class Hub:
@@ -137,7 +139,7 @@ class Hub:
             if op == "start":
                 if self.proc and self.proc.is_alive():
                     return 409, dict(
-                        error="Já há uma sessão aberta. Encerre-a na aba original."
+                        error="Close the session in the original tab first."
                     )
                 self.close()
                 options = validate(data)
@@ -155,9 +157,9 @@ class Hub:
                 ).start()
                 return 201, dict(key=self.key)
             if op not in ("state", "calibrate", "stop", "review"):
-                return 404, dict(error="Operação desconhecida.")
+                return 404, dict(error="Unknown operation.")
             if not self.key or data.get("key") != self.key:
-                return 403, dict(error="Sessão encerrada ou pertencente a outra aba.")
+                return 403, dict(error="Session closed or owned by another tab.")
             try:
                 self.last = time.monotonic()
                 roles = data.get("roles", {}) if op == "review" else {}
@@ -166,7 +168,7 @@ class Hub:
                     or len(roles) > 24
                     or any(v not in ("P", "R:1", "R:2") for v in roles.values())
                 ):
-                    raise ValueError("Papéis inválidos.")
+                    raise ValueError("Invalid roles.")
                 self.conn.send((op, roles))
                 if not self.conn.poll(90 if op == "review" else 7):
                     raise TimeoutError
@@ -176,7 +178,7 @@ class Hub:
             except (TimeoutError, EOFError, OSError):
                 self.close()
                 return 503, dict(
-                    error="A captura foi encerrada. Verifique os dispositivos e inicie novamente."
+                    error="Capture stopped. Check your devices and try again."
                 )
             finally:
                 if op in ("stop", "review"):
@@ -215,7 +217,7 @@ def handle(handler):
         or headers.get("X-Lightman") != "live"
     ):
         discard_rejected_body(handler, 2048)
-        handler._send_json(dict(error="Use o painel local do Lightman."), 403)
+        handler._send_json(dict(error="Open the local Dr. Lightman dashboard."), 403)
         return
     try:
         size = int(headers.get("Content-Length", 0))
@@ -226,7 +228,7 @@ def handle(handler):
             raise ValueError
         status, output = hub.call(data.get("op"), data)
     except (TypeError, ValueError, RecursionError):
-        handler._send_json(dict(error="Pedido de captura inválido."), 400)
+        handler._send_json(dict(error="Invalid capture request."), 400)
         return
     if "page" in output:
         handler._send_html(output["page"])

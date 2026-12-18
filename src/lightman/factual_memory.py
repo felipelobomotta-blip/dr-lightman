@@ -44,19 +44,19 @@ NEG = {
     "cant",
 }
 SKIP = re.compile(
-    r"\b(?:acho|talvez|provavelmente|aproximadamente|quase|cerca de|por volta|mais ou menos|se|seria|teria|poderia|disse|falou|contou|segundo|lembro|certeza|corrigindo|quer dizer|na verdade|ou melhor|mas|porem|so que|nem|nao so|nao apenas|i think|maybe|said|if)\b"
+    r"\b(?:acho|talvez|provavelmente|aproximadamente|quase|cerca de|por volta|mais ou menos|se|seria|teria|poderia|disse|falou|contou|segundo|lembro|certeza|corrigindo|quer dizer|na verdade|ou melhor|mas|porem|so que|nem|nao so|nao apenas|i think|maybe|said|if|approximately|about|probably|perhaps|around|or rather|actually|correction|i mean|almost|roughly|told|according to|could|would|might|im not sure|not only|but)\b"
 )
 QUESTIONS = {
-    "time": "Os dois horários se referem ao mesmo episódio? O que aconteceu em cada horário?",
-    "amount": "O que cada valor inclui? São pagamentos diferentes?",
-    "quantity": "A que conjunto ou etapa cada quantidade se refere?",
-    "polarity": "Pode descrever a que situação se referia em cada uma dessas falas?",
+    "time": "Do both times refer to the same event? What happened at each time?",
+    "amount": "What does each amount include? Were these different payments?",
+    "quantity": "Which group or stage does each quantity refer to?",
+    "polarity": "Which situation were you referring to each time?",
 }
 LABELS = {
-    "time": "Horários diferentes",
-    "amount": "Valores diferentes",
-    "quantity": "Quantidades diferentes",
-    "polarity": "Afirmação e negação",
+    "time": "Different times",
+    "amount": "Different amounts",
+    "quantity": "Different quantities",
+    "polarity": "Affirmative and negative statements",
 }
 
 
@@ -91,6 +91,19 @@ def proposition(text: str) -> Optional[Proposition]:
     s = normalize(text).strip(" .!").strip()
     if not s or SKIP.search(s) or re.search(r'[?;"“”]|\.\s+[a-z]', s):
         return None
+    # Resolve explicit English 12-hour times before matching 24-hour forms.
+    explicit_times = list(
+        re.finditer(r"\b([0-9]{1,2})(?::([0-9]{2}))?\s*([ap])\.?m\b\.?", s)
+    )
+    if len(explicit_times) > 1:
+        return None
+    if explicit_times:
+        m = explicit_times[0]
+        hour, minute = int(m[1]), int(m[2] or 0)
+        if not 1 <= hour <= 12 or minute > 59:
+            return None
+        hour = hour % 12 + 12 * (m[3] == "p")
+        s = s[: m.start()] + f"{hour:02}:{minute:02}" + s[m.end() :]
     days, clocks, amounts = DAY.findall(s), list(CLOCK.finditer(s)), AMOUNT.findall(s)
     if max(len(days), len(clocks), len(amounts)) > 1:
         return None
@@ -314,7 +327,7 @@ def same_scope(a, b):
         lo, hi = early.fact.clock, late.fact.clock
         if lo[3:] == hi[3:] and int(hi[:2]) - int(lo[:2]) == 12:
             if not re.search(
-                r"\b(manha|madrugada|meia.noite)\b", normalize(early.fragment)
+                r"\b(manha|madrugada|meia.noite|a\.?m)\b", normalize(early.fragment)
             ):
                 return False
     return True
@@ -324,7 +337,7 @@ def make_event(a, b, kind):
     title = LABELS[kind]
     if kind != "polarity":
         attr = {"time": "clock", "quantity": "count", "amount": "amount"}[kind]
-        title += f" · {getattr(a.fact, attr)} e {getattr(b.fact, attr)}"
+        title += f" · {getattr(a.fact, attr)} and {getattr(b.fact, attr)}"
     return ContradictionEvent(
         b.timestamp_ms,
         a.timestamp_ms,

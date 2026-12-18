@@ -27,3 +27,6 @@ Thumbs.db
 /local-*.json
 .ruff_cache/
 !/docs/lightman-live.mp4
+!/docs/samples/kennedy.mp4
+!/docs/samples/reagan.mp4
+lightman-review*.json
