@@ -13,6 +13,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-      - run: python -m pip install --only-binary=:all: numpy==2.4.6 opencv-contrib-python==5.1.0.95 av==18.1.1
+      - run: >-
+          python -m pip install --only-binary=:all:
+          numpy==2.4.6 opencv-contrib-python==5.1.0.95 av==18.1.1
       - run: python -B -m unittest discover -s tests
       - run: python -B validation/compare_asr.py
