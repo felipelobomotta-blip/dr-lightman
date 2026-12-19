@@ -30,3 +30,5 @@ Thumbs.db
 !/docs/samples/kennedy.mp4
 !/docs/samples/reagan.mp4
 lightman-review*.json
+
+!/reports/courtroom-v17.json

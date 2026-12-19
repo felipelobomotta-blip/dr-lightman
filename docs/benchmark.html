@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Can a shortcut beat a multimodal model? · Dr. Lightman</title>
+<style>
+:root{color-scheme:dark;--mint:#83f4d0;--quiet:#adc2cd;--edge:#29404f;--amber:#ffca83;--sky:#83c9fb;--rose:#ff917e}
+*{box-sizing:border-box}
+body{margin:0;background:#07131c;color:#f5f9fc;font:16px/1.5 system-ui,"Segoe UI",sans-serif}
+main{max-width:1110px;margin:auto;padding:22px clamp(16px,3vw,34px)}
+header,.row,nav,.line,footer{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header,footer,.row{justify-content:space-between}
+header{padding-bottom:18px;border-bottom:1px solid var(--edge)}header b{font-size:21px;letter-spacing:-.7px;display:flex;gap:10px;align-items:center}
+.k,time{font:600 12px/1.6 Consolas,monospace;letter-spacing:1.5px;color:var(--mint);text-transform:uppercase}
+h1,h2,p{margin:0}h1{font-size:clamp(32px,4.5vw,53px);line-height:1.06;letter-spacing:-.055em;margin:12px 0 16px}
+h2{font-size:23px;letter-spacing:-.7px}p,small,footer{color:var(--quiet)}p{max-width:82ch}a{color:var(--mint)}
+.intro{padding:28px 0 22px}.intro p{font-size:17px}.intro strong{color:var(--amber)}
+button{padding:10px 15px;border-radius:9px;border:1px solid var(--edge);background:#122534;font-weight:600;color:inherit;cursor:pointer;font-size:15px}
+button:hover,button[aria-pressed=true]{background:#143831;border-color:var(--mint);color:var(--mint)}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--amber);outline-offset:3px}
+nav{margin-bottom:14px;gap:8px}.box{padding:22px;border:1px solid var(--edge);border-radius:15px;background:#0d202d}
+.grid{display:grid;grid-template-columns:1.3fr 1fr;gap:16px}.grid>*{min-width:0}
+.dots{display:grid;grid-template-columns:repeat(20,1fr);gap:5px;margin:22px 0}
+.dots i{display:block;aspect-ratio:1;border-radius:4px}
+.ok{background:var(--mint)}.false{background:var(--rose)}.miss{background:var(--amber)}.skip{background:#324858}
+.key{display:grid;grid-template-columns:1fr 1fr;gap:8px 12px;font-size:14px}.key span{display:flex;align-items:center;gap:8px}
+.key i{height:11px;width:11px;display:inline-block;border-radius:3px}.key b{margin-left:auto;font-variant-numeric:tabular-nums}
+#score{font:650 clamp(46px,6vw,72px)/1.2 system-ui;letter-spacing:-.06em;color:var(--mint)}#caption{margin:6px 0 12px}
+#cost{font-size:16px;color:#e4f0f5;border-top:1px solid var(--edge);padding-top:12px}
+#note{margin-top:14px;font-size:14px}input{width:100%;accent-color:var(--mint);height:26px;cursor:pointer;margin:8px 0}
+#controls{margin-top:16px;border-radius:10px;padding:14px 17px;background:#081a26}#margin{font-family:Consolas,monospace;color:var(--mint)}
+#controls[hidden]{display:none}section{margin-top:22px}.metric{border-bottom:1px solid var(--edge);display:grid;grid-template-columns:minmax(120px,1fr) minmax(88px,2fr) 68px;align-items:center;gap:12px;padding:13px 0}
+.bar{background:#25404f;height:8px;border-radius:4px}.bar i{display:block;height:100%;border-radius:4px;background:var(--sky)}
+.metric b{text-align:right;font:600 16px/1.4 Consolas,monospace}.explain{padding:18px 0}footer{font-size:14px;border-top:1px solid var(--edge);margin-top:18px;padding:18px 0}
+@media(max-width:760px){.grid{grid-template-columns:1fr}.box{padding:16px}header .k{font-size:10px}.dots{gap:3px}.key{font-size:12px}nav button{flex:1 1 126px}.metric{gap:7px;font-size:14px}}
+</style>
+</head>
+<body><main>
+<header><b><svg width="36" height="36" viewBox="0 0 96 96" aria-hidden="true"><rect width="96" height="96" rx="24" fill="#83f4d0"/><path d="M12 48Q48 1 84 48Q48 95 12 48ZM30 48h5m7-10v20m10-28v36m10-24v12m7-6h1" fill="none" stroke="#09212c" stroke-width="6" stroke-linecap="round"/></svg>Dr. Lightman</b><span class="k">Field notes &nbsp;/&nbsp; 01 &nbsp; · &nbsp; Courtroom study</span></header>
+<div class="intro"><span class="k">120 clips &nbsp; · &nbsp; 32 case groups &nbsp; · &nbsp; 5 folds</span>
+<h1>Can a shortcut beat a multimodal model?</h1>
+<p>One model sees faces, hears voices and reads transcripts. Another gets just <strong>the speaker’s role in court</strong>. Switch between them to see what the dataset rewards.</p></div>
+<nav id="tabs" aria-label="Scoring method"><button data-mode="fusion">Combined model</button><button data-mode="role">Role only</button><button data-mode="text">Transcript only</button><button data-mode="stack">Learned weights</button><button data-mode="target">Fewer alerts</button><button data-mode="skip">Allow abstention</button></nav>
+<div class="grid">
+<div class="box"><div class="row"><h2 id="name"></h2><span class="k" id="coverage"></span></div>
+<div class="dots" id="dots" aria-hidden="true"></div>
+<div class="key"><span><i class="ok"></i>Correct<b id="ok"></b></span><span><i class="false"></i>False alerts<b id="fp"></b></span><span><i class="miss"></i>Missed positives<b id="fn"></b></span><span><i class="skip"></i>Skipped<b id="skipped"></b></span></div>
+<p id="note">Each square represents one clip, grouped by outcome. No identities or individual predictions are shown.</p>
+<div id="controls" hidden><div class="row"><label for="slider">Abstention margin</label><b id="margin"></b></div><input type="range" min="0" max="12" step="1" value="8" id="slider"><small>Wider margins leave more clips unanswered. Only scored clips count toward accuracy.</small></div>
+</div>
+<div class="box" aria-live="polite"><div class="k">Accuracy on scored clips</div><div id="score"></div><p id="caption"></p><p id="cost"></p></div>
+</div>
+<section><h2>Same split, different kinds of evidence</h2><p>Balanced accuracy gives both reference classes equal weight. Higher is better. Chance is 50%.</p>
+<div id="bars"></div></section>
+<div class="explain"><h2>What the shortcut reveals</h2><p>All 30 clips catalogued simply as “witness” carried the negative label. Only 7 of 32 case groups contained both labels. Role alone can look effective even with no evidence about the words spoken.</p></div>
+<div><h2>What happens on different splits?</h2><p id="stability"></p></div>
+<section class="box"><h2>Where the evidence ends</h2><p>The reference labels use courtroom outcomes and supporting evidence. They cannot verify each sentence or establish intent. The study uses saved model outputs, supplied transcripts and held-out cases. It cannot measure whether a person is lying in front of a webcam. No Astra run was performed.</p></section>
+<footer><span>Dr. Lightman · Offline research explorer · Split seed 42</span><a href="https://web.eecs.umich.edu/~mihalcea/papers/perezrosas.icmi15.pdf" rel="noreferrer">Original study ↗</a></footer>
+</main>
+<script id="results" type="application/json">{"clips":120,"seed42":{"face":{"n":120,"correct":75,"accuracy":62.5,"balanced":62.53,"auc":0.6195,"fp":21,"fn":24,"tn":38,"tp":37},"audio":{"n":120,"correct":74,"accuracy":61.67,"balanced":61.71,"auc":0.6391,"fp":21,"fn":25,"tn":38,"tp":36},"style":{"n":120,"correct":73,"accuracy":60.83,"balanced":60.98,"auc":0.5857,"fp":18,"fn":29,"tn":41,"tp":32},"dual":{"n":120,"correct":72,"accuracy":60.0,"balanced":59.88,"auc":0.6296,"fp":28,"fn":20,"tn":31,"tp":41},"text":{"n":120,"correct":81,"accuracy":67.5,"balanced":67.48,"auc":0.6949,"fp":20,"fn":19,"tn":39,"tp":42},"role":{"n":120,"correct":90,"accuracy":75.0,"balanced":74.6,"auc":0.6816,"fp":29,"fn":1,"tn":30,"tp":60},"qwen":{"n":120,"correct":62,"accuracy":51.67,"balanced":52.24,"auc":0.5558,"fp":8,"fn":50,"tn":51,"tp":11},"lightman":{"n":120,"correct":77,"accuracy":64.17,"balanced":64.31,"auc":0.7033,"fp":16,"fn":27,"tn":43,"tp":34},"fusion":{"n":120,"correct":81,"accuracy":67.5,"balanced":67.5,"auc":0.758,"fp":19,"fn":20,"tn":40,"tp":41},"stack":{"n":120,"correct":81,"accuracy":67.5,"balanced":67.45,"auc":0.7513,"fp":21,"fn":18,"tn":38,"tp":43}},"training_target_15pct":{"n":120,"correct":85,"accuracy":70.83,"balanced":71.01,"fp":11,"fn":24,"tn":48,"tp":37,"thresholds":[0.52594,0.52077,0.51746,0.53195,0.51416]},"median":{"face":{"balanced":62.545,"auc":0.616,"fp":19.0,"fn":25.5},"audio":{"balanced":64.14,"auc":0.647,"fp":22.0,"fn":21.5},"style":{"balanced":57.63,"auc":0.589,"fp":20.5,"fn":30.0},"dual":{"balanced":57.8,"auc":0.629,"fp":28.5,"fn":23.0},"text":{"balanced":67.465,"auc":0.711,"fp":20.5,"fn":19.0},"role":{"balanced":74.6,"auc":0.669,"fp":29.0,"fn":1.0},"qwen":{"balanced":52.24,"auc":0.556,"fp":8.0,"fn":50.0},"lightman":{"balanced":67.22,"auc":0.724,"fp":15.0,"fn":24.5},"fusion":{"balanced":69.95,"auc":0.763,"fp":16.5,"fn":21.0},"stack":{"balanced":67.83,"auc":0.726,"fp":23.0,"fn":16.5}},"target_median":{"fp":8.5,"fn":35.5,"balanced":64.065},"better_splits":8,"margin_curve":[{"margin":0,"n":120,"correct":81,"accuracy":67.5,"balanced":67.5,"auc":0.758,"fp":19,"fn":20,"tn":40,"tp":41},{"margin":1,"n":107,"correct":75,"accuracy":70.09,"balanced":70.17,"auc":0.7745,"fp":14,"fn":18,"tn":38,"tp":37},{"margin":2,"n":97,"correct":70,"accuracy":72.16,"balanced":72.25,"auc":0.7911,"fp":12,"fn":15,"tn":34,"tp":36},{"margin":3,"n":89,"correct":65,"accuracy":73.03,"balanced":73.06,"auc":0.801,"fp":11,"fn":13,"tn":33,"tp":32},{"margin":4,"n":82,"correct":63,"accuracy":76.83,"balanced":76.83,"auc":0.8108,"fp":8,"fn":11,"tn":33,"tp":30},{"margin":5,"n":63,"correct":52,"accuracy":82.54,"balanced":82.5,"auc":0.8153,"fp":6,"fn":5,"tn":29,"tp":23},{"margin":6,"n":56,"correct":46,"accuracy":82.14,"balanced":81.77,"auc":0.8125,"fp":5,"fn":5,"tn":27,"tp":19},{"margin":7,"n":49,"correct":39,"accuracy":79.59,"balanced":79.38,"auc":0.8165,"fp":5,"fn":5,"tn":22,"tp":17},{"margin":8,"n":40,"correct":32,"accuracy":80.0,"balanced":79.17,"auc":0.8255,"fp":4,"fn":4,"tn":20,"tp":12},{"margin":9,"n":30,"correct":24,"accuracy":80.0,"balanced":76.56,"auc":0.823,"fp":2,"fn":4,"tn":17,"tp":7},{"margin":10,"n":24,"correct":19,"accuracy":79.17,"balanced":76.67,"auc":0.8519,"fp":2,"fn":3,"tn":13,"tp":6},{"margin":11,"n":21,"correct":17,"accuracy":80.95,"balanced":79.17,"auc":0.8981,"fp":1,"fn":3,"tn":11,"tp":6},{"margin":12,"n":18,"correct":15,"accuracy":83.33,"balanced":81.17,"auc":0.9221,"fp":1,"fn":2,"tn":10,"tp":5}]}</script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const d=JSON.parse($('results').textContent), ref=d.seed42;
+let mode='fusion';
+const copy={
+ fusion:['Lightman + Qwen','The two-view model got four more clips right than the Lightman ensemble alone. It also produced three more false alerts.'],
+ role:['Role only','This shortcut sees no recording. It learns label frequencies for each role from other cases. It missed one positive but raised 29 false alerts.'],
+ text:['Transcript only','A word-frequency model reaches the same number correct as the combined model. It uses the supplied transcript, without speech recognition errors.'],
+ stack:['Learned weights','The model learned weights on inner training folds. It beat fixed weights on only 3 of 10 repeated partitions. The reference split traded two fewer misses for two more false alerts.'],
+ target:['Fewer alerts','Training folds set a cutoff targeting a 15% false-alert rate. On this split it produced eight fewer false alerts and missed four more positives. The target is not a guarantee.'],
+ skip:['Selective scoring','These are the same model outputs. Skipping borderline scores changes which clips count. A higher percentage here can mean fewer answers.']
+};
+function draw(){
+ const margin=Number($('slider').value),m=mode==='skip'?d.margin_curve[margin]:mode==='target'?d.training_target_15pct:ref[mode];
+ $('controls').hidden=mode!=='skip';$('margin').textContent=(margin/100).toFixed(2);
+ document.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===mode)));
+ $('name').textContent=copy[mode][0];$('coverage').textContent=m.n+' / '+d.clips+' SCORED';
+ $('dots').replaceChildren();
+ for(const [key,n,style] of [['ok',m.correct,'ok'],['fp',m.fp,'false'],['fn',m.fn,'miss'],['skipped',d.clips-m.n,'skip']]){
+  $(key).textContent=n;
+  for(let i=0;i<n;i++){const el=document.createElement('i');el.className=style;$('dots').append(el)}
+ }
+ $('score').textContent=m.accuracy.toFixed(2)+'%';
+ $('caption').textContent=m.correct+' correct out of '+m.n+' scored. Balanced accuracy '+m.balanced.toFixed(2)+'%.';
+ $('cost').textContent=copy[mode][1]+' '+m.fp+' of '+(m.tn+m.fp)+' scored reference negatives were flagged.';
+}
+for(const [label,m] of [['Role only',ref.role],['Combined model',ref.fusion],['Transcript only',ref.text],['Learned weights',ref.stack],['Lightman ensemble',ref.lightman],['Face only',ref.face],['Voice only',ref.audio],['Qwen direct',ref.qwen]]){
+ const row=document.createElement('div');row.className='metric';row.innerHTML='<span></span><div class="bar"><i></i></div><b></b>';
+ row.firstChild.textContent=label;row.querySelector('i').style.width=m.balanced+'%';
+ row.lastChild.textContent=m.balanced.toFixed(2)+'%';$('bars').append(row)
+}
+$('stability').textContent='Across ten partitions of the same clips, median balanced accuracy was '+d.median.fusion.balanced.toFixed(2)+'% for the combined model and '+d.target_median.balanced.toFixed(2)+'% for fewer alerts. The combined model outscored the Lightman ensemble on '+d.better_splits+' of 10 partitions. The paired 95% interval for the difference on the reference split spans zero.';
+document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>{mode=b.dataset.mode;draw()});$('slider').oninput=draw;draw();
+</script></body></html>

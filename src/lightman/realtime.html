@@ -74,7 +74,7 @@ async function compareLive(){
  if(!['R:1','R:2'].some(v=>roles.filter(r=>v===r).length>=2)){
   box.textContent='Assign a second answer to the same speaker to compare.';return
  }
- const text=speech.map(t=>[(t.start_ms/1000).toFixed(3),(t.end_ms/1000).toFixed(3),assignments.get(turnId(t))||'?',t.text.replace(/[\r\n]/g,' ')].join(' | ')).join('\n');
+ const text=speech.map(t=>[(t.start_ms/1000).toFixed(3),(t.end_ms/1000).toFixed(3),t.uncertain?'?':(assignments.get(turnId(t))||'?'),t.text.replace(/[\r\n]/g,' ')].join(' | ')).join('\n');
  try{
   const response=await fetch('/api/studio/compare',{method:'POST',cache:'no-store',headers:{'Content-Type':'application/json'},body:JSON.stringify({text})});
   const result=await response.json();if(stamp!==comparison)return;
@@ -92,7 +92,7 @@ function rows(id,items,empty){
  const box=$(id),signature=JSON.stringify(items);if(box.dataset.view===signature)return;box.dataset.view=signature;box.replaceChildren();
  if(id==='speech'){
   speech=items;
-  const keep=new Set(items.map(turnId));
+  const keep=new Set(items.filter(t=>!t.uncertain).map(turnId));
   for(const id of assignments.keys())if(!keep.has(id))assignments.delete(id);
   compareLive()
  }
@@ -106,7 +106,9 @@ function rows(id,items,empty){
    for(const [v,l] of [['?','Unassigned'],['R:1','1 · Answer'],['R:2','2 · Answer'],['P','3 · Question']])sel.add(new Option(l,v));
    if(item.uncertain){
     sel.disabled=true;sel.options[0].text='Check audio';
-    label.style.color='#ffd698';label.title='Listen in review before comparing this passage.'
+    label.style.color='#ffd698';label.title='Listen in review before comparing this passage.';
+    const why=document.createElement('small');why.style.display='block';
+    why.textContent=(item.checks||[]).join(' · ');label.append(why)
    }
    sel.value=assignments.get(id)||'?';
    sel.onchange=()=>{if(sel.value==='?')assignments.delete(id);else assignments.set(id,sel.value);compareLive()};

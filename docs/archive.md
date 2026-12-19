@@ -1,6 +1,6 @@
 # Archive Lab · 18 December 2026
 
-[Get the single-file player](https://github.com/felipelobomotta-blip/dr-lightman/releases/download/v0.16.0/Dr-Lightman-Archive.html) or open `docs/gallery.html` in the extracted project. Use the three buttons per recording to jump to a curated listening point. The media is archival. The player replays precomputed measurements and never asks for capture permissions.
+[Get the single-file player](https://github.com/felipelobomotta-blip/dr-lightman/releases/download/v0.17.0/Dr-Lightman-Archive.html) or open `docs/gallery.html` in the extracted project. Use the three buttons per recording to jump to a curated listening point. The media is archival. The player replays precomputed measurements and never asks for capture permissions.
 
 | Source | Original window | What the program returned |
 | --- | --- | --- |
@@ -32,6 +32,8 @@ $py = ".\.venv\Scripts\python.exe"
 The gallery uses two 25 fps H.264/AAC excerpts and a mono AAC conversion of the radio clip. [Credits and licensing](../THIRD_PARTY.md)
 
 ## What the tests establish
+
+The live review now marks specific uncertain words for replay. Its language rules flag uncertain numbers and negations for extra scrutiny. Try **Compare the live decoder** in the Armstrong recording and click **science**. The check does not change the original transcription.
 
 English tests include four prompts and sixteen controls covering changes of speaker and location, corrections, uncertainty, ambiguous times and invalid clock values. The suite checks reference tones, synthetic noise, silence, geometry, blinks, repeated phrases, media integrity and camera cuts. A separate Portuguese media-rate replay processed 703 video frames and 300 audio blocks. It reported no missed audio blocks or delayed speech queue items. Review took 23.7 seconds and TalkNet scored 229 of 750 positions on that run. The clip has 750 output positions after resampling. Coverage varies with load.
 

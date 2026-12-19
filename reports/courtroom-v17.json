@@ -1,0 +1,2112 @@
+{
+  "clips": 120,
+  "groups": 32,
+  "largest_group": 32,
+  "one_label_groups": 25,
+  "distinct_sha256": 120,
+  "seed42": {
+    "face": {
+      "n": 120,
+      "correct": 75,
+      "accuracy": 62.5,
+      "balanced": 62.53,
+      "auc": 0.6195,
+      "fp": 21,
+      "fn": 24,
+      "tn": 38,
+      "tp": 37
+    },
+    "audio": {
+      "n": 120,
+      "correct": 74,
+      "accuracy": 61.67,
+      "balanced": 61.71,
+      "auc": 0.6391,
+      "fp": 21,
+      "fn": 25,
+      "tn": 38,
+      "tp": 36
+    },
+    "style": {
+      "n": 120,
+      "correct": 73,
+      "accuracy": 60.83,
+      "balanced": 60.98,
+      "auc": 0.5857,
+      "fp": 18,
+      "fn": 29,
+      "tn": 41,
+      "tp": 32
+    },
+    "dual": {
+      "n": 120,
+      "correct": 72,
+      "accuracy": 60.0,
+      "balanced": 59.88,
+      "auc": 0.6296,
+      "fp": 28,
+      "fn": 20,
+      "tn": 31,
+      "tp": 41
+    },
+    "text": {
+      "n": 120,
+      "correct": 81,
+      "accuracy": 67.5,
+      "balanced": 67.48,
+      "auc": 0.6949,
+      "fp": 20,
+      "fn": 19,
+      "tn": 39,
+      "tp": 42
+    },
+    "role": {
+      "n": 120,
+      "correct": 90,
+      "accuracy": 75.0,
+      "balanced": 74.6,
+      "auc": 0.6816,
+      "fp": 29,
+      "fn": 1,
+      "tn": 30,
+      "tp": 60
+    },
+    "qwen": {
+      "n": 120,
+      "correct": 62,
+      "accuracy": 51.67,
+      "balanced": 52.24,
+      "auc": 0.5558,
+      "fp": 8,
+      "fn": 50,
+      "tn": 51,
+      "tp": 11
+    },
+    "lightman": {
+      "n": 120,
+      "correct": 77,
+      "accuracy": 64.17,
+      "balanced": 64.31,
+      "auc": 0.7033,
+      "fp": 16,
+      "fn": 27,
+      "tn": 43,
+      "tp": 34
+    },
+    "fusion": {
+      "n": 120,
+      "correct": 81,
+      "accuracy": 67.5,
+      "balanced": 67.5,
+      "auc": 0.758,
+      "fp": 19,
+      "fn": 20,
+      "tn": 40,
+      "tp": 41
+    },
+    "stack": {
+      "n": 120,
+      "correct": 81,
+      "accuracy": 67.5,
+      "balanced": 67.45,
+      "auc": 0.7513,
+      "fp": 21,
+      "fn": 18,
+      "tn": 38,
+      "tp": 43
+    }
+  },
+  "within_case": {
+    "groups": 7,
+    "clips": 68,
+    "pairs": 288,
+    "mean_within_group_auc": {
+      "face": 0.4425,
+      "audio": 0.7685,
+      "style": 0.5177,
+      "dual": 0.6025,
+      "text": 0.6272,
+      "role": 0.7325,
+      "qwen": 0.5934,
+      "lightman": 0.5879,
+      "fusion": 0.6528,
+      "stack": 0.7136
+    }
+  },
+  "within_case_and_role": {
+    "groups": 5,
+    "clips": 50,
+    "pairs": 116,
+    "mean_within_group_auc": {
+      "face": 0.5257,
+      "audio": 0.5738,
+      "style": 0.3979,
+      "dual": 0.6263,
+      "text": 0.8184,
+      "role": 0.5,
+      "qwen": 0.7242,
+      "lightman": 0.5876,
+      "fusion": 0.5959,
+      "stack": 0.7888
+    }
+  },
+  "defendant_only_role_label_counts": [
+    25,
+    45
+  ],
+  "media_source_overlap_count": 0,
+  "without_largest": {
+    "face": {
+      "n": 88,
+      "correct": 53,
+      "accuracy": 60.23,
+      "balanced": 59.58,
+      "auc": 0.6057,
+      "fp": 17,
+      "fn": 18,
+      "tn": 32,
+      "tp": 21
+    },
+    "audio": {
+      "n": 88,
+      "correct": 47,
+      "accuracy": 53.41,
+      "balanced": 52.93,
+      "auc": 0.5924,
+      "fp": 21,
+      "fn": 20,
+      "tn": 28,
+      "tp": 19
+    },
+    "style": {
+      "n": 88,
+      "correct": 57,
+      "accuracy": 64.77,
+      "balanced": 64.44,
+      "auc": 0.6463,
+      "fp": 16,
+      "fn": 15,
+      "tn": 33,
+      "tp": 24
+    },
+    "dual": {
+      "n": 88,
+      "correct": 51,
+      "accuracy": 57.95,
+      "balanced": 58.58,
+      "auc": 0.6227,
+      "fp": 23,
+      "fn": 14,
+      "tn": 26,
+      "tp": 25
+    },
+    "text": {
+      "n": 88,
+      "correct": 59,
+      "accuracy": 67.05,
+      "balanced": 67.01,
+      "auc": 0.7159,
+      "fp": 16,
+      "fn": 13,
+      "tn": 33,
+      "tp": 26
+    },
+    "role": {
+      "n": 88,
+      "correct": 61,
+      "accuracy": 69.32,
+      "balanced": 72.19,
+      "auc": 0.6661,
+      "fp": 26,
+      "fn": 1,
+      "tn": 23,
+      "tp": 38
+    },
+    "qwen": {
+      "n": 88,
+      "correct": 50,
+      "accuracy": 56.82,
+      "balanced": 53.11,
+      "auc": 0.619,
+      "fp": 7,
+      "fn": 31,
+      "tn": 42,
+      "tp": 8
+    },
+    "lightman": {
+      "n": 88,
+      "correct": 55,
+      "accuracy": 62.5,
+      "balanced": 61.88,
+      "auc": 0.6724,
+      "fp": 16,
+      "fn": 17,
+      "tn": 33,
+      "tp": 22
+    },
+    "fusion": {
+      "n": 88,
+      "correct": 57,
+      "accuracy": 64.77,
+      "balanced": 64.44,
+      "auc": 0.7305,
+      "fp": 16,
+      "fn": 15,
+      "tn": 33,
+      "tp": 24
+    },
+    "stack": {
+      "n": 88,
+      "correct": 60,
+      "accuracy": 68.18,
+      "balanced": 68.55,
+      "auc": 0.7603,
+      "fp": 17,
+      "fn": 11,
+      "tn": 32,
+      "tp": 28
+    }
+  },
+  "defendants": {
+    "face": {
+      "n": 70,
+      "correct": 48,
+      "accuracy": 68.57,
+      "balanced": 67.56,
+      "auc": 0.652,
+      "fp": 9,
+      "fn": 13,
+      "tn": 16,
+      "tp": 32
+    },
+    "audio": {
+      "n": 70,
+      "correct": 43,
+      "accuracy": 61.43,
+      "balanced": 62.89,
+      "auc": 0.6924,
+      "fp": 8,
+      "fn": 19,
+      "tn": 17,
+      "tp": 26
+    },
+    "style": {
+      "n": 70,
+      "correct": 36,
+      "accuracy": 51.43,
+      "balanced": 52.44,
+      "auc": 0.4649,
+      "fp": 11,
+      "fn": 23,
+      "tn": 14,
+      "tp": 22
+    },
+    "dual": {
+      "n": 70,
+      "correct": 40,
+      "accuracy": 57.14,
+      "balanced": 54.22,
+      "auc": 0.5751,
+      "fp": 14,
+      "fn": 16,
+      "tn": 11,
+      "tp": 29
+    },
+    "text": {
+      "n": 70,
+      "correct": 47,
+      "accuracy": 67.14,
+      "balanced": 65.56,
+      "auc": 0.6711,
+      "fp": 10,
+      "fn": 13,
+      "tn": 15,
+      "tp": 32
+    },
+    "role": {
+      "n": 70,
+      "correct": 45,
+      "accuracy": 64.29,
+      "balanced": 50.0,
+      "auc": 0.344,
+      "fp": 25,
+      "fn": 0,
+      "tn": 0,
+      "tp": 45
+    },
+    "qwen": {
+      "n": 70,
+      "correct": 32,
+      "accuracy": 45.71,
+      "balanced": 55.11,
+      "auc": 0.5178,
+      "fp": 3,
+      "fn": 35,
+      "tn": 22,
+      "tp": 10
+    },
+    "lightman": {
+      "n": 70,
+      "correct": 44,
+      "accuracy": 62.86,
+      "balanced": 64.89,
+      "auc": 0.7173,
+      "fp": 7,
+      "fn": 19,
+      "tn": 18,
+      "tp": 26
+    },
+    "fusion": {
+      "n": 70,
+      "correct": 46,
+      "accuracy": 65.71,
+      "balanced": 64.44,
+      "auc": 0.7493,
+      "fp": 10,
+      "fn": 14,
+      "tn": 15,
+      "tp": 31
+    },
+    "stack": {
+      "n": 70,
+      "correct": 47,
+      "accuracy": 67.14,
+      "balanced": 65.56,
+      "auc": 0.7182,
+      "fp": 10,
+      "fn": 13,
+      "tn": 15,
+      "tp": 32
+    }
+  },
+  "training_target_15pct": {
+    "n": 120,
+    "correct": 85,
+    "accuracy": 70.83,
+    "balanced": 71.01,
+    "fp": 11,
+    "fn": 24,
+    "tn": 48,
+    "tp": 37,
+    "thresholds": [
+      0.52594,
+      0.52077,
+      0.51746,
+      0.53195,
+      0.51416
+    ]
+  },
+  "margin_curve": [
+    {
+      "margin": 0,
+      "n": 120,
+      "correct": 81,
+      "accuracy": 67.5,
+      "balanced": 67.5,
+      "auc": 0.758,
+      "fp": 19,
+      "fn": 20,
+      "tn": 40,
+      "tp": 41
+    },
+    {
+      "margin": 1,
+      "n": 107,
+      "correct": 75,
+      "accuracy": 70.09,
+      "balanced": 70.17,
+      "auc": 0.7745,
+      "fp": 14,
+      "fn": 18,
+      "tn": 38,
+      "tp": 37
+    },
+    {
+      "margin": 2,
+      "n": 97,
+      "correct": 70,
+      "accuracy": 72.16,
+      "balanced": 72.25,
+      "auc": 0.7911,
+      "fp": 12,
+      "fn": 15,
+      "tn": 34,
+      "tp": 36
+    },
+    {
+      "margin": 3,
+      "n": 89,
+      "correct": 65,
+      "accuracy": 73.03,
+      "balanced": 73.06,
+      "auc": 0.801,
+      "fp": 11,
+      "fn": 13,
+      "tn": 33,
+      "tp": 32
+    },
+    {
+      "margin": 4,
+      "n": 82,
+      "correct": 63,
+      "accuracy": 76.83,
+      "balanced": 76.83,
+      "auc": 0.8108,
+      "fp": 8,
+      "fn": 11,
+      "tn": 33,
+      "tp": 30
+    },
+    {
+      "margin": 5,
+      "n": 63,
+      "correct": 52,
+      "accuracy": 82.54,
+      "balanced": 82.5,
+      "auc": 0.8153,
+      "fp": 6,
+      "fn": 5,
+      "tn": 29,
+      "tp": 23
+    },
+    {
+      "margin": 6,
+      "n": 56,
+      "correct": 46,
+      "accuracy": 82.14,
+      "balanced": 81.77,
+      "auc": 0.8125,
+      "fp": 5,
+      "fn": 5,
+      "tn": 27,
+      "tp": 19
+    },
+    {
+      "margin": 7,
+      "n": 49,
+      "correct": 39,
+      "accuracy": 79.59,
+      "balanced": 79.38,
+      "auc": 0.8165,
+      "fp": 5,
+      "fn": 5,
+      "tn": 22,
+      "tp": 17
+    },
+    {
+      "margin": 8,
+      "n": 40,
+      "correct": 32,
+      "accuracy": 80.0,
+      "balanced": 79.17,
+      "auc": 0.8255,
+      "fp": 4,
+      "fn": 4,
+      "tn": 20,
+      "tp": 12
+    },
+    {
+      "margin": 9,
+      "n": 30,
+      "correct": 24,
+      "accuracy": 80.0,
+      "balanced": 76.56,
+      "auc": 0.823,
+      "fp": 2,
+      "fn": 4,
+      "tn": 17,
+      "tp": 7
+    },
+    {
+      "margin": 10,
+      "n": 24,
+      "correct": 19,
+      "accuracy": 79.17,
+      "balanced": 76.67,
+      "auc": 0.8519,
+      "fp": 2,
+      "fn": 3,
+      "tn": 13,
+      "tp": 6
+    },
+    {
+      "margin": 11,
+      "n": 21,
+      "correct": 17,
+      "accuracy": 80.95,
+      "balanced": 79.17,
+      "auc": 0.8981,
+      "fp": 1,
+      "fn": 3,
+      "tn": 11,
+      "tp": 6
+    },
+    {
+      "margin": 12,
+      "n": 18,
+      "correct": 15,
+      "accuracy": 83.33,
+      "balanced": 81.17,
+      "auc": 0.9221,
+      "fp": 1,
+      "fn": 2,
+      "tn": 10,
+      "tp": 5
+    },
+    {
+      "margin": 13,
+      "n": 14,
+      "correct": 12,
+      "accuracy": 85.71,
+      "balanced": 84.44,
+      "auc": 0.9778,
+      "fp": 1,
+      "fn": 1,
+      "tn": 8,
+      "tp": 4
+    },
+    {
+      "margin": 14,
+      "n": 12,
+      "correct": 11,
+      "accuracy": 91.67,
+      "balanced": 93.75,
+      "auc": 1.0,
+      "fp": 1,
+      "fn": 0,
+      "tn": 7,
+      "tp": 4
+    },
+    {
+      "margin": 15,
+      "n": 9,
+      "correct": 8,
+      "accuracy": 88.89,
+      "balanced": 90.0,
+      "auc": 1.0,
+      "fp": 1,
+      "fn": 0,
+      "tn": 4,
+      "tp": 4
+    },
+    {
+      "margin": 16,
+      "n": 7,
+      "correct": 7,
+      "accuracy": 100.0,
+      "balanced": 100.0,
+      "auc": 1.0,
+      "fp": 0,
+      "fn": 0,
+      "tn": 3,
+      "tp": 4
+    },
+    {
+      "margin": 17,
+      "n": 5,
+      "correct": 5,
+      "accuracy": 100.0,
+      "balanced": 100.0,
+      "auc": 1.0,
+      "fp": 0,
+      "fn": 0,
+      "tn": 2,
+      "tp": 3
+    },
+    {
+      "margin": 18,
+      "n": 5,
+      "correct": 5,
+      "accuracy": 100.0,
+      "balanced": 100.0,
+      "auc": 1.0,
+      "fp": 0,
+      "fn": 0,
+      "tn": 2,
+      "tp": 3
+    },
+    {
+      "margin": 19,
+      "n": 3,
+      "correct": 3,
+      "accuracy": 100.0,
+      "balanced": 100.0,
+      "auc": 1.0,
+      "fp": 0,
+      "fn": 0,
+      "tn": 1,
+      "tp": 2
+    },
+    {
+      "margin": 20,
+      "n": 2,
+      "correct": 2,
+      "accuracy": 100.0,
+      "balanced": 100.0,
+      "auc": 1.0,
+      "fp": 0,
+      "fn": 0,
+      "tn": 1,
+      "tp": 1
+    },
+    {
+      "margin": 21,
+      "n": 2,
+      "correct": 2,
+      "accuracy": 100.0,
+      "balanced": 100.0,
+      "auc": 1.0,
+      "fp": 0,
+      "fn": 0,
+      "tn": 1,
+      "tp": 1
+    }
+  ],
+  "selective": {
+    "0.08": {
+      "n": 40,
+      "correct": 32,
+      "accuracy": 80.0,
+      "balanced": 79.17,
+      "auc": 0.8255,
+      "fp": 4,
+      "fn": 4,
+      "tn": 20,
+      "tp": 12
+    },
+    "0.12": {
+      "n": 18,
+      "correct": 15,
+      "accuracy": 83.33,
+      "balanced": 81.17,
+      "auc": 0.9221,
+      "fp": 1,
+      "fn": 2,
+      "tn": 10,
+      "tp": 5
+    }
+  },
+  "median": {
+    "face": {
+      "balanced": 62.545,
+      "auc": 0.616,
+      "fp": 19.0,
+      "fn": 25.5
+    },
+    "audio": {
+      "balanced": 64.14,
+      "auc": 0.647,
+      "fp": 22.0,
+      "fn": 21.5
+    },
+    "style": {
+      "balanced": 57.63,
+      "auc": 0.589,
+      "fp": 20.5,
+      "fn": 30.0
+    },
+    "dual": {
+      "balanced": 57.8,
+      "auc": 0.629,
+      "fp": 28.5,
+      "fn": 23.0
+    },
+    "text": {
+      "balanced": 67.465,
+      "auc": 0.711,
+      "fp": 20.5,
+      "fn": 19.0
+    },
+    "role": {
+      "balanced": 74.6,
+      "auc": 0.669,
+      "fp": 29.0,
+      "fn": 1.0
+    },
+    "qwen": {
+      "balanced": 52.24,
+      "auc": 0.556,
+      "fp": 8.0,
+      "fn": 50.0
+    },
+    "lightman": {
+      "balanced": 67.22,
+      "auc": 0.724,
+      "fp": 15.0,
+      "fn": 24.5
+    },
+    "fusion": {
+      "balanced": 69.95,
+      "auc": 0.763,
+      "fp": 16.5,
+      "fn": 21.0
+    },
+    "stack": {
+      "balanced": 67.83,
+      "auc": 0.726,
+      "fp": 23.0,
+      "fn": 16.5
+    }
+  },
+  "better_splits": 8,
+  "stack_wins": 3,
+  "splits": {
+    "0": {
+      "face": {
+        "n": 120,
+        "correct": 64,
+        "accuracy": 53.33,
+        "balanced": 53.57,
+        "auc": 0.5827,
+        "fp": 19,
+        "fn": 37,
+        "tn": 40,
+        "tp": 24
+      },
+      "audio": {
+        "n": 120,
+        "correct": 77,
+        "accuracy": 64.17,
+        "balanced": 64.14,
+        "auc": 0.6402,
+        "fp": 22,
+        "fn": 21,
+        "tn": 37,
+        "tp": 40
+      },
+      "style": {
+        "n": 120,
+        "correct": 74,
+        "accuracy": 61.67,
+        "balanced": 61.77,
+        "auc": 0.6199,
+        "fp": 19,
+        "fn": 27,
+        "tn": 40,
+        "tp": 34
+      },
+      "dual": {
+        "n": 120,
+        "correct": 68,
+        "accuracy": 56.67,
+        "balanced": 56.6,
+        "auc": 0.631,
+        "fp": 28,
+        "fn": 24,
+        "tn": 31,
+        "tp": 37
+      },
+      "text": {
+        "n": 120,
+        "correct": 83,
+        "accuracy": 69.17,
+        "balanced": 69.23,
+        "auc": 0.7383,
+        "fp": 16,
+        "fn": 21,
+        "tn": 43,
+        "tp": 40
+      },
+      "role": {
+        "n": 120,
+        "correct": 90,
+        "accuracy": 75.0,
+        "balanced": 74.6,
+        "auc": 0.6767,
+        "fp": 29,
+        "fn": 1,
+        "tn": 30,
+        "tp": 60
+      },
+      "qwen": {
+        "n": 120,
+        "correct": 62,
+        "accuracy": 51.67,
+        "balanced": 52.24,
+        "auc": 0.5558,
+        "fp": 8,
+        "fn": 50,
+        "tn": 51,
+        "tp": 11
+      },
+      "lightman": {
+        "n": 120,
+        "correct": 73,
+        "accuracy": 60.83,
+        "balanced": 61.03,
+        "auc": 0.6988,
+        "fp": 16,
+        "fn": 31,
+        "tn": 43,
+        "tp": 30
+      },
+      "fusion": {
+        "n": 120,
+        "correct": 81,
+        "accuracy": 67.5,
+        "balanced": 67.59,
+        "auc": 0.7572,
+        "fp": 16,
+        "fn": 23,
+        "tn": 43,
+        "tp": 38
+      },
+      "stack": {
+        "n": 120,
+        "correct": 82,
+        "accuracy": 68.33,
+        "balanced": 68.27,
+        "auc": 0.7316,
+        "fp": 21,
+        "fn": 17,
+        "tn": 38,
+        "tp": 44
+      },
+      "training_target_15pct": {
+        "n": 120,
+        "correct": 74,
+        "accuracy": 61.67,
+        "balanced": 62.07,
+        "fp": 8,
+        "fn": 38,
+        "tn": 51,
+        "tp": 23,
+        "thresholds": [
+          0.53373,
+          0.50368,
+          0.56546,
+          0.53617,
+          0.55417
+        ]
+      }
+    },
+    "1": {
+      "face": {
+        "n": 120,
+        "correct": 74,
+        "accuracy": 61.67,
+        "balanced": 61.77,
+        "auc": 0.6035,
+        "fp": 19,
+        "fn": 27,
+        "tn": 40,
+        "tp": 34
+      },
+      "audio": {
+        "n": 120,
+        "correct": 77,
+        "accuracy": 64.17,
+        "balanced": 64.17,
+        "auc": 0.6846,
+        "fp": 21,
+        "fn": 22,
+        "tn": 38,
+        "tp": 39
+      },
+      "style": {
+        "n": 120,
+        "correct": 68,
+        "accuracy": 56.67,
+        "balanced": 56.79,
+        "auc": 0.5952,
+        "fp": 21,
+        "fn": 31,
+        "tn": 38,
+        "tp": 30
+      },
+      "dual": {
+        "n": 120,
+        "correct": 64,
+        "accuracy": 53.33,
+        "balanced": 53.21,
+        "auc": 0.5991,
+        "fp": 32,
+        "fn": 24,
+        "tn": 27,
+        "tp": 37
+      },
+      "text": {
+        "n": 120,
+        "correct": 80,
+        "accuracy": 66.67,
+        "balanced": 66.63,
+        "auc": 0.7185,
+        "fp": 21,
+        "fn": 19,
+        "tn": 38,
+        "tp": 42
+      },
+      "role": {
+        "n": 120,
+        "correct": 90,
+        "accuracy": 75.0,
+        "balanced": 74.6,
+        "auc": 0.6625,
+        "fp": 29,
+        "fn": 1,
+        "tn": 30,
+        "tp": 60
+      },
+      "qwen": {
+        "n": 120,
+        "correct": 62,
+        "accuracy": 51.67,
+        "balanced": 52.24,
+        "auc": 0.5558,
+        "fp": 8,
+        "fn": 50,
+        "tn": 51,
+        "tp": 11
+      },
+      "lightman": {
+        "n": 120,
+        "correct": 86,
+        "accuracy": 71.67,
+        "balanced": 71.8,
+        "auc": 0.7647,
+        "fp": 12,
+        "fn": 22,
+        "tn": 47,
+        "tp": 39
+      },
+      "fusion": {
+        "n": 120,
+        "correct": 85,
+        "accuracy": 70.83,
+        "balanced": 70.84,
+        "auc": 0.7635,
+        "fp": 17,
+        "fn": 18,
+        "tn": 42,
+        "tp": 43
+      },
+      "stack": {
+        "n": 120,
+        "correct": 81,
+        "accuracy": 67.5,
+        "balanced": 67.39,
+        "auc": 0.7613,
+        "fp": 23,
+        "fn": 16,
+        "tn": 36,
+        "tp": 45
+      },
+      "training_target_15pct": {
+        "n": 120,
+        "correct": 74,
+        "accuracy": 61.67,
+        "balanced": 62.05,
+        "fp": 9,
+        "fn": 37,
+        "tn": 50,
+        "tp": 24,
+        "thresholds": [
+          0.55435,
+          0.53038,
+          0.52579,
+          0.54124,
+          0.53476
+        ]
+      }
+    },
+    "2": {
+      "face": {
+        "n": 120,
+        "correct": 75,
+        "accuracy": 62.5,
+        "balanced": 62.59,
+        "auc": 0.6132,
+        "fp": 19,
+        "fn": 26,
+        "tn": 40,
+        "tp": 35
+      },
+      "audio": {
+        "n": 120,
+        "correct": 71,
+        "accuracy": 59.17,
+        "balanced": 59.2,
+        "auc": 0.6321,
+        "fp": 23,
+        "fn": 26,
+        "tn": 36,
+        "tp": 35
+      },
+      "style": {
+        "n": 120,
+        "correct": 69,
+        "accuracy": 57.5,
+        "balanced": 57.67,
+        "auc": 0.5999,
+        "fp": 19,
+        "fn": 32,
+        "tn": 40,
+        "tp": 29
+      },
+      "dual": {
+        "n": 120,
+        "correct": 70,
+        "accuracy": 58.33,
+        "balanced": 58.27,
+        "auc": 0.6241,
+        "fp": 27,
+        "fn": 23,
+        "tn": 32,
+        "tp": 38
+      },
+      "text": {
+        "n": 120,
+        "correct": 82,
+        "accuracy": 68.33,
+        "balanced": 68.3,
+        "auc": 0.7121,
+        "fp": 20,
+        "fn": 18,
+        "tn": 39,
+        "tp": 43
+      },
+      "role": {
+        "n": 120,
+        "correct": 91,
+        "accuracy": 75.83,
+        "balanced": 75.45,
+        "auc": 0.6696,
+        "fp": 28,
+        "fn": 1,
+        "tn": 31,
+        "tp": 60
+      },
+      "qwen": {
+        "n": 120,
+        "correct": 62,
+        "accuracy": 51.67,
+        "balanced": 52.24,
+        "auc": 0.5558,
+        "fp": 8,
+        "fn": 50,
+        "tn": 51,
+        "tp": 11
+      },
+      "lightman": {
+        "n": 120,
+        "correct": 80,
+        "accuracy": 66.67,
+        "balanced": 66.82,
+        "auc": 0.7166,
+        "fp": 14,
+        "fn": 26,
+        "tn": 45,
+        "tp": 35
+      },
+      "fusion": {
+        "n": 120,
+        "correct": 84,
+        "accuracy": 70.0,
+        "balanced": 69.94,
+        "auc": 0.7522,
+        "fp": 20,
+        "fn": 16,
+        "tn": 39,
+        "tp": 45
+      },
+      "stack": {
+        "n": 120,
+        "correct": 72,
+        "accuracy": 60.0,
+        "balanced": 60.02,
+        "auc": 0.6846,
+        "fp": 23,
+        "fn": 25,
+        "tn": 36,
+        "tp": 36
+      },
+      "training_target_15pct": {
+        "n": 120,
+        "correct": 76,
+        "accuracy": 63.33,
+        "balanced": 63.71,
+        "fp": 8,
+        "fn": 36,
+        "tn": 51,
+        "tp": 25,
+        "thresholds": [
+          0.54032,
+          0.55242,
+          0.52944,
+          0.53367,
+          0.54948
+        ]
+      }
+    },
+    "3": {
+      "face": {
+        "n": 120,
+        "correct": 79,
+        "accuracy": 65.83,
+        "balanced": 65.95,
+        "auc": 0.648,
+        "fp": 16,
+        "fn": 25,
+        "tn": 43,
+        "tp": 36
+      },
+      "audio": {
+        "n": 120,
+        "correct": 78,
+        "accuracy": 65.0,
+        "balanced": 64.93,
+        "auc": 0.6563,
+        "fp": 23,
+        "fn": 19,
+        "tn": 36,
+        "tp": 42
+      },
+      "style": {
+        "n": 120,
+        "correct": 66,
+        "accuracy": 55.0,
+        "balanced": 55.1,
+        "auc": 0.5838,
+        "fp": 23,
+        "fn": 31,
+        "tn": 36,
+        "tp": 30
+      },
+      "dual": {
+        "n": 120,
+        "correct": 68,
+        "accuracy": 56.67,
+        "balanced": 56.57,
+        "auc": 0.6282,
+        "fp": 29,
+        "fn": 23,
+        "tn": 30,
+        "tp": 38
+      },
+      "text": {
+        "n": 120,
+        "correct": 84,
+        "accuracy": 70.0,
+        "balanced": 69.99,
+        "auc": 0.7252,
+        "fp": 18,
+        "fn": 18,
+        "tn": 41,
+        "tp": 43
+      },
+      "role": {
+        "n": 120,
+        "correct": 90,
+        "accuracy": 75.0,
+        "balanced": 74.6,
+        "auc": 0.6598,
+        "fp": 29,
+        "fn": 1,
+        "tn": 30,
+        "tp": 60
+      },
+      "qwen": {
+        "n": 120,
+        "correct": 62,
+        "accuracy": 51.67,
+        "balanced": 52.24,
+        "auc": 0.5558,
+        "fp": 8,
+        "fn": 50,
+        "tn": 51,
+        "tp": 11
+      },
+      "lightman": {
+        "n": 120,
+        "correct": 81,
+        "accuracy": 67.5,
+        "balanced": 67.62,
+        "auc": 0.7574,
+        "fp": 15,
+        "fn": 24,
+        "tn": 44,
+        "tp": 37
+      },
+      "fusion": {
+        "n": 120,
+        "correct": 84,
+        "accuracy": 70.0,
+        "balanced": 70.08,
+        "auc": 0.7947,
+        "fp": 15,
+        "fn": 21,
+        "tn": 44,
+        "tp": 40
+      },
+      "stack": {
+        "n": 120,
+        "correct": 78,
+        "accuracy": 65.0,
+        "balanced": 64.93,
+        "auc": 0.6932,
+        "fp": 23,
+        "fn": 19,
+        "tn": 36,
+        "tp": 42
+      },
+      "training_target_15pct": {
+        "n": 120,
+        "correct": 78,
+        "accuracy": 65.0,
+        "balanced": 65.38,
+        "fp": 7,
+        "fn": 35,
+        "tn": 52,
+        "tp": 26,
+        "thresholds": [
+          0.53561,
+          0.5,
+          0.57866,
+          0.54075,
+          0.53154
+        ]
+      }
+    },
+    "4": {
+      "face": {
+        "n": 120,
+        "correct": 77,
+        "accuracy": 64.17,
+        "balanced": 64.23,
+        "auc": 0.6199,
+        "fp": 19,
+        "fn": 24,
+        "tn": 40,
+        "tp": 37
+      },
+      "audio": {
+        "n": 120,
+        "correct": 75,
+        "accuracy": 62.5,
+        "balanced": 62.48,
+        "auc": 0.6377,
+        "fp": 23,
+        "fn": 22,
+        "tn": 36,
+        "tp": 39
+      },
+      "style": {
+        "n": 120,
+        "correct": 69,
+        "accuracy": 57.5,
+        "balanced": 57.59,
+        "auc": 0.5638,
+        "fp": 22,
+        "fn": 29,
+        "tn": 37,
+        "tp": 32
+      },
+      "dual": {
+        "n": 120,
+        "correct": 67,
+        "accuracy": 55.83,
+        "balanced": 55.75,
+        "auc": 0.6246,
+        "fp": 29,
+        "fn": 24,
+        "tn": 30,
+        "tp": 37
+      },
+      "text": {
+        "n": 120,
+        "correct": 78,
+        "accuracy": 65.0,
+        "balanced": 64.99,
+        "auc": 0.7002,
+        "fp": 21,
+        "fn": 21,
+        "tn": 38,
+        "tp": 40
+      },
+      "role": {
+        "n": 120,
+        "correct": 90,
+        "accuracy": 75.0,
+        "balanced": 74.6,
+        "auc": 0.6685,
+        "fp": 29,
+        "fn": 1,
+        "tn": 30,
+        "tp": 60
+      },
+      "qwen": {
+        "n": 120,
+        "correct": 62,
+        "accuracy": 51.67,
+        "balanced": 52.24,
+        "auc": 0.5558,
+        "fp": 8,
+        "fn": 50,
+        "tn": 51,
+        "tp": 11
+      },
+      "lightman": {
+        "n": 120,
+        "correct": 83,
+        "accuracy": 69.17,
+        "balanced": 69.34,
+        "auc": 0.7227,
+        "fp": 12,
+        "fn": 25,
+        "tn": 47,
+        "tp": 36
+      },
+      "fusion": {
+        "n": 120,
+        "correct": 82,
+        "accuracy": 68.33,
+        "balanced": 68.41,
+        "auc": 0.7555,
+        "fp": 16,
+        "fn": 22,
+        "tn": 43,
+        "tp": 39
+      },
+      "stack": {
+        "n": 120,
+        "correct": 76,
+        "accuracy": 63.33,
+        "balanced": 63.3,
+        "auc": 0.6796,
+        "fp": 23,
+        "fn": 21,
+        "tn": 36,
+        "tp": 40
+      },
+      "training_target_15pct": {
+        "n": 120,
+        "correct": 72,
+        "accuracy": 60.0,
+        "balanced": 60.49,
+        "fp": 6,
+        "fn": 42,
+        "tn": 53,
+        "tp": 19,
+        "thresholds": [
+          0.57156,
+          0.55656,
+          0.53259,
+          0.54627,
+          0.51613
+        ]
+      }
+    },
+    "5": {
+      "face": {
+        "n": 120,
+        "correct": 75,
+        "accuracy": 62.5,
+        "balanced": 62.5,
+        "auc": 0.6581,
+        "fp": 22,
+        "fn": 23,
+        "tn": 37,
+        "tp": 38
+      },
+      "audio": {
+        "n": 120,
+        "correct": 78,
+        "accuracy": 65.0,
+        "balanced": 64.96,
+        "auc": 0.6416,
+        "fp": 22,
+        "fn": 20,
+        "tn": 37,
+        "tp": 41
+      },
+      "style": {
+        "n": 120,
+        "correct": 71,
+        "accuracy": 59.17,
+        "balanced": 59.28,
+        "auc": 0.5618,
+        "fp": 20,
+        "fn": 29,
+        "tn": 39,
+        "tp": 32
+      },
+      "dual": {
+        "n": 120,
+        "correct": 71,
+        "accuracy": 59.17,
+        "balanced": 59.09,
+        "auc": 0.646,
+        "fp": 27,
+        "fn": 22,
+        "tn": 32,
+        "tp": 39
+      },
+      "text": {
+        "n": 120,
+        "correct": 82,
+        "accuracy": 68.33,
+        "balanced": 68.32,
+        "auc": 0.7333,
+        "fp": 19,
+        "fn": 19,
+        "tn": 40,
+        "tp": 42
+      },
+      "role": {
+        "n": 120,
+        "correct": 91,
+        "accuracy": 75.83,
+        "balanced": 75.45,
+        "auc": 0.6532,
+        "fp": 28,
+        "fn": 1,
+        "tn": 31,
+        "tp": 60
+      },
+      "qwen": {
+        "n": 120,
+        "correct": 62,
+        "accuracy": 51.67,
+        "balanced": 52.24,
+        "auc": 0.5558,
+        "fp": 8,
+        "fn": 50,
+        "tn": 51,
+        "tp": 11
+      },
+      "lightman": {
+        "n": 120,
+        "correct": 85,
+        "accuracy": 70.83,
+        "balanced": 70.89,
+        "auc": 0.741,
+        "fp": 15,
+        "fn": 20,
+        "tn": 44,
+        "tp": 41
+      },
+      "fusion": {
+        "n": 120,
+        "correct": 86,
+        "accuracy": 71.67,
+        "balanced": 71.63,
+        "auc": 0.7861,
+        "fp": 18,
+        "fn": 16,
+        "tn": 41,
+        "tp": 45
+      },
+      "stack": {
+        "n": 120,
+        "correct": 85,
+        "accuracy": 70.83,
+        "balanced": 70.78,
+        "auc": 0.7522,
+        "fp": 19,
+        "fn": 16,
+        "tn": 40,
+        "tp": 45
+      },
+      "training_target_15pct": {
+        "n": 120,
+        "correct": 77,
+        "accuracy": 64.17,
+        "balanced": 64.42,
+        "fp": 12,
+        "fn": 31,
+        "tn": 47,
+        "tp": 30,
+        "thresholds": [
+          0.52585,
+          0.52417,
+          0.5272,
+          0.5716,
+          0.52956
+        ]
+      }
+    },
+    "6": {
+      "face": {
+        "n": 120,
+        "correct": 77,
+        "accuracy": 64.17,
+        "balanced": 64.2,
+        "auc": 0.6193,
+        "fp": 20,
+        "fn": 23,
+        "tn": 39,
+        "tp": 38
+      },
+      "audio": {
+        "n": 120,
+        "correct": 78,
+        "accuracy": 65.0,
+        "balanced": 64.96,
+        "auc": 0.6527,
+        "fp": 22,
+        "fn": 20,
+        "tn": 37,
+        "tp": 41
+      },
+      "style": {
+        "n": 120,
+        "correct": 68,
+        "accuracy": 56.67,
+        "balanced": 56.71,
+        "auc": 0.5754,
+        "fp": 24,
+        "fn": 28,
+        "tn": 35,
+        "tp": 33
+      },
+      "dual": {
+        "n": 120,
+        "correct": 70,
+        "accuracy": 58.33,
+        "balanced": 58.27,
+        "auc": 0.6346,
+        "fp": 27,
+        "fn": 23,
+        "tn": 32,
+        "tp": 38
+      },
+      "text": {
+        "n": 120,
+        "correct": 82,
+        "accuracy": 68.33,
+        "balanced": 68.3,
+        "auc": 0.7094,
+        "fp": 20,
+        "fn": 18,
+        "tn": 39,
+        "tp": 43
+      },
+      "role": {
+        "n": 120,
+        "correct": 91,
+        "accuracy": 75.83,
+        "balanced": 75.42,
+        "auc": 0.6856,
+        "fp": 29,
+        "fn": 0,
+        "tn": 30,
+        "tp": 61
+      },
+      "qwen": {
+        "n": 120,
+        "correct": 62,
+        "accuracy": 51.67,
+        "balanced": 52.24,
+        "auc": 0.5558,
+        "fp": 8,
+        "fn": 50,
+        "tn": 51,
+        "tp": 11
+      },
+      "lightman": {
+        "n": 120,
+        "correct": 78,
+        "accuracy": 65.0,
+        "balanced": 65.07,
+        "auc": 0.7121,
+        "fp": 18,
+        "fn": 24,
+        "tn": 41,
+        "tp": 37
+      },
+      "fusion": {
+        "n": 120,
+        "correct": 82,
+        "accuracy": 68.33,
+        "balanced": 68.41,
+        "auc": 0.7594,
+        "fp": 16,
+        "fn": 22,
+        "tn": 43,
+        "tp": 39
+      },
+      "stack": {
+        "n": 120,
+        "correct": 83,
+        "accuracy": 69.17,
+        "balanced": 69.03,
+        "auc": 0.7094,
+        "fp": 23,
+        "fn": 14,
+        "tn": 36,
+        "tp": 47
+      },
+      "training_target_15pct": {
+        "n": 120,
+        "correct": 73,
+        "accuracy": 60.83,
+        "balanced": 61.2,
+        "fp": 10,
+        "fn": 37,
+        "tn": 49,
+        "tp": 24,
+        "thresholds": [
+          0.54547,
+          0.50893,
+          0.56207,
+          0.54345,
+          0.52181
+        ]
+      }
+    },
+    "7": {
+      "face": {
+        "n": 120,
+        "correct": 79,
+        "accuracy": 65.83,
+        "balanced": 65.84,
+        "auc": 0.6694,
+        "fp": 20,
+        "fn": 21,
+        "tn": 39,
+        "tp": 40
+      },
+      "audio": {
+        "n": 120,
+        "correct": 76,
+        "accuracy": 63.33,
+        "balanced": 63.32,
+        "auc": 0.6641,
+        "fp": 22,
+        "fn": 22,
+        "tn": 37,
+        "tp": 39
+      },
+      "style": {
+        "n": 120,
+        "correct": 67,
+        "accuracy": 55.83,
+        "balanced": 55.95,
+        "auc": 0.5788,
+        "fp": 22,
+        "fn": 31,
+        "tn": 37,
+        "tp": 30
+      },
+      "dual": {
+        "n": 120,
+        "correct": 69,
+        "accuracy": 57.5,
+        "balanced": 57.39,
+        "auc": 0.6202,
+        "fp": 29,
+        "fn": 22,
+        "tn": 30,
+        "tp": 39
+      },
+      "text": {
+        "n": 120,
+        "correct": 76,
+        "accuracy": 63.33,
+        "balanced": 63.21,
+        "auc": 0.6682,
+        "fp": 26,
+        "fn": 18,
+        "tn": 33,
+        "tp": 43
+      },
+      "role": {
+        "n": 120,
+        "correct": 90,
+        "accuracy": 75.0,
+        "balanced": 74.6,
+        "auc": 0.6694,
+        "fp": 29,
+        "fn": 1,
+        "tn": 30,
+        "tp": 60
+      },
+      "qwen": {
+        "n": 120,
+        "correct": 62,
+        "accuracy": 51.67,
+        "balanced": 52.24,
+        "auc": 0.5558,
+        "fp": 8,
+        "fn": 50,
+        "tn": 51,
+        "tp": 11
+      },
+      "lightman": {
+        "n": 120,
+        "correct": 83,
+        "accuracy": 69.17,
+        "balanced": 69.23,
+        "auc": 0.7552,
+        "fp": 16,
+        "fn": 21,
+        "tn": 43,
+        "tp": 40
+      },
+      "fusion": {
+        "n": 120,
+        "correct": 84,
+        "accuracy": 70.0,
+        "balanced": 69.96,
+        "auc": 0.7863,
+        "fp": 19,
+        "fn": 17,
+        "tn": 40,
+        "tp": 44
+      },
+      "stack": {
+        "n": 120,
+        "correct": 83,
+        "accuracy": 69.17,
+        "balanced": 68.95,
+        "auc": 0.7199,
+        "fp": 26,
+        "fn": 11,
+        "tn": 33,
+        "tp": 50
+      },
+      "training_target_15pct": {
+        "n": 120,
+        "correct": 83,
+        "accuracy": 69.17,
+        "balanced": 69.37,
+        "fp": 11,
+        "fn": 26,
+        "tn": 48,
+        "tp": 35,
+        "thresholds": [
+          0.50681,
+          0.50954,
+          0.54487,
+          0.55303,
+          0.53903
+        ]
+      }
+    },
+    "8": {
+      "face": {
+        "n": 120,
+        "correct": 72,
+        "accuracy": 60.0,
+        "balanced": 60.13,
+        "auc": 0.6123,
+        "fp": 19,
+        "fn": 29,
+        "tn": 40,
+        "tp": 32
+      },
+      "audio": {
+        "n": 120,
+        "correct": 74,
+        "accuracy": 61.67,
+        "balanced": 61.82,
+        "auc": 0.6407,
+        "fp": 17,
+        "fn": 29,
+        "tn": 42,
+        "tp": 32
+      },
+      "style": {
+        "n": 120,
+        "correct": 75,
+        "accuracy": 62.5,
+        "balanced": 62.64,
+        "auc": 0.6066,
+        "fp": 17,
+        "fn": 28,
+        "tn": 42,
+        "tp": 33
+      },
+      "dual": {
+        "n": 120,
+        "correct": 70,
+        "accuracy": 58.33,
+        "balanced": 58.21,
+        "auc": 0.6307,
+        "fp": 29,
+        "fn": 21,
+        "tn": 30,
+        "tp": 40
+      },
+      "text": {
+        "n": 120,
+        "correct": 77,
+        "accuracy": 64.17,
+        "balanced": 64.17,
+        "auc": 0.6963,
+        "fp": 21,
+        "fn": 22,
+        "tn": 38,
+        "tp": 39
+      },
+      "role": {
+        "n": 120,
+        "correct": 90,
+        "accuracy": 75.0,
+        "balanced": 74.6,
+        "auc": 0.6512,
+        "fp": 29,
+        "fn": 1,
+        "tn": 30,
+        "tp": 60
+      },
+      "qwen": {
+        "n": 120,
+        "correct": 62,
+        "accuracy": 51.67,
+        "balanced": 52.24,
+        "auc": 0.5558,
+        "fp": 8,
+        "fn": 50,
+        "tn": 51,
+        "tp": 11
+      },
+      "lightman": {
+        "n": 120,
+        "correct": 77,
+        "accuracy": 64.17,
+        "balanced": 64.39,
+        "auc": 0.7141,
+        "fp": 13,
+        "fn": 30,
+        "tn": 46,
+        "tp": 31
+      },
+      "fusion": {
+        "n": 120,
+        "correct": 84,
+        "accuracy": 70.0,
+        "balanced": 70.08,
+        "auc": 0.7619,
+        "fp": 15,
+        "fn": 21,
+        "tn": 44,
+        "tp": 40
+      },
+      "stack": {
+        "n": 120,
+        "correct": 80,
+        "accuracy": 66.67,
+        "balanced": 66.69,
+        "auc": 0.7547,
+        "fp": 19,
+        "fn": 21,
+        "tn": 40,
+        "tp": 40
+      },
+      "training_target_15pct": {
+        "n": 120,
+        "correct": 78,
+        "accuracy": 65.0,
+        "balanced": 65.35,
+        "fp": 8,
+        "fn": 34,
+        "tn": 51,
+        "tp": 27,
+        "thresholds": [
+          0.53921,
+          0.51443,
+          0.53053,
+          0.50044,
+          0.53476
+        ]
+      }
+    },
+    "9": {
+      "face": {
+        "n": 120,
+        "correct": 70,
+        "accuracy": 58.33,
+        "balanced": 58.35,
+        "auc": 0.6028,
+        "fp": 24,
+        "fn": 26,
+        "tn": 35,
+        "tp": 35
+      },
+      "audio": {
+        "n": 120,
+        "correct": 77,
+        "accuracy": 64.17,
+        "balanced": 64.14,
+        "auc": 0.6635,
+        "fp": 22,
+        "fn": 21,
+        "tn": 37,
+        "tp": 40
+      },
+      "style": {
+        "n": 120,
+        "correct": 72,
+        "accuracy": 60.0,
+        "balanced": 60.21,
+        "auc": 0.5966,
+        "fp": 16,
+        "fn": 32,
+        "tn": 43,
+        "tp": 29
+      },
+      "dual": {
+        "n": 120,
+        "correct": 70,
+        "accuracy": 58.33,
+        "balanced": 58.24,
+        "auc": 0.6321,
+        "fp": 28,
+        "fn": 22,
+        "tn": 31,
+        "tp": 39
+      },
+      "text": {
+        "n": 120,
+        "correct": 79,
+        "accuracy": 65.83,
+        "balanced": 65.78,
+        "auc": 0.6899,
+        "fp": 22,
+        "fn": 19,
+        "tn": 37,
+        "tp": 42
+      },
+      "role": {
+        "n": 120,
+        "correct": 90,
+        "accuracy": 75.0,
+        "balanced": 74.6,
+        "auc": 0.6714,
+        "fp": 29,
+        "fn": 1,
+        "tn": 30,
+        "tp": 60
+      },
+      "qwen": {
+        "n": 120,
+        "correct": 62,
+        "accuracy": 51.67,
+        "balanced": 52.24,
+        "auc": 0.5558,
+        "fp": 8,
+        "fn": 50,
+        "tn": 51,
+        "tp": 11
+      },
+      "lightman": {
+        "n": 120,
+        "correct": 77,
+        "accuracy": 64.17,
+        "balanced": 64.28,
+        "auc": 0.7249,
+        "fp": 17,
+        "fn": 26,
+        "tn": 42,
+        "tp": 35
+      },
+      "fusion": {
+        "n": 120,
+        "correct": 81,
+        "accuracy": 67.5,
+        "balanced": 67.56,
+        "auc": 0.7697,
+        "fp": 17,
+        "fn": 22,
+        "tn": 42,
+        "tp": 39
+      },
+      "stack": {
+        "n": 120,
+        "correct": 86,
+        "accuracy": 71.67,
+        "balanced": 71.52,
+        "auc": 0.7524,
+        "fp": 22,
+        "fn": 12,
+        "tn": 37,
+        "tp": 49
+      },
+      "training_target_15pct": {
+        "n": 120,
+        "correct": 78,
+        "accuracy": 65.0,
+        "balanced": 65.27,
+        "fp": 11,
+        "fn": 31,
+        "tn": 48,
+        "tp": 30,
+        "thresholds": [
+          0.55049,
+          0.50512,
+          0.52022,
+          0.53946,
+          0.52509
+        ]
+      }
+    }
+  },
+  "target_median": {
+    "fp": 8.5,
+    "fn": 35.5,
+    "balanced": 64.065
+  },
+  "ci95": {
+    "face": [
+      50.76,
+      69.31
+    ],
+    "audio": [
+      45.06,
+      74.89
+    ],
+    "style": [
+      52.41,
+      73.63
+    ],
+    "dual": [
+      52.05,
+      67.48
+    ],
+    "text": [
+      57.95,
+      75.67
+    ],
+    "role": [
+      61.51,
+      84.21
+    ],
+    "qwen": [
+      45.89,
+      61.66
+    ],
+    "lightman": [
+      52.57,
+      73.44
+    ],
+    "fusion": [
+      52.63,
+      78.42
+    ],
+    "stack": [
+      57.81,
+      78.81
+    ],
+    "fusion_minus_role": [
+      -21.82,
+      9.32
+    ],
+    "fusion_minus_qwen": [
+      -0.89,
+      26.63
+    ],
+    "fusion_minus_lightman": [
+      -3.12,
+      9.18
+    ],
+    "fusion_minus_text": [
+      -10.38,
+      8.44
+    ],
+    "fusion_minus_stack": [
+      -8.29,
+      6.01
+    ]
+  }
+}

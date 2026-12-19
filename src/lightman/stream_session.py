@@ -371,6 +371,7 @@ class Session:
 
     def speech_loop(self):
         from .scope import adjacent_repeat, repetitions
+        from .speech_checks import assess_segment, mark_turn
         from .studio_engine import words_for, split_groups
 
         try:
@@ -425,17 +426,11 @@ class Session:
                     for w in words:
                         w["start_ms"] += t
                         w["end_ms"] += t
-                    uncertain = (
-                        s.avg_logprob < -0.80
-                        or s.no_speech_prob > 0.45
-                        or any(
-                            w.probability < 0.40
-                            for w in (s.words or [])
-                            if w.word.strip()
-                        )
+                    reasons = assess_segment(
+                        s, words, "pt" if self.demo else self.opts.get("language", "en")
                     )
                     for turn in split_groups([words]):
-                        turn["uncertain"] = uncertain
+                        mark_turn(turn, reasons)
                         with self.lock:
                             pair = adjacent_repeat(
                                 self.turns[-1] if self.turns else None, turn
@@ -670,7 +665,14 @@ class Session:
                 turns=[
                     {
                         k: t.get(k)
-                        for k in ("text", "start_ms", "end_ms", "voice", "uncertain")
+                        for k in (
+                            "text",
+                            "start_ms",
+                            "end_ms",
+                            "voice",
+                            "uncertain",
+                            "checks",
+                        )
                     }
                     for t in list(self.turns)[-24:]
                 ],

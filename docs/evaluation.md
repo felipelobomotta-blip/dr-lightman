@@ -34,3 +34,11 @@ A prospective study would need consented new participants, independent annotatio
 ## English archive checks
 
 [Archive Lab](archive.md) documents two recognition passes, the camera-cut control, 20 English comparison cases and the latest media-rate replay. No English population word error rate is available.
+
+## Version 0.17 · Speech review and independent case splits
+
+A 30-second replay of the public Portuguese interview processed 744 frames and 300 audio blocks. It reported no missed blocks or delayed items. Review produced eight turns and TalkNet scored 570 of 750 output positions. One turn lacked reliable word alignment, so the player offered a whole-turn replay.
+
+A word with a decoder score below 0.40 is marked for review. Numbers and negations use an experimental 0.80 cutoff. Missing scores, misalignment, incomplete turns and weak segments also trigger review. These rules identify passages to check. We have no measured reduction in word error rate attributable to the flags. Humans must verify any important quote against the source.
+
+The [courtroom study](benchmark-vlm.md) uses a separate offline research pipeline. Individual scores never enter the live review.

@@ -41,6 +41,17 @@ def evaluate():
                 "timed_words": sum(w["origin"] == "Whisper" for w in turn["words"]),
                 "text": turn["text"],
                 "check_audio": turn["uncertain"],
+                "checks": turn.get("checks", []),
+                "review_words": [
+                    dict(
+                        start_ms=w["start_ms"] - k * 60000,
+                        end_ms=w["end_ms"] - k * 60000,
+                        text=w["text"],
+                        reason=w["check"],
+                    )
+                    for w in turn["words"]
+                    if w.get("check")
+                ],
             }
         )
     if not all(c["turns"] for c in clips.values()):

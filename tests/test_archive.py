@@ -67,6 +67,19 @@ class Archive(unittest.TestCase):
             for turn in item["segmented"]:
                 self.assertTrue(0 <= turn["start_ms"] < item["seconds"] * 1000)
 
+    def test_word_replay_positions(self):
+        marked = []
+        for item in self.clips.values():
+            for turn in item["segmented"]:
+                for word in turn["review_words"]:
+                    self.assertTrue(turn["check_audio"])
+                    self.assertGreaterEqual(word["start_ms"], turn["start_ms"])
+                    self.assertLessEqual(word["end_ms"], turn["end_ms"])
+                    self.assertLess(word["start_ms"], word["end_ms"])
+                    marked.append(word["text"].lower())
+        self.assertIn("science", marked)
+        self.assertIn("not", marked)
+
     def test_camera_cut(self):
         rows = self.clips["reagan"]["samples"]
         self.assertTrue(all(len(row) == 4 for row in rows[:250]))
@@ -82,7 +95,9 @@ class Archive(unittest.TestCase):
 
     def test_long_phrase_in_archive(self):
         data = self.clips["kennedy"]
-        self.assertEqual(data["markers"], [{"start_ms":400, "label":"Repeated phrase"}])
+        self.assertEqual(
+            data["markers"], [{"start_ms": 400, "label": "Repeated phrase"}]
+        )
         words = [
             dict(
                 start_ms=round(a * 1000),

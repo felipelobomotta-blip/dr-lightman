@@ -92,7 +92,7 @@ class Loopback(unittest.TestCase):
         self.assertEqual(body, b"")
 
     def test_gallery_allowlist(self):
-        for name in ("/docs/gallery.html", "/docs/logo.svg"):
+        for name in ("/docs/gallery.html", "/docs/benchmark.html", "/docs/logo.svg"):
             self.assertEqual(self.send(name)[0], 200)
         for name in (
             "/docs/samples/../logo.svg",

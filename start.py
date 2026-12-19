@@ -16,6 +16,7 @@ from lightman.stream_hub import discard_rejected_body, handle, hub
 
 PAGES = {
     "/": "index.html",
+    "/docs/benchmark.html": "docs/benchmark.html",
     "/docs/gallery.html": "docs/gallery.html",
     "/live": "src/lightman/realtime.html",
     "/reports/entrevista-v13.html": "reports/entrevista-v13.html",

@@ -94,7 +94,9 @@ footer{padding:18px 0}summary{cursor:pointer;color:#cdd7e8}details{margin:12px 0
 <div class="columns"><section class="panel"><div class="head">
 <div class="split"><h2 id="count"></h2><input type="search" id="search" placeholder="Search speech" aria-label="Search speech"></div>
 <div id="guidance" class="sub" style="margin-top:10px">Verify each voice and assign questions and answers. Use the pencil to edit the transcript or separate speakers by number.</div></div>
-<details id="automatic" style="margin:14px 20px" hidden><summary>Audit automatic transcript</summary><small>Second pass over synthetic audio without the script or roles. Check how the model transcribed “recibo” and split the last answer.</small><div id="unreviewed"></div></details><div id="list"></div></section>
+<details id="automatic" style="margin:14px 20px" hidden><summary>Audit automatic transcript</summary><small>Second pass over synthetic audio without the script or roles. Check how the model transcribed “recibo” and split the last answer.</small><div id="unreviewed"></div></details><div id="checkQueue" hidden style="padding:12px 20px;border-block:1px solid #425260;background:#192831">
+<div class="split"><b id="pendingLabel" style="color:#ffce88"></b><button id="onlyPending" aria-pressed="false">Show flagged only</button></div>
+<small>Replay an amber word in context. Confirm or edit the wording before assigning that turn.</small></div><div id="list"></div></section>
 <aside class="panel right"><div class="split"><h2>Compare answers</h2><button id="compare">Recalculate</button></div>
 <p id="summary" class="sub" style="margin-top:6px"></p><div id="pairs"></div>
 <button id="more" class="primary">▶ &nbsp; Play last answer</button>
@@ -102,7 +104,7 @@ footer{padding:18px 0}summary{cursor:pointer;color:#cdd7e8}details{margin:12px 0
 <footer><p id="credit" hidden style="margin-bottom:12px"><a style="color:#93dccc" rel="noreferrer" href="https://commons.wikimedia.org/wiki/File%3AUma_conversa_sobre_%C3%A9tica_na_pesquisa_e_no_jornalismo_cient%C3%ADfico_-_Entrevista_com_Dra._Ana_Beatriz_Tuma.webm">Interview with Ana Beatriz Tuma</a> by Gustavo Alves Machado · 01:00 to 01:30 · Excerpt, conversion to 25 fps and visual annotations under <a style="color:#93dccc" href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noreferrer">CC BY-SA 4.0</a>. Educational use. No endorsement implied.</p><b>For human review.</b> Differences can reflect context, memory or transcription errors. Signals cannot establish dishonesty, emotions or a diagnosis.
 <details><summary>Method and limitations</summary><p id="method"></p></details></footer>
 <dialog id="editor"><form id="editform"><h2>Edit speech</h2><textarea maxlength="5000" required id="phrase"></textarea><label>Speaker number <input id="person" placeholder="?" maxlength="4" pattern="[1-9][0-9]{0,3}|[?]" required></label><small>Use one number per person. Choose ? when unsure. Text edits preserve timing for the full turn only.</small>
-<div class="row"><button type="button" id="cancel">Cancel</button><button class="primary">Apply</button></div></form></dialog>
+<div class="row"><label id="verifyLabel" hidden style="color:#ffce88"><input id="verified" type="checkbox" style="width:auto"> I checked the wording against the recording</label><button type="button" id="cancel">Cancel</button><button class="primary">Apply</button></div></form></dialog>
 </main><script>
 'use strict';
 const data=__SESSION__;
@@ -232,7 +234,15 @@ if(data.automatic){
 function changed(){
  revision++;markers();instrument();data.pairs=[];renderPairs();$('summary').textContent=location.protocol==='file:'?'Open the report through the local dashboard to recalculate.':'Recalculate differences after verifying speakers.';
 }
+let flaggedOnly=false;
+$('onlyPending').onclick=()=>{flaggedOnly=!flaggedOnly;renderTurns()};
 function renderTurns(){
+ const pending=turns.filter(t=>t.uncertain).length;
+ $('checkQueue').hidden=!pending;
+ if(!pending)flaggedOnly=false;
+ $('pendingLabel').textContent=pending+' to verify';
+ $('onlyPending').textContent=flaggedOnly?'Show all':'Show flagged only';
+ $('onlyPending').setAttribute('aria-pressed',String(flaggedOnly));
  $('list').replaceChildren();
  turns.forEach((t,i)=>{
   const row=node('div','','turn');row.id='row'+i;
@@ -247,21 +257,35 @@ function renderTurns(){
   menu.disabled=!!t.uncertain;
   menu.value=t.role;
   menu.onchange=()=>{t.role=menu.value;changed()};
-  const ed=btn('✎',()=>{editing=i;$('person').value=t.voice;$('phrase').value=t.text;$('editor').showModal()},'edit');
+  const ed=btn('✎',()=>{editing=i;$('verifyLabel').hidden=!t.uncertain;$('verified').checked=false;$('verified').required=!!t.uncertain;$('person').value=t.voice;$('phrase').value=t.text;$('editor').showModal()},'edit');
   ed.setAttribute('aria-label','Edit turn '+(i+1));tools.append(menu,ed);
-  row.append(label,speech,tools);$('list').append(row);
+  row.append(label,speech,tools);
+  if(t.uncertain){
+   const flags=node('div','','row');flags.style.gridColumn='1 / -1';
+   const addReplay=(item,title)=>{
+    const b=btn('▶ '+title,()=>sequence([[Math.max(0,item.start_ms-800),Math.min(dur,item.end_ms+800)]]),'');
+    b.style.color='#ffce88';b.title='Play with 0.8 seconds of context on each side';flags.append(b)
+   };
+   const flagged=t.words.filter(w=>w.check);
+   for(const w of flagged)addReplay(w,w.text+' · '+w.check);
+   if(!flagged.length)addReplay(t,(t.checks||[]).join(' · ')||'Check full turn');
+   row.append(flags)
+  }
+  $('list').append(row);
  });
  $('search').oninput();selected=-1;update(position);
 }
 $('cancel').onclick=()=>$('editor').close();
 $('editform').onsubmit=e=>{
  e.preventDefault();const t=turns[editing],s=$('phrase').value.trim().replace(/\s+/g,' ');if(!s)return;
+ if(t.uncertain&&!$('verified').checked)return;
+ if(t.uncertain)t.reviewed=true;
  t.voice=$('person').value;t.uncertain=false;
  if(s!==t.text){t.text=s;t.words=[{start_ms:t.start_ms,end_ms:t.end_ms,text:s,origin:'Review'}]}
  $('editor').close();changed();renderTurns()
 };
 $('search').oninput=()=>{
- let n=0;turns.forEach((t,i)=>{let show=t.text.toLowerCase().includes($('search').value.toLowerCase().trim());$('row'+i).hidden=!show;if(show)n++});
+ let n=0;turns.forEach((t,i)=>{let show=(!flaggedOnly||t.uncertain)&&t.text.toLowerCase().includes($('search').value.toLowerCase().trim());$('row'+i).hidden=!show;if(show)n++});
  $('count').textContent='Transcript · '+n+' turns';
 };
 function renderPairs(){
@@ -298,7 +322,7 @@ $('compare').onclick=async()=>{
 function download(name,value,type){
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([value],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)
 }
-$('save').onclick=()=>download('lightman-review.json',JSON.stringify({version:data.version,scope:{...scope,events:scope.events.filter(e=>!revision||!['pitch','repeat'].includes(e.kind)),medians:revision?{}:scope.medians},demo:data.demo,publicDemo:!!data.publicDemo,original_sha256:data.sha256,notes:$('note').value,manual:pins,transcript:raw(),turns:turns.map(({text,words,role,voice,start_ms,end_ms,uncertain})=>({text,words,role,voice,start_ms,end_ms,uncertain})),comparisons:data.pairs,warnings:data.warnings,video:data.video,trace:data.trace},null,2),'application/json');
+$('save').onclick=()=>download('lightman-review.json',JSON.stringify({version:data.version,scope:{...scope,events:scope.events.filter(e=>!revision||!['pitch','repeat'].includes(e.kind)),medians:revision?{}:scope.medians},demo:data.demo,publicDemo:!!data.publicDemo,original_sha256:data.sha256,notes:$('note').value,manual:pins,transcript:raw(),turns:turns.map(({text,words,role,voice,start_ms,end_ms,uncertain,checks,reviewed})=>({text,words,role,voice,start_ms,end_ms,uncertain,checks,reviewed})),comparisons:data.pairs,warnings:data.warnings,video:data.video,trace:data.trace},null,2),'application/json');
 const ts=ms=>new Date(Math.max(0,ms+offset)).toISOString().slice(11,23);
 $('vtt').onclick=()=>download('lightman.vtt','WEBVTT\n\n'+turns.map(t=>ts(t.start_ms)+' --> '+ts(t.end_ms)+'\nVoice '+t.voice+' — '+t.text.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')).join('\n\n')+'\n','text/vtt');
 $('quick').onclick=()=>$('play').click();

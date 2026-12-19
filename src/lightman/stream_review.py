@@ -103,6 +103,9 @@ def review(session, roles=None):
             turn["uncertain"] = bool(t.get("uncertain")) or len(words) != len(
                 t["words"]
             )
+            turn["checks"] = list(t.get("checks") or [])
+            if len(words) != len(t["words"]):
+                turn["checks"].append("partial turn")
             if role and not turn["uncertain"]:
                 turn.update(role=role[0], voice="3" if role == "P" else role[-1])
             turns.append(turn)
