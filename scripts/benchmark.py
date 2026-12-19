@@ -20,6 +20,9 @@ def build():
         "better_splits",
     )
     public = {key: report[key] for key in fields}
+    public["study"] = json.loads(
+        (ROOT / "reports/astra-v18.json").read_text(encoding="utf8")
+    )
     public["margin_curve"] = report["margin_curve"][:13]
     head, tail = PAGE.read_text(encoding="utf8").split(TAG)
     tail = tail.split("</script>", 1)[1]

@@ -1,6 +1,6 @@
 # Archive Lab · 18 December 2026
 
-[Get the single-file player](https://github.com/felipelobomotta-blip/dr-lightman/releases/download/v0.17.0/Dr-Lightman-Archive.html) or open `docs/gallery.html` in the extracted project. Use the three buttons per recording to jump to a curated listening point. The media is archival. The player replays precomputed measurements and never asks for capture permissions.
+[Get the single-file player](https://github.com/felipelobomotta-blip/lie-to-me/releases/download/v0.18.0/Lie-To-Me-Archive.html) or open `docs/gallery.html` in the extracted project. Use the three buttons per recording to jump to a curated listening point. The media is archival. The player replays precomputed measurements and never asks for capture permissions.
 
 | Source | Original window | What the program returned |
 | --- | --- | --- |
@@ -25,7 +25,7 @@ $py = ".\.venv\Scripts\python.exe"
 & $py -B validation/gallery.py
 & $py -B validation/archive_speech.py | Set-Content -Encoding utf8NoBOM docs/samples/segmented.json
 & $py -B scripts/gallery.py
-& $py -B scripts/gallery.py --standalone Dr-Lightman-Archive.html
+& $py -B scripts/gallery.py --standalone Lie-To-Me-Archive.html
 & $py -B -m unittest discover -s tests
 ```
 
@@ -37,4 +37,4 @@ The live review now marks specific uncertain words for replay. Its language rule
 
 English tests include four prompts and sixteen controls covering changes of speaker and location, corrections, uncertainty, ambiguous times and invalid clock values. The suite checks reference tones, synthetic noise, silence, geometry, blinks, repeated phrases, media integrity and camera cuts. A separate Portuguese media-rate replay processed 703 video frames and 300 audio blocks. It reported no missed audio blocks or delayed speech queue items. Review took 23.7 seconds and TalkNet scored 229 of 750 positions on that run. The clip has 750 output positions after resampling. Coverage varies with load.
 
-The [Kōda demonstration](https://x.com/aimikoda/status/2131560823101546625) informed the choice to inspect repetition, pitch, tilt and lip movement. No equivalent labeled inputs or independent scoring of Astra were available. For a head-to-head test, freeze both systems, use identical consented recordings from held-out speakers, have independent reviewers mark observable events, and report event precision, recall, timing error and missing coverage separately. These measures do not validate inference of dishonesty or internal emotions.
+The [Kōda demonstration](https://x.com/aimikoda/status/2131560823101546625) informed the choice to inspect repetition, pitch, tilt and lip movement. The [separate Astra comparison](astra.md) tests agreement with dataset labels. We have no annotated event reference for this demonstration. For a head-to-head test, freeze both systems, use identical consented recordings from held-out speakers, have independent reviewers mark observable events, and report event precision, recall, timing error and missing coverage separately. These measures do not validate inference of dishonesty or internal emotions.

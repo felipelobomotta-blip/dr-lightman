@@ -51,7 +51,7 @@ def logodds_to_prob(z: float) -> float:
 
 
 def build_biometric_dossier(session: Dict[str, Any]) -> str:
-    """Formats Dr. Lightman's scope/studio session dictionary into a concise,
+    """Formats Lie To Me's scope/studio session dictionary into a concise,
     leak-free quantitative dossier suitable for grounding a local VLM."""
     dur_s = float(session.get("duration", 0)) / 1000.0
     turns = session.get("turns") or []
@@ -76,7 +76,7 @@ def build_biometric_dossier(session: Dict[str, Any]) -> str:
 
     return (
         f"Duration: {dur_s:.1f}s | Turns: {len(turns)} | Speech rate: {wps:.2f} words/s ({total_words} words)\n"
-        f"VOCAL BASELINE (Dr. Lightman Scope): {pitch_str} | Low-audio pauses (>=250ms): {len(quiet)}\n"
+        f"VOCAL BASELINE (Lie To Me Scope): {pitch_str} | Low-audio pauses (>=250ms): {len(quiet)}\n"
         f"FLAGGED OBSERVABLE EVENTS: {events_str}\n"
         f"LITERAL STATEMENT DIVERGENCES (same voice): {len(pairs)}"
     )
@@ -215,8 +215,8 @@ class LocalQwenVLM:
         tr = transcript.strip()[:750]
         if dossier:
             ctx = (
-                "This 2x3 grid shows 6 face close-ups selected by Dr. Lightman's biometric engine at peak moments (Baseline, AU4 Brow, AU24 Lips, Asymmetry, Gaze Shift, Vocal Pitch).\n"
-                f"Dr. Lightman Quantitative Telemetry:\n{dossier}\n\n"
+                "This 2x3 grid shows 6 face close-ups selected by Lie To Me's biometric engine at peak moments (Baseline, AU4 Brow, AU24 Lips, Asymmetry, Gaze Shift, Vocal Pitch).\n"
+                f"Lie To Me Quantitative Telemetry:\n{dossier}\n\n"
                 f'Transcript:\n"""{tr}"""'
             )
         else:

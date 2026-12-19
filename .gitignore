@@ -32,3 +32,4 @@ Thumbs.db
 lightman-review*.json
 
 !/reports/courtroom-v17.json
+!/reports/astra-v18.json

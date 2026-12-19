@@ -217,7 +217,7 @@ def handle(handler):
         or headers.get("X-Lightman") != "live"
     ):
         discard_rejected_body(handler, 2048)
-        handler._send_json(dict(error="Open the local Dr. Lightman dashboard."), 403)
+        handler._send_json(dict(error="Open the local Lie To Me dashboard."), 403)
         return
     try:
         size = int(headers.get("Content-Length", 0))

@@ -1,6 +1,6 @@
 # Inside the 34-second demo
 
-[Download the MP4](https://raw.githubusercontent.com/felipelobomotta-blip/dr-lightman/main/docs/lightman-live.mp4) · [Download the project](https://github.com/felipelobomotta-blip/dr-lightman/archive/refs/heads/main.zip) · [Credits](../THIRD_PARTY.md)
+[Download the MP4](https://raw.githubusercontent.com/felipelobomotta-blip/lie-to-me/main/docs/lightman-live.mp4) · [Download the project](https://github.com/felipelobomotta-blip/lie-to-me/archive/refs/heads/main.zip) · [Credits](../THIRD_PARTY.md)
 
 The first 30 seconds follow an interview at normal speed. The final four seconds show credits. This is an English presentation of the live engine's output. The controls are in English. The source audio and verbatim transcript are in Brazilian Portuguese.
 

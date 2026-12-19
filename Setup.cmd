@@ -1,6 +1,6 @@
 @echo off
 cd /d "%~dp0"
-echo Dr. Lightman - Windows x64 / Python 3.11
+echo Lie To Me - Windows x64 / Python 3.11
 echo This installs packages and downloads third-party model weights. See THIRD_PARTY.md.
 if exist ".venv\Scripts\python.exe" goto deps
 python -c "import sys; assert sys.version_info[:2]==(3,11)" >nul 2>&1
@@ -14,7 +14,7 @@ if errorlevel 1 (
 ".venv\Scripts\python.exe" -m pip install -r requirements.txt || goto fail
 ".venv\Scripts\python.exe" -m pip check || goto fail
 ".venv\Scripts\python.exe" -B scripts\models.py --fetch || goto fail
-echo Ready. Open Run Lightman.cmd.
+echo Ready. Open Run Lie To Me.cmd.
 pause
 exit /b 0
 :fail

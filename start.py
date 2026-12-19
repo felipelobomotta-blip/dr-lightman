@@ -140,7 +140,7 @@ def main():
     args = parser.parse_args()
     with ThreadingHTTPServer(("127.0.0.1", args.port), Handler) as server:
         url = f"http://127.0.0.1:{server.server_port}/" + ("live" if args.live else "")
-        print("Dr. Lightman", url, flush=True)
+        print("Lie To Me", url, flush=True)
         if not args.no_browser:
             webbrowser.open(url)
         try:

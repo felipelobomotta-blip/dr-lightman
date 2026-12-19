@@ -1,14 +1,34 @@
-![Dr. Lightman. Replay the moment. Check the context.](docs/banner.svg)
+![Lie To Me. Replay the moment. Check the context.](docs/banner.svg)
 
-[![Offline tests](https://github.com/felipelobomotta-blip/dr-lightman/actions/workflows/tests.yml/badge.svg)](https://github.com/felipelobomotta-blip/dr-lightman/actions/workflows/tests.yml) · [MIT](LICENSE) · [How we tested it](docs/evaluation.md) · [Privacy](SECURITY.md)
+[![Offline tests](https://github.com/felipelobomotta-blip/lie-to-me/actions/workflows/tests.yml/badge.svg)](https://github.com/felipelobomotta-blip/lie-to-me/actions/workflows/tests.yml) · [MIT](LICENSE) · [How we tested it](docs/evaluation.md) · [Privacy](SECURITY.md)
 
-**What happens when a voice keeps talking but the camera cuts away?** Dr. Lightman lets you hear the words, inspect the face measurements and check the transcript against the recording. Everything runs on your computer.
+**[Explore the blind Astra comparison](docs/astra.md)** · [Watch the live demo](docs/demo.md)
 
-**[↓ Try the Archive Lab](https://github.com/felipelobomotta-blip/dr-lightman/releases/download/v0.17.0/Dr-Lightman-Archive.html)** · **[↓ Download the project](https://github.com/felipelobomotta-blip/dr-lightman/releases/download/v0.17.0/Dr-Lightman-0.17.0.zip)** · [Watch the 34-second demo with audio](https://github.com/felipelobomotta-blip/dr-lightman/releases/download/v0.17.0/lightman-live.mp4)
+**What happens when a voice keeps talking but the camera cuts away?** Lie To Me lets you hear the words, inspect the face measurements and check the transcript against the recording. Everything runs on your computer.
+
+**[↓ Try the Archive Lab](https://github.com/felipelobomotta-blip/lie-to-me/releases/download/v0.18.0/Lie-To-Me-Archive.html)** · **[↓ Download the project](https://github.com/felipelobomotta-blip/lie-to-me/releases/download/v0.18.0/Lie-To-Me-0.18.0.zip)** · [Watch the 34-second demo with audio](https://github.com/felipelobomotta-blip/lie-to-me/releases/download/v0.18.0/lightman-live.mp4)
 
 Open the downloaded HTML in Chrome or Edge. The three recordings, transcripts and measurements are inside the file. No Python, microphone, camera or account required.
 
-[![Archive Lab showing John F. Kennedy at Rice University, three listening points, an audio level plot, eye-line tilt, lip gap and a clickable transcript.](docs/archive.png)](https://github.com/felipelobomotta-blip/dr-lightman/releases/download/v0.17.0/Dr-Lightman-Archive.html)
+[![Archive Lab showing John F. Kennedy at Rice University, three listening points, an audio level plot, eye-line tilt, lip gap and a clickable transcript.](docs/archive.png)](https://github.com/felipelobomotta-blip/lie-to-me/releases/download/v0.18.0/Lie-To-Me-Archive.html)
+
+## What do pictures and sound add?
+
+GPT-6.3 Astra matched **91 of 120** courtroom labels from transcripts alone and **103** with six frames and a short audio excerpt. A control that saw only the speaker’s role matched 90. The trial labels come from legal outcomes and supporting evidence. **They cannot verify each sentence.**
+
+| Test | Dr. Lightman | GPT-6.3 Astra | Combined |
+| --- | ---: | ---: | ---: |
+| Trial clips · 120 | 77 (64.17%) | 103 (85.83%) | 99 (82.50%) |
+| False alerts among 59 trial negatives | 16 | 9 | 10 |
+| Object game · 25 descriptions, text and timing only | 12 (48%) | 12 (48%) | 14 (56%) |
+
+The combination corrected ten Astra mistakes on trial clips and introduced fourteen. In the object game it beat a constant guess by one example. Both comparisons with Astra have uncertainty intervals spanning zero. These are offline research results. The live app never sends video to Astra.
+
+[![Interactive comparison with 120 squares showing correct matches, false alerts and misses.](docs/benchmark.png)](https://github.com/felipelobomotta-blip/lie-to-me/releases/download/v0.18.0/Lie-To-Me-Benchmark.html)
+
+**[↓ Open the offline comparison](https://github.com/felipelobomotta-blip/lie-to-me/releases/download/v0.18.0/Lie-To-Me-Benchmark.html)** · [Methods and limitations](docs/astra.md) · [Aggregate results](reports/astra-v18.json) · [Earlier Qwen study](docs/benchmark-vlm.md)
+
+Select **Object claims** to see what happens when the subject changes. Try **Single label** to keep only descriptions with one consistent annotation. In **Earlier Qwen study**, use **Allow abstention** to see how skipping difficult clips changes the score.
 
 ## Nine moments in three historic recordings
 
@@ -20,19 +40,9 @@ Open the downloaded HTML in Chrome or Edge. The three recordings, transcripts an
 
 Click a word to seek, listen at half speed or use the arrow keys on the timeline. The nine listening points are curated. The measurements and raw transcripts were computed locally. [Recording sources, outputs and limitations](docs/archive.md)
 
-## Can a shortcut beat a multimodal model?
-
-**90 correct answers without seeing a single frame.** On one grouped split of 120 courtroom clips, a control using only the speaker’s role matched 90 reference labels. The combined system matched 81. The role control also raised 29 false alerts. What did the dataset reward?
-
-[![Interactive benchmark showing all 120 clips as squares grouped by correct decisions, false alerts, missed positives and abstentions.](docs/benchmark.png)](https://github.com/felipelobomotta-blip/dr-lightman/releases/download/v0.17.0/Dr-Lightman-Benchmark.html)
-
-**[↓ Open the offline benchmark](https://github.com/felipelobomotta-blip/dr-lightman/releases/download/v0.17.0/Dr-Lightman-Benchmark.html)** · [Methods, failure cases and uncertainty](docs/benchmark-vlm.md) · [Aggregate data](reports/courtroom-v17.json)
-
-Try **Fewer alerts** and count what gets missed. Then select **Allow abstention** and move the slider. Watch how the apparent accuracy rises as more clips disappear from the denominator. The archive contains public historical examples. The benchmark contains aggregate counts only.
-
 ## From the webcam to a reviewable timeline
 
-[![Six seconds of the interview replay with landmarks, pitch, review markers and automatic subtitles.](docs/live-preview.gif)](https://github.com/felipelobomotta-blip/dr-lightman/releases/download/v0.17.0/lightman-live.mp4)
+[![Six seconds of the interview replay with landmarks, pitch, review markers and automatic subtitles.](docs/live-preview.gif)](https://github.com/felipelobomotta-blip/lie-to-me/releases/download/v0.18.0/lightman-live.mp4)
 
 The video above visualizes a real run on a public Brazilian interview played at **1×**. The lower transcript appears as the model returned it, including the delay. [Recording method](docs/demo.md)
 
@@ -40,7 +50,7 @@ The video above visualizes a real run on a public Brazilian interview played at 
 
 1. Extract the project ZIP. Open `index.html` for the archive, the Portuguese interview and a fictional comparison of two arrival times. Try changing the speaker or the location.
 2. For live analysis, review the [model terms](THIRD_PARTY.md) and run [Setup.cmd](Setup.cmd) once with internet access. It installs pinned dependencies and verifies downloaded model files.
-3. Open [Run Lightman.cmd](<Run Lightman.cmd>). Select **Try without camera** for a real-time replay. For your own session, get permission from everyone, select English or Portuguese and choose **Start capture**.
+3. Open [Run Lie To Me.cmd](<Run Lie To Me.cmd>). Select **Try without camera** for a real-time replay. For your own session, get permission from everyone, select English or Portuguese and choose **Start capture**.
 4. Keep one face in view. Select **Recalibrate face and voice** when the speaker changes. Stop and review up to **45 seconds**, or discard the session. Step through 40 ms intervals, compare clips and export notes or WebVTT captions.
 
 **Check a word before comparing answers.** In the live review, choose **Show flagged only**. Click an amber word to hear it with surrounding audio. The reviewer can confirm the wording or correct it. Uncertain turns stay out of automatic comparisons. Try this in the Archive Lab with Armstrong’s “science leap” recognition error under **Compare the live decoder**.
@@ -58,9 +68,9 @@ The interface is in English. Original recordings retain their language. Whisper 
 | 12 FLEURS sentences | 8.60% word error rate | Small external sample of read Portuguese |
 | 120 courtroom clips in 32 case groups | 69.95% median balanced accuracy over ten partitions | Agreement with proxy labels using supplied transcripts and offline models. The role-only control reached 74.60%. |
 
-Speech tests used recorded audio without camera load. Scripted examples cannot estimate a field false-positive rate. Courtroom labels cannot verify each statement. **The webcam app does not score people for deception or emotions.** No Astra comparison has been run. [Evaluation details](docs/evaluation.md) · [Reproduce the checks](CONTRIBUTING.md)
+Speech tests used recorded audio without camera load. Scripted examples cannot estimate a field false-positive rate. Courtroom labels cannot verify each statement. **The webcam app does not score people for deception or emotions.** [Evaluation details](docs/evaluation.md) · [Reproduce the checks](CONTRIBUTING.md)
 
-## Why Dr. Lightman?
+## Why Lie To Me?
 
 Inspired by *Lie to Me*, this independent project gives you a way to revisit a moment and ask a better question. A blink, pause, repeated phrase or pitch change can have many explanations. **No marker establishes honesty, guilt, intent, internal emotion or a diagnosis.** Never use these outputs to make decisions about people. The project has no affiliation with the series or its creators.
 

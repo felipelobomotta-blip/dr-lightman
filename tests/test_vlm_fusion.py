@@ -1,4 +1,4 @@
-"""Unit tests for Dr. Lightman's optional local VLM fusion & selective abstention module."""
+"""Unit tests for Lie To Me's optional local VLM fusion & selective abstention module."""
 import json
 from pathlib import Path
 import sys

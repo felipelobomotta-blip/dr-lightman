@@ -1,6 +1,6 @@
 # Scope and credits
 
-Original Dr. Lightman code is released under the [MIT License](LICENSE) by Felipe Lobo. Independent terms apply to third-party components.
+Original Lie To Me code is released under the [MIT License](LICENSE) by Felipe Lobo. Independent terms apply to third-party components.
 
 ## Historic recordings
 

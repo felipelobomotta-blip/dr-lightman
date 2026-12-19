@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Live · Dr. Lightman</title>
+<title>Live · Lie To Me</title>
 <style>
 :root{color-scheme:dark;--base:#081119;--panel:#111e2a;--rule:#293c4c;--ink:#f2f6fb;--sub:#a4b6c8;--mint:#85edcb;--gold:#ffcd90;--violet:#cab8ff}
 *{box-sizing:border-box}body{margin:0;color:var(--ink);background:radial-gradient(ellipse at 12% 0,#132c34,transparent 50%),var(--base);font:15px/1.5 "Segoe UI",system-ui,sans-serif;min-height:100vh}
@@ -16,10 +16,10 @@ h1,h2,p,h3{margin:0}h1{font-size:clamp(25px,3.2vw,38px);letter-spacing:-1px;font
 [hidden]{display:none!important}@media(max-width:960px){.stage,.section{grid-template-columns:1fr}.detail canvas{max-height:100px}.setup .group{margin-left:0}.view{min-height:300px}#plot{height:80px}}@media(max-width:620px){main{padding:14px}.setup label,.setup .mic{min-width:0;width:100%;flex:1 1 100%}.view{min-height:250px}.float{inset:9px 8px auto}.float .pill{font-size:10px}.setup .group{width:100%}.setup .group button{flex:1}.brand{font-size:16px}.group button{white-space:normal}.placeholder svg{width:52px}.placeholder{padding:14px}#caption{font-size:13px}.data{padding:13px}.bar{gap:7px}}
 .item select{font-size:12px;padding:6px;max-width:130px}#checks:not(:empty){margin-top:12px;padding:12px 14px;border:1px solid #475542;border-radius:12px;color:#ffe5ad;font-size:14px;white-space:pre-line}#checks p+p{margin-top:10px}
 </style></head><body><main>
-<header><a class="brand" href="/"><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Dr. Lightman" viewBox="0 0 96 96" width="36" height="36"><rect width="96" height="96" rx="24" fill="#83f4d0"/>
+<header><a class="brand" href="/"><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Lie To Me" viewBox="0 0 96 96" width="36" height="36"><rect width="96" height="96" rx="24" fill="#83f4d0"/>
 <g fill="none" stroke="#09212c" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
 <path d="M12 48Q48 1 84 48Q48 95 12 48Z"/>
-<path d="M30 48h5m7-10v20m10-28v36m10-24v12m7-6h1"/></g></svg>Dr. <span>Lightman</span></a><div class="row"><span class="pill" id="phase">● Standby</span><a href="/">Back to home</a></div></header>
+<path d="M30 48h5m7-10v20m10-28v36m10-24v12m7-6h1"/></g></svg>Lie <span>To Me</span></a><div class="row"><span class="pill" id="phase">● Standby</span><a href="/">Back to home</a></div></header>
 <div class="bar title"><div><div class="k">SYNCHRONY &nbsp; / &nbsp; LIVE</div><h1>Webcam and microphone</h1></div><div class="row"><span id="clock" class="time">00:00</span><span class="pill" id="fps">— FPS</span></div></div>
 <div id="setup" class="setup"><label>Camera<select id="camera" aria-label="Camera"></select></label><label class="mic">Microphone<select id="mic" aria-label="Microphone"><option value="">Windows default</option></select></label><label>Language<select id="language"><option value="en">English</option><option value="pt">Portuguese</option></select></label><label>Speech model<select id="model"><option value="small">Small · recommended</option></select></label>
 <div class="group"><button class="primary" id="start">● &nbsp; Start capture</button><button id="demo">Try without camera</button></div></div>
@@ -225,7 +225,7 @@ async function end(review,message=''){
   const output=await api(review?'review':'stop',review?{roles:Object.fromEntries(assignments)}:{});
   if(review&&typeof output==='string'){key='';speech=[];assignments.clear();comparison++;const frame=document.createElement('iframe');
    frame.title='In-memory review';frame.style.cssText='position:fixed;inset:0;width:100%;height:100%;border:0;background:#081119';
-   frame.srcdoc=output;document.body.replaceChildren(frame);document.title='Review · Dr. Lightman';return}
+   frame.srcdoc=output;document.body.replaceChildren(frame);document.title='Review · Lie To Me';return}
   reset(message||'Capture stopped. Session discarded.')
  }catch(e){reset(message||e.message)}
 }

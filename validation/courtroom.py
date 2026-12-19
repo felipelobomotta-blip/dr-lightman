@@ -26,6 +26,7 @@ parser.add_argument(
     "data", type=Path, help="Local corpus and matched extraction caches"
 )
 parser.add_argument("--out", type=Path, required=True)
+parser.add_argument("--astra-dir", type=Path, help="Private blinded study directory")
 args = parser.parse_args()
 D = args.data.resolve()
 E = D / "extracted_trials"
@@ -256,6 +257,10 @@ def run(seed):
 
 
 o, target = run(42)
+if args.astra_dir:
+    from astra import compare
+
+    compare(args.astra_dir, E, df, texts, y, groups, role, o["lightman"])
 report = {
     "clips": len(df),
     "groups": int(df.case.nunique()),

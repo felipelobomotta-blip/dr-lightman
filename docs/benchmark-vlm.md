@@ -1,10 +1,10 @@
 # Can a shortcut beat a multimodal model?
 
-[Download the offline explorer](https://github.com/felipelobomotta-blip/dr-lightman/releases/download/v0.17.0/Dr-Lightman-Benchmark.html) · [Aggregate counts](../reports/courtroom-v17.json) · [Evaluation code](../validation/courtroom.py)
+Select **Earlier Qwen study** in the [offline explorer](https://github.com/felipelobomotta-blip/lie-to-me/releases/download/v0.18.0/Lie-To-Me-Benchmark.html) · [Aggregate counts](../reports/courtroom-v17.json) · [Evaluation code](../validation/courtroom.py)
 
 **Yes, on this dataset.** On a fixed split, a classifier using only the catalogue role matched 90 of 120 reference labels. A model combining face movement, audio, transcripts and Qwen matched 81. That is a warning about the evaluation design. It provides no reason to judge a person by their role in court.
 
-The [original research by Pérez-Rosas and colleagues](https://web.eecs.umich.edu/~mihalcea/papers/perezrosas.icmi15.pdf) describes how trial outcomes and other evidence were used to label clips. Legal outcomes cannot verify every claim in a statement. The numbers below measure agreement with those proxy labels. They do not establish accuracy for deception, emotions or live webcam use. No Astra evaluation was performed.
+The [original research by Pérez-Rosas and colleagues](https://web.eecs.umich.edu/~mihalcea/papers/perezrosas.icmi15.pdf) describes how trial outcomes and other evidence were used to label clips. Legal outcomes cannot verify every claim in a statement. The numbers below measure agreement with those proxy labels. They do not establish accuracy for deception, emotions or live webcam use. This earlier study used Qwen. [See the separate GPT-6.3 Astra experiment](astra.md).
 
 ## A reference split anyone can inspect
 
@@ -69,4 +69,4 @@ python -B scripts/benchmark.py
 python -B -m unittest discover -s tests
 ```
 
-The next decisive test would use a new consented sample with both conditions per speaker, independently verifiable facts, balanced topics and roles, and a frozen speaker-disjoint evaluation protocol. A comparison with Astra would need equivalent inputs, predefined scoring, costs and explicit handling of refusals and missing results.
+The next decisive test would use a new consented sample with both conditions per speaker, independently verifiable facts, balanced topics and roles, and a frozen speaker-disjoint evaluation protocol. The [later Astra experiment](astra.md) used sampled media from these cases and a second, text-only game dataset.

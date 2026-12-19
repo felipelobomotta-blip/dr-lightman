@@ -1,0 +1,305 @@
+{
+  "trials": {
+    "n": 120,
+    "groups": 32,
+    "positive": 61,
+    "majority_correct": 61,
+    "lightman": {
+      "correct": 77,
+      "accuracy": 64.17,
+      "accuracy_ci95": [
+        53.57,
+        73.08
+      ],
+      "fp": 16,
+      "fn": 27,
+      "balanced": 64.31,
+      "auc": 0.7033
+    },
+    "astra": {
+      "correct": 103,
+      "accuracy": 85.83,
+      "accuracy_ci95": [
+        78.02,
+        93.94
+      ],
+      "fp": 9,
+      "fn": 8,
+      "balanced": 85.82,
+      "auc": 0.9453
+    },
+    "fusion": {
+      "correct": 99,
+      "accuracy": 82.5,
+      "accuracy_ci95": [
+        72.53,
+        89.77
+      ],
+      "fp": 10,
+      "fn": 11,
+      "balanced": 82.51,
+      "auc": 0.9228
+    },
+    "paired": {
+      "astra_vs_lightman": {
+        "gained": 39,
+        "lost": 13,
+        "delta_pp_ci95": [
+          11.45,
+          34.38
+        ]
+      },
+      "fusion_vs_lightman": {
+        "gained": 25,
+        "lost": 3,
+        "delta_pp_ci95": [
+          11.54,
+          25.71
+        ]
+      },
+      "fusion_vs_astra": {
+        "gained": 10,
+        "lost": 14,
+        "delta_pp_ci95": [
+          -13.48,
+          3.66
+        ]
+      }
+    }
+  },
+  "mixed_cases": {
+    "n": 68,
+    "groups": 7,
+    "positive": 43,
+    "majority_correct": 43,
+    "lightman": {
+      "correct": 43,
+      "accuracy": 63.24,
+      "accuracy_ci95": [
+        47.73,
+        71.29
+      ],
+      "fp": 5,
+      "fn": 20,
+      "balanced": 66.74,
+      "auc": 0.6977
+    },
+    "astra": {
+      "correct": 56,
+      "accuracy": 82.35,
+      "accuracy_ci95": [
+        69.77,
+        93.94
+      ],
+      "fp": 8,
+      "fn": 4,
+      "balanced": 79.35,
+      "auc": 0.9121
+    },
+    "fusion": {
+      "correct": 55,
+      "accuracy": 80.88,
+      "accuracy_ci95": [
+        65.85,
+        87.88
+      ],
+      "fp": 6,
+      "fn": 7,
+      "balanced": 79.86,
+      "auc": 0.8958
+    },
+    "paired": {
+      "astra_vs_lightman": {
+        "gained": 22,
+        "lost": 9,
+        "delta_pp_ci95": [
+          14.58,
+          31.03
+        ]
+      },
+      "fusion_vs_lightman": {
+        "gained": 15,
+        "lost": 3,
+        "delta_pp_ci95": [
+          10.26,
+          25.01
+        ]
+      },
+      "fusion_vs_astra": {
+        "gained": 6,
+        "lost": 7,
+        "delta_pp_ci95": [
+          -11.43,
+          2.15
+        ]
+      }
+    }
+  },
+  "transcript_control": {
+    "astra_text": {
+      "correct": 91,
+      "accuracy": 75.83,
+      "accuracy_ci95": [
+        63.87,
+        86.76
+      ],
+      "fp": 11,
+      "fn": 18,
+      "balanced": 75.92,
+      "auc": 0.8822
+    },
+    "multimodal_vs_text": {
+      "gained": 14,
+      "lost": 2,
+      "delta_pp_ci95": [
+        3.16,
+        19.28
+      ]
+    }
+  },
+  "case_role_auc": {
+    "cells": 5,
+    "clips": 50,
+    "lightman": 0.5876,
+    "astra": 0.8986,
+    "fusion": 0.8893,
+    "astra_text": 0.8954
+  },
+  "box": {
+    "n": 25,
+    "groups": 25,
+    "positive": 12,
+    "majority_correct": 13,
+    "lightman": {
+      "correct": 12,
+      "accuracy": 48.0,
+      "accuracy_ci95": [
+        28.0,
+        68.0
+      ],
+      "fp": 7,
+      "fn": 6,
+      "balanced": 48.08,
+      "auc": 0.5385
+    },
+    "astra": {
+      "correct": 12,
+      "accuracy": 48.0,
+      "accuracy_ci95": [
+        28.0,
+        68.0
+      ],
+      "fp": 7,
+      "fn": 6,
+      "balanced": 48.08,
+      "auc": 0.5994
+    },
+    "fusion": {
+      "correct": 14,
+      "accuracy": 56.0,
+      "accuracy_ci95": [
+        36.0,
+        76.0
+      ],
+      "fp": 7,
+      "fn": 4,
+      "balanced": 56.41,
+      "auc": 0.5321
+    },
+    "paired": {
+      "astra_vs_lightman": {
+        "gained": 5,
+        "lost": 5,
+        "delta_pp_ci95": [
+          -24.0,
+          24.0
+        ]
+      },
+      "fusion_vs_lightman": {
+        "gained": 3,
+        "lost": 1,
+        "delta_pp_ci95": [
+          -8.0,
+          24.0
+        ]
+      },
+      "fusion_vs_astra": {
+        "gained": 4,
+        "lost": 2,
+        "delta_pp_ci95": [
+          -12.0,
+          28.0
+        ]
+      }
+    },
+    "zero_vocabulary": 0
+  },
+  "box_unmixed": {
+    "n": 13,
+    "groups": 13,
+    "positive": 9,
+    "majority_correct": 9,
+    "lightman": {
+      "correct": 5,
+      "accuracy": 38.46,
+      "accuracy_ci95": [
+        15.38,
+        69.23
+      ],
+      "fp": 3,
+      "fn": 5,
+      "balanced": 34.72,
+      "auc": 0.4167
+    },
+    "astra": {
+      "correct": 5,
+      "accuracy": 38.46,
+      "accuracy_ci95": [
+        15.38,
+        69.23
+      ],
+      "fp": 3,
+      "fn": 5,
+      "balanced": 34.72,
+      "auc": 0.4306
+    },
+    "fusion": {
+      "correct": 7,
+      "accuracy": 53.85,
+      "accuracy_ci95": [
+        30.77,
+        76.92
+      ],
+      "fp": 3,
+      "fn": 3,
+      "balanced": 45.83,
+      "auc": 0.3611
+    },
+    "paired": {
+      "astra_vs_lightman": {
+        "gained": 4,
+        "lost": 4,
+        "delta_pp_ci95": [
+          -46.15,
+          46.15
+        ]
+      },
+      "fusion_vs_lightman": {
+        "gained": 3,
+        "lost": 1,
+        "delta_pp_ci95": [
+          -15.38,
+          46.15
+        ]
+      },
+      "fusion_vs_astra": {
+        "gained": 3,
+        "lost": 1,
+        "delta_pp_ci95": [
+          -15.38,
+          46.15
+        ]
+      }
+    }
+  }
+}

@@ -47,7 +47,7 @@ class Loopback(unittest.TestCase):
         for path in ("/", "/live", "/reports/entrevista-v13.html"):
             code, headers, content = self.send(path)
             self.assertEqual(code, 200)
-            self.assertIn(b"Lightman", content)
+            self.assertIn(b"Lie To Me", content)
             self.assertEqual(headers["Cache-Control"], "no-store")
             self.assertEqual(headers["X-Frame-Options"], "DENY")
         self.assertIsNone(hub.proc)
