@@ -23,6 +23,10 @@ def build():
     public["study"] = json.loads(
         (ROOT / "reports/astra-v18.json").read_text(encoding="utf8")
     )
+    for key in ("cards", "guarded"):
+        public[key] = json.loads(
+            (ROOT / f"reports/{key}-v19.json").read_text(encoding="utf8")
+        )
     public["margin_curve"] = report["margin_curve"][:13]
     head, tail = PAGE.read_text(encoding="utf8").split(TAG)
     tail = tail.split("</script>", 1)[1]

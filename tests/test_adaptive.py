@@ -108,6 +108,20 @@ class ExtractionTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             partitions([self.game, other])
 
+    def test_followup(self):
+        d = json.loads((ROOT / "reports/guarded-v19.json").read_text())
+        self.assertIn(
+            d["freeze"], (ROOT / "docs/card-followup.md").read_text(encoding="utf8")
+        )
+        self.assertLessEqual(d["local_weight_range"][1], 0.4)
+        row = d["by_source"]
+        self.assertEqual(row["n"], 44)
+        self.assertEqual(row["groups"], 3)
+        self.assertEqual(
+            row["adaptive"]["correct"] - row["astra"]["correct"],
+            row["vs_astra"]["gains"] - row["vs_astra"]["losses"],
+        )
+
     def test_public_counts_reconcile(self):
         d = json.loads((ROOT / "reports/cards-v19.json").read_text())
         for key in ["by_source", "audio_check"]:

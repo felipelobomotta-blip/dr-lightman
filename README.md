@@ -2,17 +2,36 @@
 
 [![Offline tests](https://github.com/felipelobomotta-blip/lie-to-me/actions/workflows/tests.yml/badge.svg)](https://github.com/felipelobomotta-blip/lie-to-me/actions/workflows/tests.yml) · [MIT](LICENSE) · [How we tested it](docs/evaluation.md) · [Privacy](SECURITY.md)
 
-**[Explore the blind Astra comparison](docs/astra.md)** · [Watch the live demo](docs/demo.md)
+**[New · Can fusion beat Astra on unseen players?](docs/cards.md)** · [Watch the live demo](docs/demo.md)
 
 **What happens when a voice keeps talking but the camera cuts away?** Lie To Me lets you hear the words, inspect the face measurements and check the transcript against the recording. Everything runs on your computer.
 
-**[↓ Try the Archive Lab](https://github.com/felipelobomotta-blip/lie-to-me/releases/download/v0.18.0/Lie-To-Me-Archive.html)** · **[↓ Download the project](https://github.com/felipelobomotta-blip/lie-to-me/releases/download/v0.18.0/Lie-To-Me-0.18.0.zip)** · [Watch the 34-second demo with audio](https://github.com/felipelobomotta-blip/lie-to-me/releases/download/v0.18.0/lightman-live.mp4)
+**[↓ Try the Archive Lab](https://github.com/felipelobomotta-blip/lie-to-me/releases/download/v0.19.0/Lie-To-Me-Archive.html)** · **[↓ Download the project](https://github.com/felipelobomotta-blip/lie-to-me/releases/download/v0.19.0/Lie-To-Me-0.19.0.zip)** · [Watch the 34-second demo with audio](https://github.com/felipelobomotta-blip/lie-to-me/releases/download/v0.19.0/lightman-live.mp4)
 
 Open the downloaded HTML in Chrome or Edge. The three recordings, transcripts and measurements are inside the file. No Python, microphone, camera or account required.
 
-[![Archive Lab showing John F. Kennedy at Rice University, three listening points, an audio level plot, eye-line tilt, lip gap and a clickable transcript.](docs/archive.png)](https://github.com/felipelobomotta-blip/lie-to-me/releases/download/v0.18.0/Lie-To-Me-Archive.html)
+[![Archive Lab showing John F. Kennedy at Rice University, three listening points, an audio level plot, eye-line tilt, lip gap and a clickable transcript.](docs/archive.png)](https://github.com/felipelobomotta-blip/lie-to-me/releases/download/v0.19.0/Lie-To-Me-Archive.html)
 
-## What do pictures and sound add?
+## Can fusion beat Astra on new players?
+
+We checked game footage against the cards each player was dealt. The models received four cropped frames, six seconds of audio and the surrounding dialogue. **Astra won the primary comparison.** Adaptive fusion corrected three Astra mistakes and introduced eight.
+
+| Starting-card matches predicted correctly | Local model | GPT-6.3 Astra | Fixed fusion | Adaptive fusion |
+| --- | ---: | ---: | ---: | ---: |
+| Primary · 19 unseen players | 27/63 | 43/63 | 36/63 | 38/63 |
+| Exploratory · 5 of 7 players seen before | 31/44 | 25/44 | 27/44 | 27/44 |
+
+For the follow-up we also limited local corrections. This variant matched 26/44, one more than Astra. A constant majority guess would match 28. The smaller study has just three source recordings. The target is agreement with a recorded starting card. A mismatch alone cannot establish deliberate deception.
+
+[![Interactive comparison with 63 squares showing correct matches, false alerts and misses.](docs/benchmark.png)](https://github.com/felipelobomotta-blip/lie-to-me/releases/download/v0.19.0/Lie-To-Me-Benchmark.html)
+
+**[↓ Open the offline comparison](https://github.com/felipelobomotta-blip/lie-to-me/releases/download/v0.19.0/Lie-To-Me-Benchmark.html)** · [Methods and limitations](docs/cards.md) · [Aggregate results](reports/cards-v19.json) · [Earlier Qwen study](docs/benchmark-vlm.md)
+
+Select **New players** or **Follow-up** to compare false alerts and misses. The live webcam app stays local. These models are available for offline research only.
+
+### Earlier experiments
+
+[Trial and object-game study](docs/astra.md)
 
 GPT-6.3 Astra matched **91 of 120** courtroom labels from transcripts alone and **103** with six frames and a short audio excerpt. A control that saw only the speaker’s role matched 90. The trial labels come from legal outcomes and supporting evidence. **They cannot verify each sentence.**
 
@@ -23,10 +42,6 @@ GPT-6.3 Astra matched **91 of 120** courtroom labels from transcripts alone and 
 | Object game · 25 descriptions, text and timing only | 12 (48%) | 12 (48%) | 14 (56%) |
 
 The combination corrected ten Astra mistakes on trial clips and introduced fourteen. In the object game it beat a constant guess by one example. Both comparisons with Astra have uncertainty intervals spanning zero. These are offline research results. The live app never sends video to Astra.
-
-[![Interactive comparison with 120 squares showing correct matches, false alerts and misses.](docs/benchmark.png)](https://github.com/felipelobomotta-blip/lie-to-me/releases/download/v0.18.0/Lie-To-Me-Benchmark.html)
-
-**[↓ Open the offline comparison](https://github.com/felipelobomotta-blip/lie-to-me/releases/download/v0.18.0/Lie-To-Me-Benchmark.html)** · [Methods and limitations](docs/astra.md) · [Aggregate results](reports/astra-v18.json) · [Earlier Qwen study](docs/benchmark-vlm.md)
 
 Select **Object claims** to see what happens when the subject changes. Try **Single label** to keep only descriptions with one consistent annotation. In **Earlier Qwen study**, use **Allow abstention** to see how skipping difficult clips changes the score.
 
@@ -42,7 +57,7 @@ Click a word to seek, listen at half speed or use the arrow keys on the timeline
 
 ## From the webcam to a reviewable timeline
 
-[![Six seconds of the interview replay with landmarks, pitch, review markers and automatic subtitles.](docs/live-preview.gif)](https://github.com/felipelobomotta-blip/lie-to-me/releases/download/v0.18.0/lightman-live.mp4)
+[![Six seconds of the interview replay with landmarks, pitch, review markers and automatic subtitles.](docs/live-preview.gif)](https://github.com/felipelobomotta-blip/lie-to-me/releases/download/v0.19.0/lightman-live.mp4)
 
 The video above visualizes a real run on a public Brazilian interview played at **1×**. The lower transcript appears as the model returned it, including the delay. [Recording method](docs/demo.md)
 

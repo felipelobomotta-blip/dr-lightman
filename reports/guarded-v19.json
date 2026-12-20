@@ -1,0 +1,114 @@
+{
+  "freeze": "b568f80bd1c069edc3eb57e02cc97b5a8b3dddb7ebc8adbd4bfe5d8472bad2ca",
+  "local_weight_range": [
+    0.016000000000000014,
+    0.36800000000000005
+  ],
+  "astra_digest": "09b774f197dc9986382d1659ad1da7a956736ba14b9330ba593ee9071267d685",
+  "by_source": {
+    "n": 44,
+    "mismatches": 16,
+    "groups": 3,
+    "astra": {
+      "correct": 25,
+      "accuracy": 56.82,
+      "balanced": 51.34,
+      "auc": 0.5681,
+      "brier": 0.2653,
+      "false_alerts": 8,
+      "misses": 11,
+      "accuracy_interval": [
+        40.0,
+        83.33
+      ]
+    },
+    "local": {
+      "correct": 31,
+      "accuracy": 70.45,
+      "balanced": 67.41,
+      "auc": 0.7433,
+      "brier": 0.1957,
+      "false_alerts": 6,
+      "misses": 7,
+      "accuracy_interval": [
+        60.0,
+        91.67
+      ]
+    },
+    "original_gate": {
+      "correct": 27,
+      "accuracy": 61.36,
+      "balanced": 57.59,
+      "auc": 0.692,
+      "brier": 0.2097,
+      "false_alerts": 8,
+      "misses": 9,
+      "accuracy_interval": [
+        52.94,
+        83.33
+      ]
+    },
+    "fixed": {
+      "correct": 27,
+      "accuracy": 61.36,
+      "balanced": 57.59,
+      "auc": 0.7165,
+      "brier": 0.2039,
+      "false_alerts": 8,
+      "misses": 9,
+      "accuracy_interval": [
+        52.94,
+        83.33
+      ]
+    },
+    "adaptive": {
+      "correct": 26,
+      "accuracy": 59.09,
+      "balanced": 54.46,
+      "auc": 0.6027,
+      "brier": 0.2478,
+      "false_alerts": 8,
+      "misses": 10,
+      "accuracy_interval": [
+        40.0,
+        75.0
+      ]
+    },
+    "vs_astra": {
+      "gains": 2,
+      "losses": 1,
+      "difference_pp": 2.27,
+      "interval": [
+        -8.33,
+        11.76
+      ]
+    },
+    "vs_local": {
+      "gains": 6,
+      "losses": 11,
+      "difference_pp": -11.36,
+      "interval": [
+        -20.0,
+        0.0
+      ]
+    },
+    "vs_original_gate": {
+      "gains": 5,
+      "losses": 6,
+      "difference_pp": -2.27,
+      "interval": [
+        -13.33,
+        11.76
+      ]
+    },
+    "vs_fixed": {
+      "gains": 5,
+      "losses": 6,
+      "difference_pp": -2.27,
+      "interval": [
+        -13.33,
+        11.76
+      ]
+    }
+  }
+}
