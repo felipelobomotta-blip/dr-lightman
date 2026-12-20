@@ -1,0 +1,470 @@
+{
+  "commitment": "95b4c3e8a5f30d5ea8f60a626ebf26d86ef80e3f211e5f57b905042fb94c9d65",
+  "weight": 0.35,
+  "paired_coverage": [
+    [
+      19,
+      3
+    ],
+    [
+      36,
+      9
+    ]
+  ],
+  "face_enabled": false,
+  "scores_hash": "bee91d1e75527365be461283902ff57f81a4b0ec9cff2142d738a9674711de8e",
+  "primary": {
+    "pairs": 48,
+    "astra": {
+      "correct": 42,
+      "accuracy": 87.5,
+      "ci95": [
+        77.08,
+        95.83
+      ],
+      "brier": 0.07529
+    },
+    "local": {
+      "correct": 26,
+      "accuracy": 54.17,
+      "ci95": [
+        39.58,
+        68.75
+      ],
+      "brier": 0.2458
+    },
+    "language": {
+      "correct": 26,
+      "accuracy": 54.17,
+      "ci95": [
+        39.58,
+        68.75
+      ],
+      "brier": 0.24277
+    },
+    "without_voice": {
+      "correct": 42,
+      "accuracy": 87.5,
+      "ci95": [
+        77.08,
+        95.83
+      ],
+      "brier": 0.07444
+    },
+    "fusion": {
+      "correct": 42,
+      "accuracy": 87.5,
+      "ci95": [
+        77.08,
+        95.83
+      ],
+      "brier": 0.07354
+    },
+    "vs_astra": {
+      "gained": 0,
+      "lost": 0,
+      "delta": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "mcnemar_two_sided": 1.0
+    },
+    "vs_local": {
+      "gained": 19,
+      "lost": 3,
+      "delta": 33.33,
+      "ci95": [
+        16.67,
+        50.0
+      ],
+      "mcnemar_two_sided": 0.000855
+    },
+    "vs_language": {
+      "gained": 18,
+      "lost": 2,
+      "delta": 33.33,
+      "ci95": [
+        16.67,
+        50.0
+      ],
+      "mcnemar_two_sided": 0.000402
+    },
+    "vs_without_voice": {
+      "gained": 0,
+      "lost": 0,
+      "delta": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "mcnemar_two_sided": 1.0
+    }
+  },
+  "usable_voice": {
+    "pairs": 36,
+    "astra": {
+      "correct": 31,
+      "accuracy": 86.11,
+      "ci95": [
+        75.0,
+        97.22
+      ],
+      "brier": 0.08039
+    },
+    "local": {
+      "correct": 19,
+      "accuracy": 52.78,
+      "ci95": [
+        36.11,
+        69.44
+      ],
+      "brier": 0.24467
+    },
+    "language": {
+      "correct": 19,
+      "accuracy": 52.78,
+      "ci95": [
+        36.11,
+        69.44
+      ],
+      "brier": 0.24044
+    },
+    "without_voice": {
+      "correct": 31,
+      "accuracy": 86.11,
+      "ci95": [
+        75.0,
+        97.22
+      ],
+      "brier": 0.08023
+    },
+    "fusion": {
+      "correct": 31,
+      "accuracy": 86.11,
+      "ci95": [
+        75.0,
+        97.22
+      ],
+      "brier": 0.07903
+    },
+    "vs_astra": {
+      "gained": 0,
+      "lost": 0,
+      "delta": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "mcnemar_two_sided": 1.0
+    },
+    "vs_local": {
+      "gained": 14,
+      "lost": 2,
+      "delta": 33.33,
+      "ci95": [
+        13.89,
+        52.78
+      ],
+      "mcnemar_two_sided": 0.004181
+    },
+    "vs_language": {
+      "gained": 13,
+      "lost": 1,
+      "delta": 33.33,
+      "ci95": [
+        16.67,
+        50.0
+      ],
+      "mcnemar_two_sided": 0.001831
+    },
+    "vs_without_voice": {
+      "gained": 0,
+      "lost": 0,
+      "delta": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "mcnemar_two_sided": 1.0
+    }
+  },
+  "same_source": {
+    "pairs": 42,
+    "astra": {
+      "correct": 37,
+      "accuracy": 88.1,
+      "ci95": [
+        78.57,
+        97.62
+      ],
+      "brier": 0.06629
+    },
+    "local": {
+      "correct": 23,
+      "accuracy": 54.76,
+      "ci95": [
+        40.48,
+        69.05
+      ],
+      "brier": 0.24706
+    },
+    "language": {
+      "correct": 23,
+      "accuracy": 54.76,
+      "ci95": [
+        40.48,
+        69.05
+      ],
+      "brier": 0.24281
+    },
+    "without_voice": {
+      "correct": 37,
+      "accuracy": 88.1,
+      "ci95": [
+        78.57,
+        97.62
+      ],
+      "brier": 0.06623
+    },
+    "fusion": {
+      "correct": 37,
+      "accuracy": 88.1,
+      "ci95": [
+        78.57,
+        97.62
+      ],
+      "brier": 0.06524
+    },
+    "vs_astra": {
+      "gained": 0,
+      "lost": 0,
+      "delta": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "mcnemar_two_sided": 1.0
+    },
+    "vs_local": {
+      "gained": 17,
+      "lost": 3,
+      "delta": 33.33,
+      "ci95": [
+        14.29,
+        52.38
+      ],
+      "mcnemar_two_sided": 0.002577
+    },
+    "vs_language": {
+      "gained": 16,
+      "lost": 2,
+      "delta": 33.33,
+      "ci95": [
+        16.67,
+        50.0
+      ],
+      "mcnemar_two_sided": 0.001312
+    },
+    "vs_without_voice": {
+      "gained": 0,
+      "lost": 0,
+      "delta": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "mcnemar_two_sided": 1.0
+    }
+  },
+  "unflagged": {
+    "pairs": 44,
+    "astra": {
+      "correct": 38,
+      "accuracy": 86.36,
+      "ci95": [
+        75.0,
+        95.45
+      ],
+      "brier": 0.07851
+    },
+    "local": {
+      "correct": 23,
+      "accuracy": 52.27,
+      "ci95": [
+        38.58,
+        65.91
+      ],
+      "brier": 0.24647
+    },
+    "language": {
+      "correct": 24,
+      "accuracy": 54.55,
+      "ci95": [
+        40.91,
+        68.18
+      ],
+      "brier": 0.24338
+    },
+    "without_voice": {
+      "correct": 38,
+      "accuracy": 86.36,
+      "ci95": [
+        75.0,
+        95.45
+      ],
+      "brier": 0.07716
+    },
+    "fusion": {
+      "correct": 38,
+      "accuracy": 86.36,
+      "ci95": [
+        75.0,
+        95.45
+      ],
+      "brier": 0.076
+    },
+    "vs_astra": {
+      "gained": 0,
+      "lost": 0,
+      "delta": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "mcnemar_two_sided": 1.0
+    },
+    "vs_local": {
+      "gained": 18,
+      "lost": 3,
+      "delta": 34.09,
+      "ci95": [
+        15.91,
+        52.27
+      ],
+      "mcnemar_two_sided": 0.00149
+    },
+    "vs_language": {
+      "gained": 16,
+      "lost": 2,
+      "delta": 31.82,
+      "ci95": [
+        15.91,
+        47.73
+      ],
+      "mcnemar_two_sided": 0.001312
+    },
+    "vs_without_voice": {
+      "gained": 0,
+      "lost": 0,
+      "delta": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "mcnemar_two_sided": 1.0
+    }
+  },
+  "extended_review": {
+    "pairs": 40,
+    "astra": {
+      "correct": 35,
+      "accuracy": 87.5,
+      "ci95": [
+        77.5,
+        97.5
+      ],
+      "brier": 0.06951
+    },
+    "fusion": {
+      "correct": 35,
+      "accuracy": 87.5,
+      "ci95": [
+        77.5,
+        97.5
+      ],
+      "brier": 0.06835
+    },
+    "without_voice": {
+      "correct": 35,
+      "accuracy": 87.5,
+      "ci95": [
+        77.5,
+        97.5
+      ],
+      "brier": 0.06963
+    },
+    "local": {
+      "correct": 19,
+      "accuracy": 47.5,
+      "ci95": [
+        32.5,
+        62.5
+      ],
+      "brier": 0.25169
+    },
+    "language": {
+      "correct": 20,
+      "accuracy": 50.0,
+      "ci95": [
+        35.0,
+        65.0
+      ],
+      "brier": 0.24832
+    },
+    "vs_astra": {
+      "gained": 0,
+      "lost": 0,
+      "delta": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "mcnemar_two_sided": 1.0
+    },
+    "vs_without_voice": {
+      "gained": 0,
+      "lost": 0,
+      "delta": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "mcnemar_two_sided": 1.0
+    },
+    "vs_local": {
+      "gained": 18,
+      "lost": 2,
+      "delta": 40.0,
+      "ci95": [
+        22.5,
+        57.5
+      ],
+      "mcnemar_two_sided": 0.000402
+    },
+    "vs_language": {
+      "gained": 16,
+      "lost": 1,
+      "delta": 37.5,
+      "ci95": [
+        20.0,
+        55.0
+      ],
+      "mcnemar_two_sided": 0.000275
+    }
+  },
+  "brier_vs_astra": {
+    "difference": -0.001754,
+    "ci95": [
+      -0.007867,
+      0.003312
+    ]
+  },
+  "brier_vs_without_voice": {
+    "difference": -0.000904,
+    "ci95": [
+      -0.002176,
+      0.000168
+    ]
+  }
+}

@@ -1,6 +1,6 @@
 # Can a shortcut beat a multimodal model?
 
-Select **Earlier Qwen study** in the [offline explorer](https://github.com/felipelobomotta-blip/lie-to-me/releases/download/v0.19.0/Lie-To-Me-Benchmark.html) · [Aggregate counts](../reports/courtroom-v17.json) · [Evaluation code](../validation/courtroom.py)
+Select **Earlier Qwen study** in the [offline explorer](https://github.com/felipelobomotta-blip/lie-to-me/releases/download/v0.20.0/Lie-To-Me-Benchmark.html) · [Aggregate counts](../reports/courtroom-v17.json) · [Evaluation code](../validation/courtroom.py)
 
 **Yes, on this dataset.** On a fixed split, a classifier using only the catalogue role matched 90 of 120 reference labels. A model combining face movement, audio, transcripts and Qwen matched 81. That is a warning about the evaluation design. It provides no reason to judge a person by their role in court.
 

@@ -2,15 +2,29 @@
 
 [![Offline tests](https://github.com/felipelobomotta-blip/lie-to-me/actions/workflows/tests.yml/badge.svg)](https://github.com/felipelobomotta-blip/lie-to-me/actions/workflows/tests.yml) · [MIT](LICENSE) · [How we tested it](docs/evaluation.md) · [Privacy](SECURITY.md)
 
-**[New · Can fusion beat Astra on unseen players?](docs/cards.md)** · [Watch the live demo](docs/demo.md)
+**[New · Does a personal voice baseline help?](docs/personal.md)** · [Watch the live demo](docs/demo.md)
 
 **What happens when a voice keeps talking but the camera cuts away?** Lie To Me lets you hear the words, inspect the face measurements and check the transcript against the recording. Everything runs on your computer.
 
-**[↓ Try the Archive Lab](https://github.com/felipelobomotta-blip/lie-to-me/releases/download/v0.19.0/Lie-To-Me-Archive.html)** · **[↓ Download the project](https://github.com/felipelobomotta-blip/lie-to-me/releases/download/v0.19.0/Lie-To-Me-0.19.0.zip)** · [Watch the 34-second demo with audio](https://github.com/felipelobomotta-blip/lie-to-me/releases/download/v0.19.0/lightman-live.mp4)
+**[↓ Try the Archive Lab](https://github.com/felipelobomotta-blip/lie-to-me/releases/download/v0.20.0/Lie-To-Me-Archive.html)** · **[↓ Download the project](https://github.com/felipelobomotta-blip/lie-to-me/releases/download/v0.20.0/Lie-To-Me-0.20.0.zip)** · [Watch the 34-second demo with audio](https://github.com/felipelobomotta-blip/lie-to-me/releases/download/v0.20.0/lightman-live.mp4)
 
 Open the downloaded HTML in Chrome or Edge. The three recordings, transcripts and measurements are inside the file. No Python, microphone, camera or account required.
 
-[![Archive Lab showing John F. Kennedy at Rice University, three listening points, an audio level plot, eye-line tilt, lip gap and a clickable transcript.](docs/archive.png)](https://github.com/felipelobomotta-blip/lie-to-me/releases/download/v0.19.0/Lie-To-Me-Archive.html)
+[![Archive Lab showing John F. Kennedy at Rice University, three listening points, an audio level plot, eye-line tilt, lip gap and a clickable transcript.](docs/archive.png)](https://github.com/felipelobomotta-blip/lie-to-me/releases/download/v0.20.0/Lie-To-Me-Archive.html)
+
+## Does a personal voice baseline help?
+
+**GPT-6.3 Astra and Lie To Me chose the same clip in all 48 pairs. Both got 42 right.** Each pair contains two statements from one unseen speaker. One carries a false label linked to a fact check. The task asks which one. It cannot establish intent or measure webcam accuracy.
+
+The personalized model slightly reduced probability error. The uncertainty interval includes zero. Removing the local voice channel changed no final decisions. Select **All flags removed** to inspect the result without eight pairs flagged for speaker, media or editorial issues.
+
+[![Interactive comparison with 48 speaker pairs showing matching decisions.](docs/benchmark.png)](https://github.com/felipelobomotta-blip/lie-to-me/releases/download/v0.20.0/Lie-To-Me-Benchmark.html)
+
+**[↓ Open the offline comparison](https://github.com/felipelobomotta-blip/lie-to-me/releases/download/v0.20.0/Lie-To-Me-Benchmark.html)** · [Methods and limitations](docs/personal.md) · [Aggregate results](reports/personal-v20.json) · [Earlier Qwen study](docs/benchmark-vlm.md)
+
+### In a live session
+
+Use **Speaker baselines** under the transcript. Assign three clear answers to one speaker to compare the latest pitch and speaking pace with that person's earlier answers. Use **Start fresh** to discard the baseline. The app uses manual assignments and keeps live audio local.
 
 ## Can fusion beat Astra on new players?
 
@@ -23,9 +37,7 @@ We checked game footage against the cards each player was dealt. The models rece
 
 For the follow-up we also limited local corrections. This variant matched 26/44, one more than Astra. A constant majority guess would match 28. The smaller study has just three source recordings. The target is agreement with a recorded starting card. A mismatch alone cannot establish deliberate deception.
 
-[![Interactive comparison with 63 squares showing correct matches, false alerts and misses.](docs/benchmark.png)](https://github.com/felipelobomotta-blip/lie-to-me/releases/download/v0.19.0/Lie-To-Me-Benchmark.html)
-
-**[↓ Open the offline comparison](https://github.com/felipelobomotta-blip/lie-to-me/releases/download/v0.19.0/Lie-To-Me-Benchmark.html)** · [Methods and limitations](docs/cards.md) · [Aggregate results](reports/cards-v19.json) · [Earlier Qwen study](docs/benchmark-vlm.md)
+[Card study methods and limitations](docs/cards.md) · [Card study results](reports/cards-v19.json)
 
 Select **New players** or **Follow-up** to compare false alerts and misses. The live webcam app stays local. These models are available for offline research only.
 
@@ -57,7 +69,7 @@ Click a word to seek, listen at half speed or use the arrow keys on the timeline
 
 ## From the webcam to a reviewable timeline
 
-[![Six seconds of the interview replay with landmarks, pitch, review markers and automatic subtitles.](docs/live-preview.gif)](https://github.com/felipelobomotta-blip/lie-to-me/releases/download/v0.19.0/lightman-live.mp4)
+[![Six seconds of the interview replay with landmarks, pitch, review markers and automatic subtitles.](docs/live-preview.gif)](https://github.com/felipelobomotta-blip/lie-to-me/releases/download/v0.20.0/lightman-live.mp4)
 
 The video above visualizes a real run on a public Brazilian interview played at **1×**. The lower transcript appears as the model returned it, including the delay. [Recording method](docs/demo.md)
 

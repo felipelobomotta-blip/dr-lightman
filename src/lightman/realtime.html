@@ -15,6 +15,11 @@ h1,h2,p,h3{margin:0}h1{font-size:clamp(25px,3.2vw,38px);letter-spacing:-1px;font
 .pad{padding:16px 18px}.items{max-height:230px;overflow:auto;scrollbar-color:#365269 transparent;min-height:100px;margin-top:10px}.item{padding:10px 0;border-top:1px solid var(--rule);display:flex;gap:12px;align-items:baseline;overflow-wrap:anywhere}.item time{font:13px Consolas,monospace;flex:none;color:var(--mint)}.item span{flex:1}.item strong{font-size:14px;font-weight:500;color:var(--gold)}.section{display:grid;grid-template-columns:1.3fr 1fr;gap:16px}.muted{color:var(--sub);font-size:13px;padding:8px 0}.subrow{font-size:13px;color:var(--sub);margin:8px 0}footer{margin:17px 0}details{margin-top:10px}summary{cursor:pointer;color:#cde2f2}summary+p{margin-top:8px}.group button{white-space:nowrap}
 [hidden]{display:none!important}@media(max-width:960px){.stage,.section{grid-template-columns:1fr}.detail canvas{max-height:100px}.setup .group{margin-left:0}.view{min-height:300px}#plot{height:80px}}@media(max-width:620px){main{padding:14px}.setup label,.setup .mic{min-width:0;width:100%;flex:1 1 100%}.view{min-height:250px}.float{inset:9px 8px auto}.float .pill{font-size:10px}.setup .group{width:100%}.setup .group button{flex:1}.brand{font-size:16px}.group button{white-space:normal}.placeholder svg{width:52px}.placeholder{padding:14px}#caption{font-size:13px}.data{padding:13px}.bar{gap:7px}}
 .item select{font-size:12px;padding:6px;max-width:130px}#checks:not(:empty){margin-top:12px;padding:12px 14px;border:1px solid #475542;border-radius:12px;color:#ffe5ad;font-size:14px;white-space:pre-line}#checks p+p{margin-top:10px}
+#profiles{border-top:1px solid var(--rule);margin-top:14px;padding-top:12px}
+#profiles article{background:var(--base);padding:12px;border-radius:10px;margin:9px 0}
+#profiles strong{color:var(--mint);font-size:16px}
+#profiles small{display:block;margin-top:5px;line-height:1.5}
+#profiles .bar{flex-wrap:wrap}
 </style></head><body><main>
 <header><a class="brand" href="/"><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Lie To Me" viewBox="0 0 96 96" width="36" height="36"><rect width="96" height="96" rx="24" fill="#83f4d0"/>
 <g fill="none" stroke="#09212c" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
@@ -40,7 +45,8 @@ h1,h2,p,h3{margin:0}h1{font-size:clamp(25px,3.2vw,38px);letter-spacing:-1px;font
 <small id="visualRef">Waiting for visual baseline</small><div class="signal"><div><small>Eyelids</small><b id="blink">—</b></div><div><small>Eyebrows</small><b id="brow">—</b></div><div><small>Mouth corners</small><b id="smile">—</b></div></div>
 </section></div>
 <div class="section">
-<section class="panel pad"><div class="bar"><h2>Transcript</h2><div><span class="k" id="asr">EN</span><small id="suppressed"></small></div></div><div class="items" id="speech"></div><small>Speech appears after a pause or nine seconds of audio, plus processing time. Assign the same number to each speaker and use 3 for the interviewer. Check yellow passages against the audio before comparing.</small><div id="checks" aria-live="polite"></div></section>
+<section class="panel pad"><div class="bar"><h2>Transcript</h2><div><span class="k" id="asr">EN</span><small id="suppressed"></small></div></div><div class="items" id="speech"></div><small>Speech appears after a pause or nine seconds of audio, plus processing time. Assign the same number to each speaker and use 3 for the interviewer. Check yellow passages against the audio before comparing.</small><div id="profiles"><div class="bar"><h2>Speaker baselines</h2><button id="clearProfile">Start fresh</button></div><div id="perSpeaker" aria-live="polite"></div>
+<small>Assign three clear answers to the same person. The latest answer is compared with earlier ones in the visible transcript. Overlapping voices can skew this comparison.</small></div><div id="checks" aria-live="polite"></div></section>
 <section class="panel pad"><div class="bar"><h2>Review markers</h2><small id="quality">This session</small></div><div class="items" id="events"></div><small>Times are relative to capture start. Review covers the most recent window.</small></section>
 </div>
 <footer>Measurements describe recorded sound and movement. They cannot establish dishonesty, intent, internal emotions or a diagnosis.
@@ -66,7 +72,40 @@ api('devices').then(r=>{for(const m of r.mics)$('mic').add(new Option(m.name+' �
 function clear(c){c.getContext('2d').clearRect(0,0,c.width,c.height)}
 let speech=[],comparison=0;
 const assignments=new Map(),turnId=t=>t.start_ms+'-'+t.end_ms;
+let profileSince=0,sessionMs=0;
+function median(xs){
+ const a=[...xs].sort((x,y)=>x-y),i=Math.floor(a.length/2);
+ return a.length%2?a[i]:(a[i-1]+a[i])/2
+}
+function profiles(){
+ const box=$('perSpeaker');box.replaceChildren();
+ for(const speaker of ['R:1','R:2']){
+  const turns=speech.filter(t=>t.start_ms>=profileSince&&!t.uncertain&&assignments.get(turnId(t))===speaker).sort((x,y)=>x.start_ms-y.start_ms);
+  if(!turns.length)continue;
+  const current=turns.at(-1),eligible=t=>t.personal?.pitch>0&&t.end_ms>t.start_ms;
+  const previous=turns.slice(0,-1).filter(t=>t.end_ms<=current.start_ms&&eligible(t));
+  const card=document.createElement('article'),header=document.createElement('b'),body=document.createElement('small');
+  header.textContent='Speaker '+speaker.slice(-1)+' · '+fmt(current.start_ms);
+  card.append(header);
+  if(!eligible(current))body.textContent='Latest answer has too little clear audio. Skipped.';
+  else if(previous.length<2)body.textContent='Building reference · '+(previous.length+1)+' of 3 clear answers';
+  else{
+   const reference=median(previous.map(t=>t.personal.pitch));
+   const speed=t=>t.text.trim().split(/\s+/).length*60000/(t.end_ms-t.start_ms);
+   const wpm=median(previous.map(speed)),currentRate=speed(current);
+   const delta=12*Math.log2(current.personal.pitch/reference);
+   const line=document.createElement('strong');
+   line.textContent=(delta>0?'+':'')+dec(delta)+' semitones';
+   const top=document.createElement('div');top.className='bar';top.append(header,line);card.append(top);
+   body.textContent='Pitch '+dec(current.personal.pitch)+' Hz vs '+dec(reference)+' Hz · Pace '+Math.round(currentRate)+' vs '+Math.round(wpm)+' words/min · Median of '+previous.length+' prior answers';
+  }
+  card.append(body);box.append(card)
+ }
+ if(!box.childElementCount)box.textContent='Waiting for assigned answers.'
+}
+$('clearProfile').onclick=()=>{profileSince=Math.max(sessionMs,...speech.map(t=>t.end_ms));profiles()};
 async function compareLive(){
+ profiles();
  const stamp=++comparison,box=$('checks');
  box.replaceChildren();
  const roles=[...assignments.values()];
@@ -119,6 +158,7 @@ function rows(id,items,empty){
  }
 }
 function meters(d){
+ sessionMs=d.ms||0;
  text('clock',fmt(d.ms||0));text('fps',d.rate?dec(d.rate)+' FPS':'— FPS');
  text('phase','● '+d.phase);text('hz',d.hz?Math.round(d.hz)+' Hz':'— Hz');
  text('db',d.db==null?'— dBFS':(d.db<=-99?'≤ −99':Math.round(d.db))+' dBFS');
@@ -186,7 +226,7 @@ function mode(active){
  $('start').disabled=$('demo').disabled=false
 }
 function reset(message=''){
- key='';epoch++;busy=stopping=false;last=-1;mode(false);meters({phase:'Standby'});
+ key='';epoch++;busy=stopping=false;last=-1;profileSince=0;assignments.clear();mode(false);meters({phase:'Standby'});
  for(const id of ['screen','eyes','lips'])clear($(id));
  $('empty').hidden=false;$('tools').hidden=true;$('credit').hidden=true;
  text('ready','Camera and microphone off');text('tip','Start capture or try without a camera.');

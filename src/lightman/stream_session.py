@@ -371,6 +371,7 @@ class Session:
 
     def speech_loop(self):
         from .scope import adjacent_repeat, repetitions
+        from .personal import voice_sample
         from .speech_checks import assess_segment, mark_turn
         from .studio_engine import words_for, split_groups
 
@@ -431,6 +432,10 @@ class Session:
                     )
                     for turn in split_groups([words]):
                         mark_turn(turn, reasons)
+                        if not turn.get("uncertain"):
+                            first = max(0, (turn["start_ms"] - t) * 16)
+                            last = max(0, (turn["end_ms"] - t) * 16)
+                            turn["personal"] = voice_sample(x[first:last])
                         with self.lock:
                             pair = adjacent_repeat(
                                 self.turns[-1] if self.turns else None, turn
@@ -671,6 +676,7 @@ class Session:
                             "end_ms",
                             "voice",
                             "uncertain",
+                            "personal",
                             "checks",
                         )
                     }

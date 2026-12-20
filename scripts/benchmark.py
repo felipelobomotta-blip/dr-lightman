@@ -27,6 +27,9 @@ def build():
         public[key] = json.loads(
             (ROOT / f"reports/{key}-v19.json").read_text(encoding="utf8")
         )
+    public["personal"] = json.loads(
+        (ROOT / "reports/personal-v20.json").read_text(encoding="utf8")
+    )
     public["margin_curve"] = report["margin_curve"][:13]
     head, tail = PAGE.read_text(encoding="utf8").split(TAG)
     tail = tail.split("</script>", 1)[1]
