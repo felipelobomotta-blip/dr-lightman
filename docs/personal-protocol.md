@@ -1,0 +1,13 @@
+# Matched speaker experiment · Locked before holdout inference
+
+Local commitment `95b4c3e8a5f30d5ea8f60a626ebf26d86ef80e3f211e5f57b905042fb94c9d65`
+
+The task is to identify which of two clips from one speaker carries the false label in POLLY (Bai et al., 2022). The source uses a fact-checking link for that clip. The other clip is the dataset's true comparison. An annotated falsehood cannot establish intent. No live truth score is involved.
+
+The published catalog has 148 rows. Keep a single T/F pair per subject with matching language, no language tag indicating dubbing, a reference URL on F and none on T. Sort by subject key and shuffle speakers and order within pairs with Python seed 20261220. The first 20 speakers form development, the final 48 the test. Check source URLs for overlap. No subject names, paths containing labels, timings from the original video or URLs are supplied to either arm. Visual recognition and known statements remain possible.
+
+Both arms have the provided transcript or automatic translation, four two-second samples of original audio from beginning to end, and three images per sample. Four fresh GPT-6.3 Astra agents at medium effort each read 12 pairs in reply order. Instruct them to estimate the probability that B is the false-labelled clip using evidence, language and within-speaker differences. Reveal that exactly one clip is marked false. Forbid lookup, identification, reputation, demographics, episode recall and intent judgments. Keep all 48 scores including uncertain cases, with 50 counting as B. Stop for a direct label leak or media failure.
+
+The first two seconds of each clip are the available vocal reference. Compare later windows with that reference, then contrast changes within the same speaker. Keep a channel only if both sides have at least two usable later windows and at least eight development pairs have coverage. Audio qualified on 19 development pairs, face geometry on three. The final local model uses language and voice. Missing paired channels have zero contrast. A no-intercept ridge logistic model is fitted on development speakers. The maximum local weight of 35% minimizes leave-one-speaker-out development Brier loss over 20, 35 and 50%. The local weight declines linearly to zero as the Astra score approaches an extreme.
+
+Primary endpoint is paired accuracy change of fusion over raw Astra. Test with exact two-sided McNemar at 0.05 and report speaker-level paired bootstrap intervals. Also compare against the same blend without personal audio, local-only and language-only. Report sensitivity for usable voice, same source and pairs without reader flags for apparent speaker mismatch or dubbing. Never select a winner by subgroup. Do not pool this task with a prior study.
