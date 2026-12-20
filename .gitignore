@@ -33,3 +33,5 @@ lightman-review*.json
 
 !/reports/courtroom-v17.json
 !/reports/astra-v18.json
+!/reports/cards-v19.json
+!/reports/guarded-v19.json

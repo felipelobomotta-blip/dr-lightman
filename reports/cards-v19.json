@@ -1,0 +1,240 @@
+{
+  "freeze": "f0a673ccf157df89f5abbbe69a8578a3b9f1f6fca1a8bf00cb2c5c48ced4b9ca",
+  "astra_digest": "b933fd71da933434ef7d8d044fedba2500fdc275e83d7d85c180e6509fc0c8dd",
+  "games": 17,
+  "speakers": 19,
+  "gate": [
+    -1.6447081690658956,
+    2.3291103933570914,
+    -1.087100263140334,
+    0.4812386675845677
+  ],
+  "astra_weight_percentiles": [
+    0.1403,
+    0.2602,
+    0.346,
+    0.4451,
+    0.5908
+  ],
+  "by_source": {
+    "n": 63,
+    "mismatches": 24,
+    "groups": 16,
+    "astra": {
+      "correct": 43,
+      "accuracy": 68.25,
+      "balanced": 64.74,
+      "auc": 0.7591,
+      "brier": 0.196,
+      "false_alerts": 8,
+      "misses": 12,
+      "accuracy_interval": [
+        52.63,
+        82.26
+      ]
+    },
+    "local": {
+      "correct": 27,
+      "accuracy": 42.86,
+      "balanced": 42.63,
+      "auc": 0.4156,
+      "brier": 0.2893,
+      "false_alerts": 22,
+      "misses": 14,
+      "accuracy_interval": [
+        32.79,
+        51.79
+      ]
+    },
+    "fixed": {
+      "correct": 36,
+      "accuracy": 57.14,
+      "balanced": 53.37,
+      "auc": 0.5214,
+      "brier": 0.2496,
+      "false_alerts": 12,
+      "misses": 15,
+      "accuracy_interval": [
+        44.64,
+        69.35
+      ]
+    },
+    "recalibrated_astra": {
+      "correct": 43,
+      "accuracy": 68.25,
+      "balanced": 64.74,
+      "auc": 0.7591,
+      "brier": 0.2099,
+      "false_alerts": 8,
+      "misses": 12,
+      "accuracy_interval": [
+        52.63,
+        82.26
+      ]
+    },
+    "adaptive": {
+      "correct": 38,
+      "accuracy": 60.32,
+      "balanced": 57.53,
+      "auc": 0.5641,
+      "brier": 0.2412,
+      "false_alerts": 12,
+      "misses": 13,
+      "accuracy_interval": [
+        45.76,
+        74.14
+      ]
+    },
+    "vs_astra": {
+      "gains": 3,
+      "losses": 8,
+      "difference_pp": -7.94,
+      "interval": [
+        -15.79,
+        -1.61
+      ]
+    },
+    "vs_local": {
+      "gains": 14,
+      "losses": 3,
+      "difference_pp": 17.46,
+      "interval": [
+        5.36,
+        28.36
+      ]
+    },
+    "vs_fixed": {
+      "gains": 3,
+      "losses": 1,
+      "difference_pp": 3.17,
+      "interval": [
+        -2.99,
+        9.09
+      ]
+    },
+    "vs_recalibrated_astra": {
+      "gains": 3,
+      "losses": 8,
+      "difference_pp": -7.94,
+      "interval": [
+        -15.79,
+        -1.61
+      ]
+    }
+  },
+  "speaker_sensitivity": {
+    "gains": 3,
+    "losses": 8,
+    "difference_pp": -7.94,
+    "interval": [
+      -18.92,
+      2.44
+    ]
+  },
+  "audio_check": {
+    "n": 54,
+    "mismatches": 19,
+    "groups": 16,
+    "astra": {
+      "correct": 37,
+      "accuracy": 68.52,
+      "balanced": 63.68,
+      "auc": 0.7534,
+      "brier": 0.1924,
+      "false_alerts": 7,
+      "misses": 10,
+      "accuracy_interval": [
+        51.79,
+        83.67
+      ]
+    },
+    "local": {
+      "correct": 25,
+      "accuracy": 46.3,
+      "balanced": 45.34,
+      "auc": 0.4271,
+      "brier": 0.2891,
+      "false_alerts": 18,
+      "misses": 11,
+      "accuracy_interval": [
+        34.55,
+        58.33
+      ]
+    },
+    "fixed": {
+      "correct": 32,
+      "accuracy": 59.26,
+      "balanced": 54.14,
+      "auc": 0.5143,
+      "brier": 0.2474,
+      "false_alerts": 10,
+      "misses": 12,
+      "accuracy_interval": [
+        43.75,
+        73.22
+      ]
+    },
+    "recalibrated_astra": {
+      "correct": 37,
+      "accuracy": 68.52,
+      "balanced": 63.68,
+      "auc": 0.7534,
+      "brier": 0.2066,
+      "false_alerts": 7,
+      "misses": 10,
+      "accuracy_interval": [
+        51.79,
+        83.67
+      ]
+    },
+    "adaptive": {
+      "correct": 33,
+      "accuracy": 61.11,
+      "balanced": 57.97,
+      "auc": 0.5519,
+      "brier": 0.2385,
+      "false_alerts": 11,
+      "misses": 10,
+      "accuracy_interval": [
+        44.44,
+        76.27
+      ]
+    },
+    "vs_astra": {
+      "gains": 2,
+      "losses": 6,
+      "difference_pp": -7.41,
+      "interval": [
+        -17.65,
+        1.82
+      ]
+    },
+    "vs_local": {
+      "gains": 11,
+      "losses": 3,
+      "difference_pp": 14.81,
+      "interval": [
+        2.04,
+        26.32
+      ]
+    },
+    "vs_fixed": {
+      "gains": 2,
+      "losses": 1,
+      "difference_pp": 1.85,
+      "interval": [
+        -3.85,
+        8.0
+      ]
+    },
+    "vs_recalibrated_astra": {
+      "gains": 2,
+      "losses": 6,
+      "difference_pp": -7.41,
+      "interval": [
+        -17.65,
+        1.82
+      ]
+    }
+  }
+}
