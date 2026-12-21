@@ -5,6 +5,7 @@ from datetime import date
 from urllib.parse import urlsplit
 
 from .factual_memory import normalize
+from .numeric_claims import extract
 
 # Full matches only. A different verb family or unit defines a different fact.
 VERBS = {
@@ -86,7 +87,7 @@ def parse(text):
     return subject, kind, canon, str(int(n) * multiplier)
 
 
-def index_sources(records):
+def index_sources(records, *, passages=False):
     if not isinstance(records, list) or len(records) > 250:
         raise ValueError("Invalid reference list")
     index = {}
@@ -107,6 +108,11 @@ def index_sources(records):
         ):
             raise ValueError("Expected HTTPS source and ISO date")
         fact = parse(row["statement"])
+        if not fact and passages:
+            pieces = extract(row["statement"])
+            if len(pieces) == 1 and pieces[0][2] == row["statement"].strip():
+                (before, after), number, _ = pieces[0]
+                fact = (before + "[…]" + after, "wording", "literal", number)
         if not fact or fact[0] in PRONOUNS:
             raise ValueError("Unsupported reference statement")
         key = fact[:3]
@@ -115,9 +121,9 @@ def index_sources(records):
     return index
 
 
-def verify(turns, records, *, memory=True):
+def verify(turns, records, *, memory=True, passages=False):
     """No persistence. Replaying edited turns also retracts old findings."""
-    table = index_sources(records)
+    table = index_sources(records, passages=passages)
     timeline = []
     prior = {}
     context = None
@@ -139,42 +145,60 @@ def verify(turns, records, *, memory=True):
         ):
             continue
         parsed = parse(t["text"])
-        if not parsed:
-            continue
-        subject, kind, unit, value = parsed
-        inherited = subject in PRONOUNS
-        if inherited:
-            if not previous or previous[0] != speaker or start - previous[2] > 30000:
-                continue
-            subject = previous[1]
-        elif memory:
-            context = speaker, subject, t["end_ms"]
-        key = subject, kind, unit
-        refs = table.get(key, {})
-        status = (
-            "unknown"
-            if not refs
-            else "disputed"
-            if len(refs) > 1
-            else "supported"
-            if value in refs
-            else "conflict"
-        )
-        old = prior.get((speaker, key))
-        current = {"start_ms": start, "text": t["text"], "value": value}
-        timeline.append(
-            dict(
-                **current,
-                speaker=speaker,
-                subject=subject,
-                relation=kind,
-                unit=unit,
-                inherited=inherited,
-                status=status,
-                sources=list(refs.values())[:2],
-                changed_from=old if old and old["value"] != value else None,
+        claims = []
+        if parsed:
+            subject, kind, unit, value = parsed
+            inherited = subject in PRONOUNS
+            if inherited:
+                if (
+                    not previous
+                    or previous[0] != speaker
+                    or start - previous[2] > 30000
+                ):
+                    continue
+                subject = previous[1]
+            elif memory:
+                context = speaker, subject, t["end_ms"]
+            claims.append((subject, kind, unit, value, t["text"], inherited))
+        elif passages:
+            for (before, after), value, sentence in extract(t["text"]):
+                claims.append(
+                    (
+                        before + "[…]" + after,
+                        "wording",
+                        "literal",
+                        value,
+                        sentence,
+                        False,
+                    )
+                )
+        for subject, kind, unit, value, sentence, inherited in claims:
+            key = subject, kind, unit
+            refs = table.get(key, {})
+            status = (
+                "unknown"
+                if not refs
+                else "disputed"
+                if len(refs) > 1
+                else "supported"
+                if value in refs
+                else "conflict"
             )
-        )
-        if memory:
-            prior[speaker, key] = current
+            old = prior.get((speaker, key))
+            current = {"start_ms": start, "text": sentence, "value": value}
+            timeline.append(
+                dict(
+                    **current,
+                    speaker=speaker,
+                    subject=subject,
+                    relation=kind,
+                    unit=unit,
+                    inherited=inherited,
+                    status=status,
+                    sources=list(refs.values())[:2],
+                    changed_from=old if old and old["value"] != value else None,
+                )
+            )
+            if memory:
+                prior[speaker, key] = current
     return timeline

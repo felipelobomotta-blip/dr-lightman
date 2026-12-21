@@ -1,6 +1,6 @@
 # Archive Lab · 18 December 2026
 
-[Get the single-file player](https://github.com/felipelobomotta-blip/lie-to-me/releases/download/v0.20.0/Lie-To-Me-Archive.html) or open `docs/gallery.html` in the extracted project. Use the three buttons per recording to jump to a curated listening point. The media is archival. The player replays precomputed measurements and never asks for capture permissions.
+[Get the single-file player](https://github.com/felipelobomotta-blip/lie-to-me/releases/download/v0.21.0/Lie-To-Me-Archive.html) or open `docs/gallery.html` in the extracted project. Use the three buttons per recording to jump to a curated listening point. The media is archival. The player replays precomputed measurements and never asks for capture permissions.
 
 | Source | Original window | What the program returned |
 | --- | --- | --- |

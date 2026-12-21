@@ -36,3 +36,5 @@ lightman-review*.json
 !/reports/cards-v19.json
 !/reports/guarded-v19.json
 !/reports/personal-v20.json
+!/reports/shuttle-v21.json
+!/reports/coverage-v21.json

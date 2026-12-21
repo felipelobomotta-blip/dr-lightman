@@ -128,3 +128,23 @@ class Loopback(unittest.TestCase):
             self.assertEqual(status, 200)
             self.assertEqual(len(json.loads(content)["pairs"]), expected)
         self.assertEqual(self.send("/api/studio/compare", {"text": "invalid"})[0], 400)
+
+    def test_local_records(self):
+        path = "/api/studio/compare"
+        payload = dict(
+            text="0|1|R:7|Pedido 5 custou 10 reais.",
+            references=[
+                dict(
+                    statement="Pedido 5 custou 9 reais.",
+                    source="https://example.org/log",
+                    as_of="2026-12-20",
+                )
+            ],
+        )
+        status, _, body = self.send(path, payload)
+        self.assertEqual(status, 200)
+        self.assertEqual(json.loads(body)["facts"][0]["status"], "conflict")
+        self.assertEqual(self.send(path, payload, "https://example.org")[0], 403)
+        self.assertEqual(self.send(path, dict(payload, references=[None]))[0], 400)
+        _, _, again = self.send(path, dict(text=payload["text"]))
+        self.assertEqual(json.loads(again)["facts"][0]["status"], "unknown")

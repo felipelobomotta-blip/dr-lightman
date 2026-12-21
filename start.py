@@ -11,6 +11,7 @@ import webbrowser
 
 ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT / "src"))
+from lightman.evidence import verify
 from lightman.interview_context import text_report
 from lightman.stream_hub import discard_rejected_body, handle, hub
 
@@ -126,10 +127,18 @@ class Handler(BaseHTTPRequestHandler):
             lines = body["text"].splitlines()
             if len(lines) > 160:
                 raise ValueError
-            ctx = text_report(body["text"])["interview_context"]
+            report = text_report(body["text"])
+            ctx = report["interview_context"]
+            facts = verify(
+                report["transcripts"], body.get("references", []), passages=True
+            )
         except (ValueError, TypeError, RecursionError):
-            return self._send_json({"error": "Check the text and timestamps."}, 400)
-        self._send_json(dict(pairs=ctx["contradictions"], unknown=ctx["unknown_turns"]))
+            return self._send_json(
+                {"error": "Check the text, timestamps and reference format."}, 400
+            )
+        self._send_json(
+            dict(pairs=ctx["contradictions"], unknown=ctx["unknown_turns"], facts=facts)
+        )
 
 
 def main():

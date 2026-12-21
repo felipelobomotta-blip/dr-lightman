@@ -20,6 +20,21 @@ h1,h2,p,h3{margin:0}h1{font-size:clamp(25px,3.2vw,38px);letter-spacing:-1px;font
 #profiles strong{color:var(--mint);font-size:16px}
 #profiles small{display:block;margin-top:5px;line-height:1.5}
 #profiles .bar{flex-wrap:wrap}
+#evidence{padding:16px 0 4px;border-top:1px solid #2b424f;margin-top:16px;overflow-wrap:anywhere}
+#evidence summary{cursor:pointer;font-weight:650;color:#8cead3}
+#evidence textarea{box-sizing:border-box;width:100%;background:#07131c;color:#e6f4fa;border:1px solid #385461;border-radius:10px;padding:10px;margin:6px 0 10px;resize:vertical;font:13px/1.45 monospace}
+#evidence label{display:block;font-size:13px;margin-top:12px}
+#evidence .row{flex-wrap:wrap;gap:6px}
+#facts{max-height:360px;overflow:auto;overflow-wrap:anywhere}
+#facts article{border-left:3px solid #819bb1;margin:12px 0;background:#102632;padding:10px 14px;font-size:14px;line-height:1.5}
+#facts small{display:block;white-space:pre-wrap;color:#b0c6d2;font-size:13px;line-height:1.55}
+#facts article b{display:block;color:#86ecd1;margin-bottom:7px;font-size:14px}
+#facts .unknown b{color:#ccdce8}
+#facts .conflict b,#facts .disputed b{color:#ffd299}
+#facts .source{margin-top:9px;padding-top:7px;border-top:1px solid #284351}
+#facts .statement{font-size:15px;color:#f2fafc;margin-bottom:4px}
+#facts .conflict,#facts .disputed{border-color:#ffc17e}
+#facts .supported{border-color:#80edca}
 </style></head><body><main>
 <header><a class="brand" href="/"><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Lie To Me" viewBox="0 0 96 96" width="36" height="36"><rect width="96" height="96" rx="24" fill="#83f4d0"/>
 <g fill="none" stroke="#09212c" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
@@ -46,7 +61,18 @@ h1,h2,p,h3{margin:0}h1{font-size:clamp(25px,3.2vw,38px);letter-spacing:-1px;font
 </section></div>
 <div class="section">
 <section class="panel pad"><div class="bar"><h2>Transcript</h2><div><span class="k" id="asr">EN</span><small id="suppressed"></small></div></div><div class="items" id="speech"></div><small>Speech appears after a pause or nine seconds of audio, plus processing time. Assign the same number to each speaker and use 3 for the interviewer. Check yellow passages against the audio before comparing.</small><div id="profiles"><div class="bar"><h2>Speaker baselines</h2><button id="clearProfile">Start fresh</button></div><div id="perSpeaker" aria-live="polite"></div>
-<small>Assign three clear answers to the same person. The latest answer is compared with earlier ones in the visible transcript. Overlapping voices can skew this comparison.</small></div><div id="checks" aria-live="polite"></div></section>
+<small>Assign three clear answers to the same person. The latest answer is compared with earlier ones in the visible transcript. Overlapping voices can skew this comparison.</small></div><details id="evidence"><summary>Check facts &amp; earlier answers</summary>
+<p>Match short statements to records you supply. Longer numeric passages require identical wording around the number. The app does not fetch links or authenticate sources. A difference calls for review.</p>
+<small>Use a unique event name and the same local clock. Include digits. Try “Trip 8 arrived at 09:15.” or “Pedido 8 custou 90 reais.”</small>
+<label for="refs">Reference records · JSON</label>
+<input type="file" style="width:100%;margin:8px 0" id="refFile" aria-label="Load local JSON records" accept="application/json,.json">
+<textarea id="refs" autocomplete="off" rows="5" placeholder="[]" spellcheck="false"></textarea>
+<small id="refNote">Assign answers for automatic checks. Up to 120 recent turns stay in this tab until you stop or clear them.</small>
+<label for="manual">Optional transcript · seconds | end | speaker | words</label>
+<textarea id="manual" autocomplete="off" rows="3" placeholder="0 | 2 | R:1 | Trip 8 arrived at 09:15."></textarea>
+<div class="row"><button class="small" id="sampleFacts">Load example</button><button class="small" id="runFacts">Check transcript</button><button class="small" id="clearFacts">Clear facts &amp; speakers</button></div>
+<small>Manual checks are separate from live answers. Clear private records before switching sessions. Stopping clears the panel.</small></details>
+<div id="facts" aria-live="polite"></div><div id="checks" aria-live="polite"></div></section>
 <section class="panel pad"><div class="bar"><h2>Review markers</h2><small id="quality">This session</small></div><div class="items" id="events"></div><small>Times are relative to capture start. Review covers the most recent window.</small></section>
 </div>
 <footer>Measurements describe recorded sound and movement. They cannot establish dishonesty, intent, internal emotions or a diagnosis.
@@ -104,35 +130,86 @@ function profiles(){
  if(!box.childElementCount)box.textContent='Waiting for assigned answers.'
 }
 $('clearProfile').onclick=()=>{profileSince=Math.max(sessionMs,...speech.map(t=>t.end_ms));profiles()};
-async function compareLive(){
- profiles();
- const stamp=++comparison,box=$('checks');
- box.replaceChildren();
- const roles=[...assignments.values()];
- if(!roles.length)return;
- if(!['R:1','R:2'].some(v=>roles.filter(r=>v===r).length>=2)){
-  box.textContent='Assign a second answer to the same speaker to compare.';return
+
+const historyTurns=new Map();
+function wipeFacts(){
+ historyTurns.clear();assignments.clear();comparison++;
+ $('refFile').value=$('refs').value=$('manual').value='';$('facts').replaceChildren();$('checks').replaceChildren()
+}
+function renderFacts(list){
+ const box=$('facts');box.replaceChildren();
+ if(!list.length){box.textContent='No eligible statements. Check the wording, times and speaker IDs.';return}
+ for(const f of list.slice().reverse()){
+  const card=document.createElement('article');card.className=f.status;
+  const head=document.createElement('b');
+  head.textContent=fmt(f.start_ms)+' · Speaker '+f.speaker+' · '+({supported:'Matches record',conflict:'Differs from record',disputed:'Sources disagree',unknown:'No matching record'})[f.status];
+  card.append(head);
+  function detail(value,cls=''){const line=document.createElement('small');line.className=cls;line.textContent=value;card.append(line)}
+  if(f.relation==='wording'){
+   head.textContent=fmt(f.start_ms)+' · Speaker '+f.speaker+' · '+({supported:'Same wording and number',conflict:'Different number in matching text',unknown:'Number to review · no record',disputed:'Records differ'})[f.status]
+  }
+  detail(f.text+(f.inherited?'  →  '+f.subject:''),'statement');
+  if(f.changed_from)detail('Earlier at '+fmt(f.changed_from.start_ms)+' · '+f.changed_from.text);
+  for(const src of f.sources)detail('Record  ·  '+src.statement+'\n'+src.as_of+' · '+src.source,'source');
+  box.append(card)
  }
- const text=speech.map(t=>[(t.start_ms/1000).toFixed(3),(t.end_ms/1000).toFixed(3),t.uncertain?'?':(assignments.get(turnId(t))||'?'),t.text.replace(/[\r\n]/g,' ')].join(' | ')).join('\n');
+}
+async function compareLive(manual=false){
+ profiles();
+ const stamp=++comparison,box=$('checks'),facts=$('facts');
+ box.replaceChildren();facts.replaceChildren();
+ const turns=[...historyTurns.values()];
+ if(!manual&&!assignments.size)return;
+ const raw=manual?$('manual').value:turns.map(t=>[(t.start_ms/1000).toFixed(3),(t.end_ms/1000).toFixed(3),t.uncertain?'?':(assignments.get(turnId(t))||'?'),t.text.replace(/[\r\n]/g,' ')].join(' | ')).join('\n');
  try{
-  const response=await fetch('/api/studio/compare',{method:'POST',cache:'no-store',headers:{'Content-Type':'application/json'},body:JSON.stringify({text})});
+  const references=JSON.parse($('refs').value.trim()||'[]');
+  const response=await fetch('/api/studio/compare',{method:'POST',cache:'no-store',headers:{'Content-Type':'application/json'},body:JSON.stringify({text:raw,references})});
   const result=await response.json();if(stamp!==comparison)return;
   if(!response.ok)throw Error();
-  if(!result.pairs.length)box.textContent='No difference found by the local rules. Check the transcript.';
+  if(manual||references.length||result.facts.length)renderFacts(result.facts);
+  if(!result.pairs.length&&!result.facts.length)box.textContent='No difference found by the local rules. Check the transcript.';
   for(const pair of result.pairs.slice(-3)){
    const line=document.createElement('p');
    line.textContent=fmt(pair.claim_a_ms)+' and '+fmt(pair.claim_b_ms)+' · '+pair.explanation+'\n'+pair.follow_up;
    box.append(line)
   }
- }catch(e){if(stamp===comparison)box.textContent='Comparison unavailable. Check the passages in review.'}
+ }catch(e){if(stamp===comparison)box.textContent='Check the transcript, event names and JSON records. Use HTTPS sources and YYYY-MM-DD dates.'}
 }
-
+$('clearFacts').onclick=()=>{
+ wipeFacts();$('speech').dataset.view='';rows('speech',speech,'Waiting for speech.')
+};
+$('refFile').onchange=async()=>{
+ const file=$('refFile').files[0];if(!file)return;
+ const stamp=++comparison;
+ $('refs').value='';$('facts').replaceChildren();$('checks').replaceChildren();
+ try{
+  if(file.size>96000)throw Error();
+  const records=JSON.parse(await file.text());
+  if(stamp!==comparison)return;
+  if(!Array.isArray(records)||records.length>250)throw Error();
+  $('refs').value=JSON.stringify(records,null,2);
+  compareLive(!!$('manual').value.trim())
+ }catch(e){if(stamp===comparison)text('checks','Choose a JSON array of up to 250 records under 96 KB.')}
+};
+$('refs').oninput=()=>{$('refFile').value='';compareLive()};
+$('manual').oninput=()=>{comparison++;$('facts').replaceChildren();$('checks').replaceChildren()};
+$('runFacts').onclick=()=>compareLive(!!$('manual').value.trim());
+$('sampleFacts').onclick=()=>{
+ if($('refs').value.trim()||$('manual').value.trim()){text('checks','Clear the inputs before loading the example.');return}
+ $('refs').value=JSON.stringify([{statement:'STS-119 departed at 19:43.',source:'https://www.nasa.gov/mission/sts-119/',as_of:'2026-12-20'}],null,2);
+ $('manual').value='0 | 2 | R:1 | STS-119 departed at 19:13.\n3 | 5 | R:1 | It departed at 19:43.';
+ compareLive(true)
+};
 function rows(id,items,empty){
  const box=$(id),signature=JSON.stringify(items);if(box.dataset.view===signature)return;box.dataset.view=signature;box.replaceChildren();
  if(id==='speech'){
   speech=items;
-  const keep=new Set(items.filter(t=>!t.uncertain).map(turnId));
-  for(const id of assignments.keys())if(!keep.has(id))assignments.delete(id);
+  for(const item of items){
+   const id=turnId(item),old=historyTurns.get(id);
+   if(item.uncertain||(old&&old.text!==item.text))assignments.delete(id);
+   historyTurns.set(id,item)
+  }
+  while(historyTurns.size>120){const id=historyTurns.keys().next().value;historyTurns.delete(id);assignments.delete(id)}
   compareLive()
  }
  if(!items.length){const p=document.createElement('p');p.className='muted';p.textContent=empty;box.append(p);return}
@@ -226,7 +303,7 @@ function mode(active){
  $('start').disabled=$('demo').disabled=false
 }
 function reset(message=''){
- key='';epoch++;busy=stopping=false;last=-1;profileSince=0;assignments.clear();mode(false);meters({phase:'Standby'});
+ key='';epoch++;busy=stopping=false;last=-1;profileSince=0;wipeFacts();mode(false);meters({phase:'Standby'});
  for(const id of ['screen','eyes','lips'])clear($(id));
  $('empty').hidden=false;$('tools').hidden=true;$('credit').hidden=true;
  text('ready','Camera and microphone off');text('tip','Start capture or try without a camera.');
@@ -263,7 +340,7 @@ async function end(review,message=''){
  text('phase','● Stopping');text('notice',review?'Releasing devices and preparing local review…':'Ending session…');
  try{
   const output=await api(review?'review':'stop',review?{roles:Object.fromEntries(assignments)}:{});
-  if(review&&typeof output==='string'){key='';speech=[];assignments.clear();comparison++;const frame=document.createElement('iframe');
+  if(review&&typeof output==='string'){key='';speech=[];wipeFacts();const frame=document.createElement('iframe');
    frame.title='In-memory review';frame.style.cssText='position:fixed;inset:0;width:100%;height:100%;border:0;background:#081119';
    frame.srcdoc=output;document.body.replaceChildren(frame);document.title='Review · Lie To Me';return}
   reset(message||'Capture stopped. Session discarded.')

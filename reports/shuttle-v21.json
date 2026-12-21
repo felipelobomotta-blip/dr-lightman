@@ -1,0 +1,72 @@
+{
+  "n": 19,
+  "altered": 9,
+  "arms": {
+    "astra": {
+      "correct": 19,
+      "false_alerts": 0,
+      "misses": 0
+    },
+    "astra_with_table": {
+      "correct": 19,
+      "false_alerts": 0,
+      "misses": 0
+    },
+    "memory_only": {
+      "correct": 19,
+      "false_alerts": 0,
+      "misses": 0
+    },
+    "table_only": {
+      "correct": 19,
+      "false_alerts": 0,
+      "misses": 0
+    },
+    "combined": {
+      "correct": 19,
+      "false_alerts": 0,
+      "misses": 0
+    }
+  },
+  "local": {
+    "memory_only": {
+      "resolved": 0,
+      "correct": 0
+    },
+    "table_only": {
+      "resolved": 9,
+      "correct": 9
+    },
+    "combined": {
+      "resolved": 19,
+      "correct": 19
+    }
+  },
+  "diagnostics": {
+    "changed": 19,
+    "repeat": 19,
+    "other_speaker": 19
+  },
+  "paired": {
+    "astra": {
+      "wins": 0,
+      "losses": 0,
+      "p": 1.0,
+      "delta": 0.0,
+      "bootstrap95": [
+        0.0,
+        0.0
+      ]
+    },
+    "astra_with_table": {
+      "wins": 0,
+      "losses": 0,
+      "p": 1.0,
+      "delta": 0.0,
+      "bootstrap95": [
+        0.0,
+        0.0
+      ]
+    }
+  }
+}

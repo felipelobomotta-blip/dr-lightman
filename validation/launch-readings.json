@@ -1,0 +1,458 @@
+[
+  {
+    "id": 1,
+    "mission": 117,
+    "altered": true,
+    "pronoun": false,
+    "video": "6da5c050e03e2add9e0a953985e30ff4ab2118e74224ee00bfc5a3cc8ec1bb00",
+    "page": "897e3764a1114ca2e0513115851d023eeffedeb702f5e038adc99223e438d0a1",
+    "packet": [
+      "26a3bdb4458d19a169b89b611c2f0b390051f029c5aa4c2952413860e1e409b8",
+      "c5e0cc7a76ad81eeb3443648718191327916a3c7e7df9ee3af695f3a6c308f38",
+      "a5e3d4a5491b525d8c251d32a311305689639479bf232f0981fce42619f06a00"
+    ],
+    "context": "STS-117 carried 7 people.",
+    "target": "STS-117 departed at 19:34.",
+    "record": {
+      "statement": "STS-117 departed at 19:38.",
+      "source": "https://en.wikipedia.org/wiki/List_of_Space_Shuttle_missions",
+      "as_of": "2026-12-20"
+    },
+    "astra": 98,
+    "astra_with_table": 99,
+    "nasa_time": "19:38",
+    "asset_id": "ksc_060807_sts117_launch"
+  },
+  {
+    "id": 2,
+    "mission": 122,
+    "altered": false,
+    "pronoun": true,
+    "video": "5f93f8de57fba00b94f59f52dbf6ef872030f9d45a8791f326ffa5d380503114",
+    "page": "7129a2daa60e215a3a79c9495ca17b752be7f716f8011b42effd39c0c298b5f2",
+    "packet": [
+      "7464536c9e18e8c51ae1a49643b8841a52a285ed7c9114b2b507e4904aaf65f7",
+      "c47ecbc07b6cac1fb0d592387bfae870a3bfc6e2c6fd59231e7fa33ae01e8287",
+      "d5a10ef6808667acd1a1ce5bdecc34b4311d55de39ca25b45e738648b78f582e"
+    ],
+    "context": "STS-122 carried 7 people.",
+    "target": "It departed at 14:45.",
+    "record": {
+      "statement": "STS-122 departed at 14:45.",
+      "source": "https://en.wikipedia.org/wiki/List_of_Space_Shuttle_missions",
+      "as_of": "2026-12-20"
+    },
+    "astra": 2,
+    "astra_with_table": 1,
+    "nasa_time": "14:45",
+    "asset_id": "ksc_020708_sts122_launch1"
+  },
+  {
+    "id": 3,
+    "mission": 124,
+    "altered": true,
+    "pronoun": false,
+    "video": "dbf74b7f6e22ffc702de8846b98ecb22e1c2321f9794ca2ee2d0750beffcc1df",
+    "page": "bdf50f1f55bacde58839d498f094a719313b82924b7aeaf11015a9fda7a5c7a2",
+    "packet": [
+      "f2a17d58ac22152a116ec636f0a2287f2e1ff806259b631644ba0d80363b5ffe",
+      "e296f8b89e9769d7962f827071e9f395a62aa2f2e8596da71cf0c0d3a8d37bf9",
+      "139f89d0a31f18b27b04cfb0d9676b3829671f2eb823b2ad03b51d279067acef"
+    ],
+    "context": "STS-124 carried 7 people.",
+    "target": "STS-124 departed at 17:11.",
+    "record": {
+      "statement": "STS-124 departed at 17:02.",
+      "source": "https://en.wikipedia.org/wiki/List_of_Space_Shuttle_missions",
+      "as_of": "2026-12-20"
+    },
+    "astra": 99,
+    "astra_with_table": 99,
+    "nasa_time": "17:02",
+    "asset_id": "ksc_053108_sts124_launch"
+  },
+  {
+    "id": 4,
+    "mission": 125,
+    "altered": true,
+    "pronoun": false,
+    "video": "bf8cb07eaecb8c30048e77b99da4df32570bded4dd502ef24ba5e07bce45180f",
+    "page": "1c5f7248c7fbe0d62b40ddc4d1e0217ecb4297126dad3ed84ae75cfdd1a7531f",
+    "packet": [
+      "0af9740bd9e100d5aa33cadb5995d9c5e3c1ab1593b1bb2a00d1f5efde6dabeb",
+      "2b0151b6548295b99f61cf769df0b66c25ea7a6a3f63eebaa2cc37c6ff69b39f",
+      "87e3b9a61e1a6b44c2966408b8593c0f4798f7d0f9e1323233525cd2c56fe0de"
+    ],
+    "context": "STS-125 carried 7 people.",
+    "target": "STS-125 departed at 13:43.",
+    "record": {
+      "statement": "STS-125 departed at 14:01.",
+      "source": "https://en.wikipedia.org/wiki/List_of_Space_Shuttle_missions",
+      "as_of": "2026-12-20"
+    },
+    "astra": 99,
+    "astra_with_table": 99,
+    "nasa_time": "14:01",
+    "asset_id": "ksc_051109_sts125_launch"
+  },
+  {
+    "id": 5,
+    "mission": 115,
+    "altered": true,
+    "pronoun": true,
+    "video": "0cf33948b2eef70ca2acb356aadac0075f8b17af86c069358a8245f27dfee36e",
+    "page": "787c2b77ee87d666c9c9951620b94c83b9d4746d1012c6eb54b33c7185193839",
+    "packet": [
+      "9b0b20ac2ef2dfbb25ecf4a3ff553109c30c71b09110645c0f7cf345130b7695",
+      "66a805de75909aa555c9f5413ed6501fed7e418928699d51a3a362ff70d473f1",
+      "37096e027a703c57a736dbf512b37f2123947d515e0d3e78b7c467b6f1895ab4"
+    ],
+    "context": "STS-115 carried 6 people.",
+    "target": "It departed at 11:19.",
+    "record": {
+      "statement": "STS-115 departed at 11:14.",
+      "source": "https://en.wikipedia.org/wiki/List_of_Space_Shuttle_missions",
+      "as_of": "2026-12-20"
+    },
+    "astra": 98,
+    "astra_with_table": 99,
+    "nasa_time": "11:15",
+    "asset_id": "ksc_090906_sts115_launch"
+  },
+  {
+    "id": 6,
+    "mission": 121,
+    "altered": false,
+    "pronoun": true,
+    "video": "7f4ef0b20bb349da60d9d0898a7766b6477620026ae2899477046f58821f0bfc",
+    "page": "87ca96b99585dac4d0a17a7594e6728de39df4da08c409e7950fd4edc794e9d2",
+    "packet": [
+      "0a05cffc57c8e98e61dd064160ab924cba3d8fc28f45e6f36640d9329d1a1db1",
+      "f8ce21df02190908ccabfa301739493b529089b43767775d68de37bcaee7bf96",
+      "6a02749056abe077f8ad663acb222c4521d679580f00d903e97f321c80f2cbb9"
+    ],
+    "context": "STS-121 carried 7 people.",
+    "target": "It departed at 14:37.",
+    "record": {
+      "statement": "STS-121 departed at 14:37.",
+      "source": "https://en.wikipedia.org/wiki/List_of_Space_Shuttle_missions",
+      "as_of": "2026-12-20"
+    },
+    "astra": 1,
+    "astra_with_table": 1,
+    "nasa_time": "14:37",
+    "asset_id": "ksc_070406_sts121_launch"
+  },
+  {
+    "id": 7,
+    "mission": 127,
+    "altered": false,
+    "pronoun": true,
+    "video": "9f72df4cfffdeb3106cdc317ef8c515764505a243193e65e9dcfea5f19401707",
+    "page": "698b8385d860767f94a1a74fac93f1391e9b76160fa2f4777c5b378629e21abf",
+    "packet": [
+      "e694b6f5d7282cd241a9f65b1ba76bad54fbd1ad725d31b686608cabaa359b18",
+      "7b741de30290eca42e32a719fbefdeb54d5b5b7894e0624f249978316d1e87a1",
+      "da842cfcfa60d451084494988452b7a6478b0f01e09f243687464c27cb576548"
+    ],
+    "context": "STS-127 carried 7 people.",
+    "target": "It departed at 18:03.",
+    "record": {
+      "statement": "STS-127 departed at 18:03.",
+      "source": "https://en.wikipedia.org/wiki/List_of_Space_Shuttle_missions",
+      "as_of": "2026-12-20"
+    },
+    "astra": 2,
+    "astra_with_table": 1,
+    "nasa_time": "18:03",
+    "asset_id": "ksc_071509_sts127_launch3"
+  },
+  {
+    "id": 8,
+    "mission": 129,
+    "altered": true,
+    "pronoun": false,
+    "video": "ec6b0bcb4fc9539649a3c46ff85107ef236961468f9129e0d8e83be63ae235fb",
+    "page": "eec98fe97a8e2aa16a0c769e0def055e3a96017a303c9eb0e9ce4e45f02a62ca",
+    "packet": [
+      "25c98a0d26835a8e4efa8b92f492482fd9f89d59fa1531d2340e457dda762f22",
+      "53896387ad7f12f69d5aa4507923911e2830f0720cdda2df46b5b7ede6c5ebdc",
+      "b02d64e3af54bb45c25a5d7eed9916506c5b266474f4b9323b17c2638e46010e"
+    ],
+    "context": "STS-129 carried 6 people.",
+    "target": "STS-129 departed at 14:41.",
+    "record": {
+      "statement": "STS-129 departed at 14:28.",
+      "source": "https://en.wikipedia.org/wiki/List_of_Space_Shuttle_missions",
+      "as_of": "2026-12-20"
+    },
+    "astra": 99,
+    "astra_with_table": 99,
+    "nasa_time": "14:28",
+    "asset_id": "ksc_111609_sts129_launch"
+  },
+  {
+    "id": 9,
+    "mission": 128,
+    "altered": false,
+    "pronoun": true,
+    "video": "d4ee53a5d68762ee3db5af6103d714e642f888135a4fb68b6c34ca19c48d693c",
+    "page": "a8a64f1347da7b7c601ed7e5584f0ff559c20475e23288fbf2b523fcfad9dba4",
+    "packet": [
+      "d8d57fb50d4682cd27e26caf7640044da6ec67b979ae24467d41e45f22cbadb8",
+      "b24e48e63996e472c09711a95967f48585025ab88a55fe5a0d8f30baa4f210c5",
+      "22f72bdb0dafca8384b24d81b80f31032b50647156088d6d9c34f033e93e9279"
+    ],
+    "context": "STS-128 carried 7 people.",
+    "target": "It departed at 23:59.",
+    "record": {
+      "statement": "STS-128 departed at 23:59.",
+      "source": "https://en.wikipedia.org/wiki/List_of_Space_Shuttle_missions",
+      "as_of": "2026-12-20"
+    },
+    "astra": 1,
+    "astra_with_table": 1,
+    "nasa_time": "23:59",
+    "asset_id": "ksc_082809_sts128_launch"
+  },
+  {
+    "id": 10,
+    "mission": 130,
+    "altered": false,
+    "pronoun": false,
+    "video": "90921b2053a0f3db2bf15ccd48ebc7c7f0aeb6452ea7418ecf30a165929dac2a",
+    "page": "7582d3a49803fbe76b6823f8a200b10d660457ab0a63afca6923cc8cede30d2a",
+    "packet": [
+      "74fc7861c57ce1fc7ec6ad2b0f97df04d70669a47d4a2ab292304af5faf3baa9",
+      "eade78c873260b10c61c01fdbc78f409146812fca9f7dbc452cc8cdedbeee538",
+      "d72e921209195acd57b0f51fc423e78aa0c57b6854dcf80f99abe31589bd9c9d"
+    ],
+    "context": "STS-130 carried 6 people.",
+    "target": "STS-130 departed at 04:14.",
+    "record": {
+      "statement": "STS-130 departed at 04:14.",
+      "source": "https://en.wikipedia.org/wiki/List_of_Space_Shuttle_missions",
+      "as_of": "2026-12-20"
+    },
+    "astra": 2,
+    "astra_with_table": 1,
+    "nasa_time": "04:14",
+    "asset_id": "ksc_020810_sts130_launch"
+  },
+  {
+    "id": 11,
+    "mission": 126,
+    "altered": true,
+    "pronoun": true,
+    "video": "36e79938fdeaf91f8f931b48902966a0da3830f276d4e49605ecc6b493a3fea2",
+    "page": "09eea209afa587d30c1220912b6ceec78eecd36d72167cfd49926d398de30171",
+    "packet": [
+      "f0325d50ca7ab60793a64632b4365294016b1c9b75582232b1f1f18b52dd5c90",
+      "974159499f131cfb44ac3ae33a029e8821b8068789735fa20b4a5e0f983aaed8",
+      "01de113f052628319888aad5b660086e3ad1d67da67789c80291631116e1b1ae"
+    ],
+    "context": "STS-126 carried 7 people.",
+    "target": "It departed at 19:51.",
+    "record": {
+      "statement": "STS-126 departed at 19:55.",
+      "source": "https://en.wikipedia.org/wiki/List_of_Space_Shuttle_missions",
+      "as_of": "2026-12-20"
+    },
+    "astra": 98,
+    "astra_with_table": 99,
+    "nasa_time": "19:55",
+    "asset_id": "ksc_111408_sts126_launch"
+  },
+  {
+    "id": 12,
+    "mission": 119,
+    "altered": false,
+    "pronoun": true,
+    "video": "990b0954a31b4089b07d753c19fdb37d8fdeeabbde5076bfd9280ce200d4f242",
+    "page": "6ec2f8ae61dad8959b78a020028bd6af9793b2449f9b7109482f2984cf52f953",
+    "packet": [
+      "b76f3aede18b4663d233a642ac1aff4d776adb9d932ee9694329b0e3533a91f9",
+      "152b0b6b948ff23ab544de59b68b172f93211e5140847f4898fad8946a171f4e",
+      "68b6001d8a931b8f8e1c1c1358af0f506c4e3c4db50dc160587f4474266fc7c9"
+    ],
+    "context": "STS-119 carried 7 people.",
+    "target": "It departed at 19:43.",
+    "record": {
+      "statement": "STS-119 departed at 19:43.",
+      "source": "https://en.wikipedia.org/wiki/List_of_Space_Shuttle_missions",
+      "as_of": "2026-12-20"
+    },
+    "astra": 2,
+    "astra_with_table": 1,
+    "nasa_time": "19:43",
+    "asset_id": "ksc_031509_sts119_launch"
+  },
+  {
+    "id": 13,
+    "mission": 131,
+    "altered": true,
+    "pronoun": false,
+    "video": "fd0a76d1f3348eec97726fbd7e9fe8eb46c2dae88de3f5153cb97f6d8eec482d",
+    "page": "18b9d3daa054d6c1214e33fba12b338045edd8f025a0ad87bf5e6d07fcca6a27",
+    "packet": [
+      "9629fba9cbb3bb727d1482daea7820d3524234de8e257cb685c475b33a2a0c64",
+      "9885e0b0e8aba7c8f69dda153e43152fdb40875c1f63eae259169d8f6f12817f",
+      "f6744a1a9425400dbbfcf5ba0d6b3fbae972dd6522bbbc6bc4a7b8a994119c90"
+    ],
+    "context": "STS-131 carried 7 people.",
+    "target": "STS-131 departed at 06:39.",
+    "record": {
+      "statement": "STS-131 departed at 06:21.",
+      "source": "https://en.wikipedia.org/wiki/List_of_Space_Shuttle_missions",
+      "as_of": "2026-12-20"
+    },
+    "astra": 99,
+    "astra_with_table": 99,
+    "nasa_time": "06:21",
+    "asset_id": "ksc_040510_sts131_launch"
+  },
+  {
+    "id": 14,
+    "mission": 116,
+    "altered": false,
+    "pronoun": true,
+    "video": "391972a8152915e0223cc577d76875e67828ca2d0463d15201c7d7b68a51696e",
+    "page": "65f1e3ca6b054167987c1b1fd8bebad7f71a6b008f571dcafd5f3386db79fdf4",
+    "packet": [
+      "b46203fd28a494026f0a2485b16cbe3fd730041c7f0f52493ca7fa591610fa89",
+      "12f330febcd8294c0ea61052f5cd5629ea48f2e5a18ca1a9a0747bf5fd6643e9",
+      "82f094972da287786fe1ffaec62618c6dc27cec9d8a582219ebb195eada54dae"
+    ],
+    "context": "STS-116 carried 7 people.",
+    "target": "It departed at 20:47.",
+    "record": {
+      "statement": "STS-116 departed at 20:47.",
+      "source": "https://en.wikipedia.org/wiki/List_of_Space_Shuttle_missions",
+      "as_of": "2026-12-20"
+    },
+    "astra": 3,
+    "astra_with_table": 1,
+    "nasa_time": "20:47",
+    "asset_id": "ksc_120906_sts116_launch"
+  },
+  {
+    "id": 15,
+    "mission": 132,
+    "altered": false,
+    "pronoun": false,
+    "video": "1b3d20e7a8ace68a5658e7d13f426357dcb4a3fe5e4b769966259ecadbdddeb7",
+    "page": "ea65721521645ed42c4b7909ff5f61eda61a6a046a90d6b605d269b8dafb34b9",
+    "packet": [
+      "5513d33b451aae4dbd89944ab955d7d19429744158a9783bbd034a1034f5e792",
+      "de05f6d2c8790407bee5db35ce84dc3a8d9e25fe604cea1e51dafb502e722842",
+      "47d2d2b6152d9c994bf24a14161512224962f4e1218ba2fe3d1a0c3770375338"
+    ],
+    "context": "STS-132 carried 6 people.",
+    "target": "STS-132 departed at 14:20.",
+    "record": {
+      "statement": "STS-132 departed at 14:20.",
+      "source": "https://en.wikipedia.org/wiki/List_of_Space_Shuttle_missions",
+      "as_of": "2026-12-20"
+    },
+    "astra": 2,
+    "astra_with_table": 1,
+    "nasa_time": "14:20",
+    "asset_id": "ksc_051410_sts132_launch"
+  },
+  {
+    "id": 16,
+    "mission": 120,
+    "altered": false,
+    "pronoun": false,
+    "video": "95f5dcc62e8cf65640c57d89cf19e797edcb0f0a5a7f7baae20db57b577efa7e",
+    "page": "e3bae9a2b238f90b1081da5fd480259a5c76101a897c2af4a2e8ce97a149f9c5",
+    "packet": [
+      "ee7fb65c4f917dd7386076d9044027c36b60719bb501738e4e888020a23bb588",
+      "ef5eb95cfc2ede6cddc7290d7c98bf31bd3e9e38e3e669611e3626db42acbc25",
+      "061d4e061d89501e367d1fb13371091cb42d201779f606172aec0bc9e11c3abf"
+    ],
+    "context": "STS-120 carried 7 people.",
+    "target": "STS-120 departed at 11:38.",
+    "record": {
+      "statement": "STS-120 departed at 11:38.",
+      "source": "https://en.wikipedia.org/wiki/List_of_Space_Shuttle_missions",
+      "as_of": "2026-12-20"
+    },
+    "astra": 3,
+    "astra_with_table": 1,
+    "nasa_time": "11:38",
+    "asset_id": "ksc_102307_sts120_launch"
+  },
+  {
+    "id": 17,
+    "mission": 134,
+    "altered": true,
+    "pronoun": false,
+    "video": "623f730a04ad541045b172774e1690deb26b26735eea9921076b527a3fb8360d",
+    "page": "16fd563fd5f07416d357501f3a51845f0213577a3f7baf10d868e53995ed6691",
+    "packet": [
+      "55bceb918a532f04d7017371fe20c6689f6e2c11fcf989ec18df94d9a445f276",
+      "bb76275fb516d065e0aaa40df46d89113611b15ea80544024599643e4682e622",
+      "558a976914549172af5e227e71370be1a6e262b9698875851572e82e6570756f"
+    ],
+    "context": "STS-134 carried 6 people.",
+    "target": "STS-134 departed at 08:52.",
+    "record": {
+      "statement": "STS-134 departed at 08:56.",
+      "source": "https://en.wikipedia.org/wiki/List_of_Space_Shuttle_missions",
+      "as_of": "2026-12-20"
+    },
+    "astra": 99,
+    "astra_with_table": 99,
+    "nasa_time": "08:56",
+    "asset_id": "ksc_051611_sts134_launch"
+  },
+  {
+    "id": 18,
+    "mission": 123,
+    "altered": false,
+    "pronoun": true,
+    "video": "ca644b73c8e88b69df0c25ce087719a1f27db1fe4378d33d0a043f878173464d",
+    "page": "8221cf240a5f2b542f4e3560ffa074145ed8e0f590c267bc62649ccb4139595e",
+    "packet": [
+      "c4802aec6519914e3a3dd2123596186ba3a883cc505f4adbc8757aed717534ac",
+      "c95be671b8d65ddc078d86dc7fc46a75b646f82c7920b756c6bdb63775dd5b25",
+      "793d3656c1ce4a19fb85c04bf6e539fddd6bd8cc40574794beb964d9a5420fe6"
+    ],
+    "context": "STS-123 carried 7 people.",
+    "target": "It departed at 02:28.",
+    "record": {
+      "statement": "STS-123 departed at 02:28.",
+      "source": "https://en.wikipedia.org/wiki/List_of_Space_Shuttle_missions",
+      "as_of": "2026-12-20"
+    },
+    "astra": 3,
+    "astra_with_table": 1,
+    "nasa_time": "02:28",
+    "asset_id": "ksc_031108_sts123_launch"
+  },
+  {
+    "id": 19,
+    "mission": 133,
+    "altered": true,
+    "pronoun": true,
+    "video": "0029313e1b76f0667fd9fe9296676a13f0822082eaac8c487ccd91dd03bbf3b3",
+    "page": "c5d095922cc28effab334dce13715342349b16b4ec9a6055530e1572337844f9",
+    "packet": [
+      "815cdc60ae339aada2c0d5db1b43740fcc722cc53da50cc427f35b14931060f9",
+      "6ee60293db1751ba194a4532d8704bdb5c534038c062c572bb36e82714f41140",
+      "f1c89ec7630a1ab40f124068f61a270f9f016048fc5d1be095fd11938c4bfe67"
+    ],
+    "context": "STS-133 carried 6 people.",
+    "target": "It departed at 16:57.",
+    "record": {
+      "statement": "STS-133 departed at 16:53.",
+      "source": "https://en.wikipedia.org/wiki/List_of_Space_Shuttle_missions",
+      "as_of": "2026-12-20"
+    },
+    "astra": 99,
+    "astra_with_table": 99,
+    "nasa_time": "16:53",
+    "asset_id": "ksc_022411_sts133_launch"
+  }
+]
