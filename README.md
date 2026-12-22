@@ -2,21 +2,33 @@
 
 [![Offline tests](https://github.com/felipelobomotta-blip/lie-to-me/actions/workflows/tests.yml/badge.svg)](https://github.com/felipelobomotta-blip/lie-to-me/actions/workflows/tests.yml) · [MIT](LICENSE) · [How we tested it](docs/evaluation.md) · [Privacy](SECURITY.md)
 
-**[New · Use your ChatGPT plan](docs/plan.md)** · [160 interview claims](docs/dialogue.md) · [Watch the live demo](docs/demo.md)
+**[Live review with Codex, Claude Code or Antigravity](docs/live-review.md)** · [180 recordings](docs/recordings.md) · [Watch the live demo](docs/demo.md)
 
-**What happens when a voice keeps talking but the camera cuts away?** Lie To Me lets you hear the words, inspect the face measurements and check the transcript against the recording. Audio, video and meaning checks run locally. Optional search sends keywords to external sources. You can also review selected text with your ChatGPT plan.
+**What happens when a voice keeps talking but the camera cuts away?** Lie To Me lets you hear the words, inspect the face measurements and check the transcript against the recording. Audio, video and meaning checks run locally. Optional search sends keywords to external sources. Optional contextual review shares labeled text with a provider you choose.
 
-**[↓ Try the Archive Lab](https://github.com/felipelobomotta-blip/lie-to-me/releases/download/v0.23.0/Lie-To-Me-Archive.html)** · **[↓ Download the project](https://github.com/felipelobomotta-blip/lie-to-me/releases/download/v0.23.0/Lie-To-Me-0.23.0.zip)** · [Watch the 34-second demo with audio](https://github.com/felipelobomotta-blip/lie-to-me/releases/download/v0.23.0/lightman-live.mp4)
+**[↓ Try the Archive Lab](https://github.com/felipelobomotta-blip/lie-to-me/releases/download/v0.24.0/Lie-To-Me-Archive.html)** · **[↓ Download the project](https://github.com/felipelobomotta-blip/lie-to-me/releases/download/v0.24.0/Lie-To-Me-0.24.0.zip)** · [Watch the 34-second demo with audio](https://github.com/felipelobomotta-blip/lie-to-me/releases/download/v0.24.0/lightman-live.mp4)
 
 Open the downloaded HTML in Chrome or Edge. The three recordings, transcripts and measurements are inside the file. No Python, microphone, camera or account required.
 
-[![Archive Lab showing John F. Kennedy at Rice University, three listening points, an audio level plot, eye-line tilt, lip gap and a clickable transcript.](docs/archive.png)](https://github.com/felipelobomotta-blip/lie-to-me/releases/download/v0.23.0/Lie-To-Me-Archive.html)
+[![Archive Lab showing John F. Kennedy at Rice University, three listening points, an audio level plot, eye-line tilt, lip gap and a clickable transcript.](docs/archive.png)](https://github.com/felipelobomotta-blip/lie-to-me/releases/download/v0.24.0/Lie-To-Me-Archive.html)
 
-## Use your ChatGPT plan
+## Review the conversation while it happens
 
-Open **Check facts & earlier answers → Review with your ChatGPT plan** in the live app. Check your Codex CLI login, edit the text and select **Send to Codex**. The reply highlights an evidence gap and suggests a neutral follow-up. Only send authorized text. Usage counts toward your plan. Camera and microphone data stay local.
+In **Check facts & earlier answers**, select **Live review**. Label a question and the speaker's answers. Enable the reviewer, then assign a new answer to include the earlier context. The returned review identifies missing evidence and suggests a follow-up. Review starts off. Share only authorized speech.
 
-[Setup and privacy](docs/plan.md) · [Check the adapter](src/lightman/plan.py)
+| Client | How review works |
+|---|---|
+| Codex with ChatGPT | Automatically review newly assigned answers after opt-in. Up to six calls per capture. |
+| Claude Code | Open the official client on Windows. Ask it to read the shared excerpt and return its review over MCP. |
+| Antigravity | Connect the official CLI over MCP and request reviews from there. |
+
+[Connect a client](docs/live-review.md) · [One-time text review](docs/plan.md) · [Privacy](SECURITY.md)
+
+## A 53-hour archive and a timing problem
+
+We processed 180 complete NASA video files and checked one numeric quote per file. Blind readers heard targeted audio windows. **Astra and the two-pass assisted system both matched 155/180 captions.** Readers flagged 121 windows as ambiguous or missing the target speech. A separate timing diagnostic recovered the expected number in 98/107 local transcripts after correction, up from 11. Fresh Astra readers matched all 107 corrected items.
+
+[Read the comparison and limitations](docs/recordings.md) · [Replay the scores](validation/score_recordings.py)
 
 ## Does source search beat Astra?
 
@@ -42,9 +54,9 @@ On 1,328 real video transcripts from GroundLie360, the initial rules found no ma
 
 The personalized model slightly reduced probability error. The uncertainty interval includes zero. Removing the local voice channel changed no final decisions. Select **All flags removed** to inspect the result without eight pairs flagged for speaker, media or editorial issues.
 
-[![Interactive comparison with 48 speaker pairs showing matching decisions.](docs/benchmark.png)](https://github.com/felipelobomotta-blip/lie-to-me/releases/download/v0.23.0/Lie-To-Me-Benchmark.html)
+[![Interactive comparison with 48 speaker pairs showing matching decisions.](docs/benchmark.png)](https://github.com/felipelobomotta-blip/lie-to-me/releases/download/v0.24.0/Lie-To-Me-Benchmark.html)
 
-**[↓ Open the offline comparison](https://github.com/felipelobomotta-blip/lie-to-me/releases/download/v0.23.0/Lie-To-Me-Benchmark.html)** · [Methods and limitations](docs/personal.md) · [Aggregate results](reports/personal-v20.json) · [Earlier Qwen study](docs/benchmark-vlm.md)
+**[↓ Open the offline comparison](https://github.com/felipelobomotta-blip/lie-to-me/releases/download/v0.24.0/Lie-To-Me-Benchmark.html)** · [Methods and limitations](docs/personal.md) · [Aggregate results](reports/personal-v20.json) · [Earlier Qwen study](docs/benchmark-vlm.md)
 
 ### In a live session
 
@@ -93,7 +105,7 @@ Click a word to seek, listen at half speed or use the arrow keys on the timeline
 
 ## From the webcam to a reviewable timeline
 
-[![Six seconds of the interview replay with landmarks, pitch, review markers and automatic subtitles.](docs/live-preview.gif)](https://github.com/felipelobomotta-blip/lie-to-me/releases/download/v0.23.0/lightman-live.mp4)
+[![Six seconds of the interview replay with landmarks, pitch, review markers and automatic subtitles.](docs/live-preview.gif)](https://github.com/felipelobomotta-blip/lie-to-me/releases/download/v0.24.0/lightman-live.mp4)
 
 The video above visualizes a real run on a public Brazilian interview played at **1×**. The lower transcript appears as the model returned it, including the delay. [Recording method](docs/demo.md)
 

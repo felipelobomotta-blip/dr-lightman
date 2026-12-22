@@ -13,6 +13,7 @@ from threading import BoundedSemaphore
 ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT / "src"))
 from lightman.evidence import verify
+from lightman.companion import bridge
 from lightman import dialogue, plan, semantic, sources
 from lightman.interview_context import text_report
 from lightman.stream_hub import discard_rejected_body, handle, hub
@@ -102,6 +103,8 @@ class Handler(BaseHTTPRequestHandler):
         path = urlsplit(self.path).path
         if not self.local():
             return self._send_html("Local access only", 403)
+        if path.startswith("/mcp/"):
+            return self._send_json({}, 405)
         if path in ASSETS:
             return self.respond((ROOT / path[1:]).read_bytes(), ASSETS[path], 200)
         if path not in PAGES:
@@ -111,7 +114,9 @@ class Handler(BaseHTTPRequestHandler):
     def do_POST(self):
         if self.path == "/api/realtime":
             return handle(self)
-        if self.path not in (
+        mcp = re.fullmatch(r"/mcp/([a-f0-9]{48})", self.path)
+        if not mcp and self.path not in (
+            "/api/studio/companion",
             "/api/studio/compare",
             "/api/studio/research",
             "/api/studio/plan",
@@ -119,7 +124,10 @@ class Handler(BaseHTTPRequestHandler):
             return self._send_json({}, 404)
         if (
             not self.local()
-            or self.headers.get("Origin") != "http://" + self.headers["Host"]
+            or (
+                not (mcp and "Origin" not in self.headers)
+                and self.headers.get("Origin") != "http://" + self.headers["Host"]
+            )
             or self.headers.get_content_type() != "application/json"
         ):
             discard_rejected_body(self, 131072)
@@ -131,6 +139,13 @@ class Handler(BaseHTTPRequestHandler):
             body = json.loads(self.rfile.read(size))
             if not isinstance(body, dict):
                 raise ValueError
+            if mcp:
+                reply, status = bridge.exchange(mcp.group(1), body)
+                if status == 202:
+                    return self.respond(b"", "application/json", 202)
+                return self._send_json(reply, status)
+            if self.path == "/api/studio/companion":
+                return self._send_json(*bridge.control(body, self.server.server_port))
             if self.path == "/api/studio/plan":
                 return self._send_json(*plan.handle(body))
             if self.path == "/api/studio/research":

@@ -42,3 +42,5 @@ lightman-review*.json
 !/reports/decode-v22.json
 !/reports/decode-review-v22.json
 !/reports/*-v23.json
+!/reports/recordings-v24.json
+!/reports/timing-v24.json

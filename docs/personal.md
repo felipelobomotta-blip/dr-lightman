@@ -2,7 +2,7 @@
 
 **No improvement in decisions.** Personalized fusion and GPT-6.3 Astra selected exactly the same clip for all 48 unseen speakers. Both were correct on 42 pairs. Removing the local voice channel also left every fused choice unchanged.
 
-[Download the offline comparison](https://github.com/felipelobomotta-blip/lie-to-me/releases/download/v0.23.0/Lie-To-Me-Benchmark.html) · [Locked protocol](personal-protocol.md) · [Aggregate scores](../reports/personal-v20.json)
+[Download the offline comparison](https://github.com/felipelobomotta-blip/lie-to-me/releases/download/v0.24.0/Lie-To-Me-Benchmark.html) · [Locked protocol](personal-protocol.md) · [Aggregate scores](../reports/personal-v20.json)
 
 ## What the app measures
 

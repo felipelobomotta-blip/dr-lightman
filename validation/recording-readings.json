@@ -1,0 +1,4171 @@
+[
+ {
+  "id": 1,
+  "day": "2019-10-08",
+  "asset": "iss061m262811941_Nick_Hague_Post_Flight_Interview_2019_1008",
+  "sha256": "708ac8c70a4d3d94b164f140e05c895e5c6dcb1d77cccff33c8a5b5864d3a0d4",
+  "seconds": 615.333,
+  "time": 474.34,
+  "end": 476.609,
+  "options": [
+   1960,
+   1961
+  ],
+  "key": "B",
+  "local": null,
+  "astra": "B",
+  "flag": true,
+  "alignment": {
+   "delta": 14.86,
+   "previous": null,
+   "retimed": "B",
+   "second_reader": "B",
+   "flag": false
+  },
+  "frames": 9230,
+  "end_us": 615285170
+ },
+ {
+  "id": 2,
+  "day": "2019-10-04",
+  "asset": "iss061m2627771232_Live_Interviews_Jeanette_Epps_191004",
+  "sha256": "31687e6e92252304aa01ccb5f3704b7c6b8b897ecb4612ad937dd8adff3ebe28",
+  "seconds": 1165.667,
+  "time": 173.973,
+  "end": 176.643,
+  "options": [
+   2024,
+   2026
+  ],
+  "key": "A",
+  "local": "A",
+  "astra": "A",
+  "flag": false,
+  "frames": 17485,
+  "end_us": 1165598095
+ },
+ {
+  "id": 3,
+  "day": "2020-10-02",
+  "asset": "jsc2020m000250_Crew-1_Interview_Reel_Soichi_Noguchi_MP4_1080",
+  "sha256": "3006b58d3bdeacb00e6b540d708e89364731b1a17accab35b70d86fd0c099a05",
+  "seconds": 1444.533,
+  "time": 1316.114,
+  "end": 1319.551,
+  "options": [
+   2005,
+   2006
+  ],
+  "key": "A",
+  "local": "A",
+  "astra": "A",
+  "flag": false,
+  "frames": 21668,
+  "end_us": 1444423311
+ },
+ {
+  "id": 4,
+  "day": "2020-10-02",
+  "asset": "jsc2020m000249_Crew-1_Interview_Reel_Shannon_Walker_MP4_1080",
+  "sha256": "99498ace919372c89be55c19292101a04300bb936d2e340e1922c6338c12a634",
+  "seconds": 901.733,
+  "time": 754.22,
+  "end": 756.489,
+  "options": [
+   78,
+   80
+  ],
+  "key": "B",
+  "local": "B",
+  "astra": "B",
+  "flag": false,
+  "frames": 13526,
+  "end_us": 901633651
+ },
+ {
+  "id": 5,
+  "day": "2020-10-19",
+  "asset": "GSFC_20201019_M13740_OliviaBillett",
+  "sha256": "a7ac2c5677f3698e1993c810f9e76f0480aa58399d971116a7cca57447ba0fd2",
+  "seconds": 399.733,
+  "time": 305.12,
+  "end": 310.88,
+  "options": [
+   25,
+   23
+  ],
+  "key": "A",
+  "local": "A",
+  "astra": "A",
+  "flag": false,
+  "frames": 5996,
+  "end_us": 399618231
+ },
+ {
+  "id": 6,
+  "day": "2020-10-19",
+  "asset": "GSFC_20201019_M13740_SandyFreund",
+  "sha256": "3d114b087cccc86afe8be445600c3543d13813fb0b839f1b23e439e79f6e1bc1",
+  "seconds": 364.0,
+  "time": 284.64,
+  "end": 289.52,
+  "options": [
+   2,
+   4
+  ],
+  "key": "A",
+  "local": null,
+  "astra": "A",
+  "flag": false,
+  "frames": 5460,
+  "end_us": 363952381
+ },
+ {
+  "id": 7,
+  "day": "2019-11-25",
+  "asset": "iss061m123291605_Exp_61_Interview_with_Neil_deGrasse_Tyson's_StarTalk_Radio",
+  "sha256": "a1f908a0323daf6ca341f3f3b2a693fa6d0479d8877113cfb61f5d246a106cee",
+  "seconds": 1285.2,
+  "time": 1255.554,
+  "end": 1257.322,
+  "options": [
+   20,
+   22
+  ],
+  "key": "A",
+  "local": "A",
+  "astra": "A",
+  "flag": false,
+  "frames": 19278,
+  "end_us": 1285134422
+ },
+ {
+  "id": 8,
+  "day": "2012-10-25",
+  "asset": "GSFC_20121025_Saturn_m11038_Hesman",
+  "sha256": "ed140b702f3632e65e967438ab5e790a1ed9ca18e9c625042edafff458afa7cc",
+  "seconds": 112.267,
+  "time": 29.38,
+  "end": 35.14,
+  "options": [
+   2009,
+   2010
+  ],
+  "key": "B",
+  "local": "B",
+  "astra": "B",
+  "flag": false,
+  "frames": 1684,
+  "end_us": 112248073
+ },
+ {
+  "id": 9,
+  "day": "2019-11-27",
+  "asset": "2019_1127_Brooke_Armey_Medical_Center_Interview_With_Andrew_Morgan_1276109",
+  "sha256": "9dcef4e55699665145998efd9a408cd1a1de6bc9c952dac67008184d3d2c10b4",
+  "seconds": 1332.333,
+  "time": 1315.113,
+  "end": 1317.649,
+  "options": [
+   20,
+   21
+  ],
+  "key": "A",
+  "local": "A",
+  "astra": "A",
+  "flag": false,
+  "frames": 19985,
+  "end_us": 1332317370
+ },
+ {
+  "id": 10,
+  "day": "2019-03-18",
+  "asset": "iss059m260770000_3-18-19_Interviews_with_AnneMcClain_Q13Fox_AmeriForceMedia_1179347",
+  "sha256": "29c811d195b6833bc16e0103611503c290e61013bb28905f2fc93595b488fb25",
+  "seconds": 1111.733,
+  "time": 637.236,
+  "end": 639.372,
+  "options": [
+   100,
+   98
+  ],
+  "key": "A",
+  "local": null,
+  "astra": "A",
+  "flag": true,
+  "alignment": {
+   "delta": 129.13,
+   "previous": null,
+   "retimed": "A",
+   "second_reader": "A",
+   "flag": false
+  },
+  "frames": 16676,
+  "end_us": 1111727800
+ },
+ {
+  "id": 11,
+  "day": "2021-08-24",
+  "asset": "jsc2021m000194-Crew-3_Interview_Reel_Raja_Chari",
+  "sha256": "709933732fada8660bbe81ee5f0746c9d702bf18c1c49902688fd86cc5ab25a5",
+  "seconds": 2622.267,
+  "time": 2296.327,
+  "end": 2298.295,
+  "options": [
+   24,
+   26
+  ],
+  "key": "A",
+  "local": "A",
+  "astra": "A",
+  "flag": false,
+  "frames": 39334,
+  "end_us": 2622232290
+ },
+ {
+  "id": 12,
+  "day": "2021-08-25",
+  "asset": "jsc2021m000193-Crew-3_Interview_Reel_Kayla_Barron",
+  "sha256": "8a8a7b695933cc96da09f8b791ae2fecea30c17c361f9325e0cd1b23763ee189",
+  "seconds": 2088.067,
+  "time": 1280.345,
+  "end": 1281.546,
+  "options": [
+   20,
+   22
+  ],
+  "key": "A",
+  "local": "A",
+  "astra": "A",
+  "flag": false,
+  "frames": 31321,
+  "end_us": 2088066667
+ },
+ {
+  "id": 13,
+  "day": "2021-08-24",
+  "asset": "jsc2021m000181-Crew-3_Interview_Reel_Thomas_Marshburn",
+  "sha256": "fb8d2d7389d4f1649cba2485952940ce35359c4f85e0b5980e122aea3e8f970d",
+  "seconds": 2127.267,
+  "time": 69.969,
+  "end": 72.605,
+  "options": [
+   13,
+   12
+  ],
+  "key": "A",
+  "local": "A",
+  "astra": "A",
+  "flag": false,
+  "frames": 31909,
+  "end_us": 2127266667
+ },
+ {
+  "id": 14,
+  "day": "2021-08-24",
+  "asset": "jsc2021m000180-Crew-3_Interview_Reel_Matthias_Maurer",
+  "sha256": "3f503f3767f9ccdb8cdd17ed6f989b75cab5f62105300b0ffbebc2a0745aa4a7",
+  "seconds": 1205.667,
+  "time": 804.67,
+  "end": 806.839,
+  "options": [
+   40,
+   38
+  ],
+  "key": "A",
+  "local": "A",
+  "astra": "A",
+  "flag": false,
+  "frames": 18085,
+  "end_us": 1205629297
+ },
+ {
+  "id": 15,
+  "day": "2020-04-30",
+  "asset": "jsc2020m000128_Bob_Behnken_discusses_his_background_as_a_flight_test_engineer_and_experience_on_shuttle",
+  "sha256": "f0dbd35d721b10dbcb301931ea49530423ae02635c5ae5d77df5f46d00ccbb20",
+  "seconds": 451.0,
+  "time": 18.351,
+  "end": 19.986,
+  "options": [
+   2001,
+   2000
+  ],
+  "key": "B",
+  "local": "B",
+  "astra": "B",
+  "flag": false,
+  "frames": 6765,
+  "end_us": 450887891
+ },
+ {
+  "id": 16,
+  "day": "2020-04-30",
+  "asset": "jsc2020m000135_Doug_Hurley_discusses_his_background_as_a_test_pilot_and_experience_on_shuttle",
+  "sha256": "c1f88a4853b5fcaff32c135e3aa13bc681d560f064b82fd62d7b5f0be170b8a9",
+  "seconds": 576.0,
+  "time": 304.103,
+  "end": 306.572,
+  "options": [
+   9,
+   8
+  ],
+  "key": "A",
+  "local": "A",
+  "astra": "A",
+  "flag": false,
+  "frames": 8640,
+  "end_us": 575997007
+ },
+ {
+  "id": 17,
+  "day": "2020-04-30",
+  "asset": "jsc2020m000132_Bob_Behnken_discusses_training_and_development_in_SpaceX_Crew_Dragon",
+  "sha256": "2373c74dbe5c28de719765b51460d6ffdf2be2f6537ea8c3ae963f06383b394c",
+  "seconds": 542.133,
+  "time": 430.062,
+  "end": 431.697,
+  "options": [
+   2013,
+   2015
+  ],
+  "key": "B",
+  "local": "B",
+  "astra": "B",
+  "flag": false,
+  "frames": 8132,
+  "end_us": 542095873
+ },
+ {
+  "id": 18,
+  "day": "2020-04-30",
+  "asset": "jsc2020m000131_Bob_Behnken_discusses_the_SpaceX_Demo-2_mission",
+  "sha256": "a0a7b2bee44e3769db11d11228fa8bbb3a1e6623ff25c1d6ee67305d63c9a389",
+  "seconds": 302.467,
+  "time": 15.615,
+  "end": 17.083,
+  "options": [
+   2,
+   4
+  ],
+  "key": "A",
+  "local": "A",
+  "astra": "A",
+  "flag": false,
+  "alignment": {
+   "delta": -5.69,
+   "previous": "A",
+   "retimed": "A",
+   "second_reader": "A",
+   "flag": false
+  },
+  "frames": 4537,
+  "end_us": 302373061
+ },
+ {
+  "id": 19,
+  "day": "2020-04-30",
+  "asset": "jsc2020m000139_Doug_Hurley_discusses_training_for_SpaceX_Demo-2_mission",
+  "sha256": "2c518c5317181d086ea6bee708abcd33d332fa21b41b51730c4da9e265856112",
+  "seconds": 402.933,
+  "time": 141.441,
+  "end": 143.243,
+  "options": [
+   136,
+   135
+  ],
+  "key": "B",
+  "local": "B",
+  "astra": "B",
+  "flag": false,
+  "frames": 6044,
+  "end_us": 402869025
+ },
+ {
+  "id": 20,
+  "day": "2020-04-30",
+  "asset": "jsc2020m000138_Doug_Hurley_discusses_the_SpaceX_Demo-2_mission",
+  "sha256": "1081e57119a1c21921a9e2503d39425c42870cafd3cc1a9efa686fe6100f224b",
+  "seconds": 424.267,
+  "time": 242.842,
+  "end": 245.612,
+  "options": [
+   17,
+   15
+  ],
+  "key": "B",
+  "local": "B",
+  "astra": "B",
+  "flag": false,
+  "frames": 6364,
+  "end_us": 424231383
+ },
+ {
+  "id": 21,
+  "day": "2020-04-30",
+  "asset": "jsc2020m000136_Doug_Hurley_discusses_launch_day_for_SpaceX_Demo-2_mission",
+  "sha256": "01450ec7e845abd9374786da6dafcdffece885ebd605ccf364ff59063c910445",
+  "seconds": 264.933,
+  "time": 210.109,
+  "end": 212.345,
+  "options": [
+   4,
+   3
+  ],
+  "key": "A",
+  "local": null,
+  "astra": "A",
+  "flag": false,
+  "frames": 3974,
+  "end_us": 264849615
+ },
+ {
+  "id": 22,
+  "day": "2020-04-30",
+  "asset": "jsc2020m000130_Bob_Behnken_discusses_the_relationship_between_NASA_and_SpaceX",
+  "sha256": "2daacee5e11332fda8be4de3194d444a4a683740dd075cd64495951519d9a3fc",
+  "seconds": 228.333,
+  "time": 173.039,
+  "end": 174.841,
+  "options": [
+   99,
+   100
+  ],
+  "key": "B",
+  "local": "B",
+  "astra": "B",
+  "flag": false,
+  "frames": 3425,
+  "end_us": 228254966
+ },
+ {
+  "id": 23,
+  "day": "2009-03-06",
+  "asset": "ksc_030609_kep_int1",
+  "sha256": "dae01d9dba981ed28687eb9f053cf966b85df74299cee316e203941d55b0d418",
+  "seconds": 300.733,
+  "time": 178.0,
+  "end": 184.0,
+  "options": [
+   3,
+   1
+  ],
+  "key": "B",
+  "local": "B",
+  "astra": "B",
+  "flag": false,
+  "frames": 4511,
+  "end_us": 300701224
+ },
+ {
+  "id": 24,
+  "day": "2019-08-08",
+  "asset": "iss060m262201020_2019_08_08_Shane_Kimbrough_Interviews",
+  "sha256": "847734c094616ab90fde535d6c03b2f72835f911aa40846fe7d3189c3e198237",
+  "seconds": 1603.133,
+  "time": 168.459,
+  "end": 171.504,
+  "options": [
+   13,
+   11
+  ],
+  "key": "B",
+  "local": null,
+  "astra": "A",
+  "flag": true,
+  "frames": 24047,
+  "end_us": 1603062041
+ },
+ {
+  "id": 25,
+  "day": "2018-10-01",
+  "asset": "GRC-2018-CM-0183-19_Amy_Jankovsky",
+  "sha256": "d0c6ece27441e6945d432beca5742453817fe4f312c80ec1df715d7e750727a3",
+  "seconds": 60.133,
+  "time": 23.266,
+  "end": 27.046,
+  "options": [
+   31,
+   30
+  ],
+  "key": "B",
+  "local": "B",
+  "astra": "B",
+  "flag": false,
+  "frames": 902,
+  "end_us": 60049615
+ },
+ {
+  "id": 26,
+  "day": "2018-10-01",
+  "asset": "GRC-2018-CM-0183-15_Lauren_Clayman",
+  "sha256": "b814558c75788fb89a68cdf73d12e715e67ab784d4d3522d8cf6073740c0b3c5",
+  "seconds": 61.067,
+  "time": 16.006,
+  "end": 18.676,
+  "options": [
+   13,
+   15
+  ],
+  "key": "B",
+  "local": "B",
+  "astra": "B",
+  "flag": false,
+  "frames": 916,
+  "end_us": 60978413
+ },
+ {
+  "id": 27,
+  "day": "2009-02-24",
+  "asset": "van_022409_oco_intvw1",
+  "sha256": "db8ecb31073f3d15bc934fa9223ae4afb535d2052c1d09c78fd151892f1be393",
+  "seconds": 452.933,
+  "time": 215.0,
+  "end": 220.0,
+  "options": [
+   30,
+   32
+  ],
+  "key": "A",
+  "local": "A",
+  "astra": "A",
+  "flag": false,
+  "frames": 6794,
+  "end_us": 452931247
+ },
+ {
+  "id": 28,
+  "day": "2009-06-18",
+  "asset": "ksc_061809_lrolcross_dovale",
+  "sha256": "abc22ac1fac8c624e813b9182a9daa31f9abe2cf96c80098e505e9465c879128",
+  "seconds": 285.6,
+  "time": 276.0,
+  "end": 279.0,
+  "options": [
+   56,
+   54
+  ],
+  "key": "B",
+  "local": "B",
+  "astra": "B",
+  "flag": false,
+  "alignment": {
+   "delta": 5.1,
+   "previous": "B",
+   "retimed": "B",
+   "second_reader": "B",
+   "flag": false
+  },
+  "frames": 4284,
+  "end_us": 285561814
+ },
+ {
+  "id": 29,
+  "day": "2019-09-12",
+  "asset": "iss060m262551229_Expedition_60_Live_Interviews_Doug_Wheelock_2019_0912",
+  "sha256": "2d8924cbdbb06128713e1a952d68a70a596897b52b2ab7ab8e50fcfa68c7a12d",
+  "seconds": 1401.6,
+  "time": 383.182,
+  "end": 385.985,
+  "options": [
+   123,
+   124
+  ],
+  "key": "B",
+  "local": null,
+  "astra": "A",
+  "flag": true,
+  "alignment": {
+   "delta": 9.28,
+   "previous": null,
+   "retimed": "B",
+   "second_reader": "B",
+   "flag": false
+  },
+  "frames": 21024,
+  "end_us": 1401512834
+ },
+ {
+  "id": 30,
+  "day": "2005-05-20",
+  "asset": "van_052005_noaa_migno2",
+  "sha256": "09f6a25cea8b73ea6e400dd184b403bf5d2e919385121544a56124ea4e217b4a",
+  "seconds": 468.369,
+  "time": 275.0,
+  "end": 281.0,
+  "options": [
+   202,
+   200
+  ],
+  "key": "B",
+  "local": "B",
+  "astra": "B",
+  "flag": false,
+  "frames": 7025,
+  "end_us": 468333333
+ },
+ {
+  "id": 31,
+  "day": "2005-05-20",
+  "asset": "van_052005_noaa_halter2",
+  "sha256": "3d070b79e10fb4bd4fd142fba3c300c592fd956c05efdc793be20e342e75fb42",
+  "seconds": 388.702,
+  "time": 29.0,
+  "end": 35.0,
+  "options": [
+   65,
+   64
+  ],
+  "key": "A",
+  "local": "A",
+  "astra": "A",
+  "flag": false,
+  "frames": 5826,
+  "end_us": 388400000
+ },
+ {
+  "id": 32,
+  "day": "2021-05-05",
+  "asset": "iss065m261251454_Expedition_65_InFlight_AP_ABCNews_210505",
+  "sha256": "17c45e62fb392fe8b8d50ecc837727e6cc75a746a864039a0f488e23613f0088",
+  "seconds": 1193.0,
+  "time": 466.666,
+  "end": 469.168,
+  "options": [
+   4,
+   3
+  ],
+  "key": "A",
+  "local": null,
+  "astra": "A",
+  "flag": true,
+  "alignment": {
+   "delta": 44.75,
+   "previous": null,
+   "retimed": "A",
+   "second_reader": "A",
+   "flag": false
+  },
+  "frames": 17895,
+  "end_us": 1192904762
+ },
+ {
+  "id": 33,
+  "day": "2020-07-28",
+  "asset": "iss063m262101429_Expedition_63_In-flight_Live_with_Kelly_and_Ryan_Discovery_Channel_200728",
+  "sha256": "0e0a48d3406c16242a66bccc8b1808efa3e27e259e7645d23f9f46b413995516",
+  "seconds": 1314.067,
+  "time": 446.579,
+  "end": 448.848,
+  "options": [
+   3,
+   1
+  ],
+  "key": "B",
+  "local": null,
+  "astra": "B",
+  "flag": true,
+  "alignment": {
+   "delta": 52.89,
+   "previous": null,
+   "retimed": null,
+   "second_reader": "B",
+   "flag": true
+  },
+  "frames": 19711,
+  "end_us": 1314020045
+ },
+ {
+  "id": 34,
+  "day": "2019-08-28",
+  "asset": "iss060m262401728_Expedition_60_In_Flight_Interviews_Nick_Hague_Kansas_2019_0828",
+  "sha256": "0ff359cd20bae767deaf5a84472cfa8eb64ff5ecae7923a804ee3b0b0b410193",
+  "seconds": 1645.0,
+  "time": 241.007,
+  "end": 242.141,
+  "options": [
+   249,
+   250
+  ],
+  "key": "B",
+  "local": null,
+  "astra": "B",
+  "flag": true,
+  "frames": 24675,
+  "end_us": 1644950839
+ },
+ {
+  "id": 35,
+  "day": "2009-02-06",
+  "asset": "van_020609_noaa_intv",
+  "sha256": "89af79f775d13a8c163b3fc5c26c30d97fc7f3ba2a85b4fb6f5a3013825d99e9",
+  "seconds": 238.133,
+  "time": 228.0,
+  "end": 232.0,
+  "options": [
+   10,
+   12
+  ],
+  "key": "B",
+  "local": "B",
+  "astra": "B",
+  "flag": false,
+  "frames": 3572,
+  "end_us": 238100227
+ },
+ {
+  "id": 36,
+  "day": "2006-09-08",
+  "asset": "ksc_090806_sts115_ashley",
+  "sha256": "0e67b0a78cf9deca63fcd2dff5164ae0405f34767b23ab0e7c59a4373343685d",
+  "seconds": 489.867,
+  "time": 161.0,
+  "end": 166.0,
+  "options": [
+   2003,
+   2005
+  ],
+  "key": "B",
+  "local": "B",
+  "astra": "B",
+  "flag": false,
+  "alignment": {
+   "delta": 6.17,
+   "previous": "B",
+   "retimed": "B",
+   "second_reader": "B",
+   "flag": false
+  },
+  "frames": 7348,
+  "end_us": 489804535
+ },
+ {
+  "id": 37,
+  "day": "2007-08-04",
+  "asset": "ksc_080407_phx_wrap",
+  "sha256": "b8f61a270dad886ceecadcb44a4a276838c0a7ea408748319ce816897a7944d2",
+  "seconds": 171.667,
+  "time": 68.0,
+  "end": 74.0,
+  "options": [
+   20,
+   18
+  ],
+  "key": "A",
+  "local": "A",
+  "astra": "A",
+  "flag": false,
+  "frames": 2575,
+  "end_us": 171598277
+ },
+ {
+  "id": 38,
+  "day": "2023-08-26",
+  "asset": "jsc2023m000156_NASAs_SpaceX_Crew-7_Jasmin_Moghbeli_Interview_Resource_Reel_230824-MP4-4K",
+  "sha256": "933a0337081afb030db8dd648f7c0ae87202eeda3245703a75abe33cbbf1c3ed",
+  "seconds": 1662.8,
+  "time": 608.941,
+  "end": 611.31,
+  "options": [
+   7,
+   8
+  ],
+  "key": "A",
+  "local": "A",
+  "astra": "A",
+  "flag": false,
+  "frames": 24942,
+  "end_us": 1662690884
+ },
+ {
+  "id": 39,
+  "day": "2007-08-04",
+  "asset": "ksc_080407_phx_sedivy0",
+  "sha256": "559b26bd0bfbf86784073720fbbf96981a3bdf268cead4c3c6d939653e12d2e8",
+  "seconds": 495.133,
+  "time": 26.0,
+  "end": 28.0,
+  "options": [
+   11,
+   10
+  ],
+  "key": "B",
+  "local": "B",
+  "astra": "B",
+  "flag": false,
+  "alignment": {
+   "delta": 5.0,
+   "previous": "B",
+   "retimed": "B",
+   "second_reader": "B",
+   "flag": false
+  },
+  "frames": 7427,
+  "end_us": 495005805
+ },
+ {
+  "id": 40,
+  "day": "2021-08-11",
+  "asset": "iss065m262231854_Expedition_65_Inflight_with_Insider_Magazine_210811",
+  "sha256": "cc1d4b05a976ff6390e0b7810ddaa97e8d0a6a8457c6432c44985026f089c152",
+  "seconds": 1282.4,
+  "time": 265.298,
+  "end": 267.567,
+  "options": [
+   2040,
+   2039
+  ],
+  "key": "A",
+  "local": null,
+  "astra": "A",
+  "flag": true,
+  "alignment": {
+   "delta": 81.32,
+   "previous": null,
+   "retimed": "A",
+   "second_reader": "A",
+   "flag": false
+  },
+  "frames": 19236,
+  "end_us": 1282348027
+ },
+ {
+  "id": 41,
+  "day": "2021-07-22",
+  "asset": "iss065m262031604_Expedition_65_France_24_210722",
+  "sha256": "5e80495feca461e4859b4b53843abb16b4268b378d2ddfcc38a045e09d286c80",
+  "seconds": 1240.933,
+  "time": 659.959,
+  "end": 662.862,
+  "options": [
+   399,
+   400
+  ],
+  "key": "B",
+  "local": null,
+  "astra": "B",
+  "flag": true,
+  "frames": 18614,
+  "end_us": 1240923628
+ },
+ {
+  "id": 42,
+  "day": "2019-09-09",
+  "asset": "iss060m262521433_Expedition_60_PAO_Morgantown_Andrew_Morgan_2019_0909",
+  "sha256": "ce7291b7296b077bf54a24ab8181edbab42b1e094a4cbf2616ecda48d82b511e",
+  "seconds": 1234.133,
+  "time": 575.341,
+  "end": 576.676,
+  "options": [
+   7,
+   9
+  ],
+  "key": "B",
+  "local": null,
+  "astra": "B",
+  "flag": true,
+  "alignment": {
+   "delta": 56.63,
+   "previous": null,
+   "retimed": "B",
+   "second_reader": "B",
+   "flag": false
+  },
+  "frames": 18512,
+  "end_us": 1234050522
+ },
+ {
+  "id": 43,
+  "day": "2006-03-15",
+  "asset": "van_031506_st5_skrobot",
+  "sha256": "add96b5038a0d0cb3fb2f3b7abb9fccb8aa02ffdb980c72c00242ca69c2143bf",
+  "seconds": 478.267,
+  "time": 99.0,
+  "end": 105.0,
+  "options": [
+   90,
+   89
+  ],
+  "key": "A",
+  "local": "A",
+  "astra": "A",
+  "flag": false,
+  "frames": 7174,
+  "end_us": 478194558
+ },
+ {
+  "id": 44,
+  "day": "2006-10-25",
+  "asset": "ksc_102506_stereo_adams",
+  "sha256": "0b300c8b05b8e1c47d88be4ee16a728a68bdbf12ca6236d9f4866a4f660f47b6",
+  "seconds": 363.867,
+  "time": 96.0,
+  "end": 101.0,
+  "options": [
+   28,
+   30
+  ],
+  "key": "B",
+  "local": "B",
+  "astra": "B",
+  "flag": false,
+  "alignment": {
+   "delta": 5.49,
+   "previous": "B",
+   "retimed": "B",
+   "second_reader": "B",
+   "flag": false
+  },
+  "frames": 5458,
+  "end_us": 363859501
+ },
+ {
+  "id": 45,
+  "day": "2021-09-10",
+  "asset": "iss065m262531409_Expedition_65_Houston_Chronicle_and_Reuters_210910.",
+  "sha256": "5da11cc1ae127fbbc6bbc2039bfa118e2192e9e6e32bd7d08908673c11b86957",
+  "seconds": 1215.733,
+  "time": 894.126,
+  "end": 897.396,
+  "options": [
+   92,
+   90
+  ],
+  "key": "B",
+  "local": null,
+  "astra": "B",
+  "flag": true,
+  "alignment": {
+   "delta": 31.49,
+   "previous": null,
+   "retimed": "B",
+   "second_reader": "B",
+   "flag": false
+  },
+  "frames": 18236,
+  "end_us": 1215660317
+ },
+ {
+  "id": 46,
+  "day": "2021-08-18",
+  "asset": "iss065m262301714_Expedition_65_Mens_Health_Magazine_210818_",
+  "sha256": "a4ed80c4bf8e5c0301630b143807246eddc2a5265220e59ce626df61cad0ddda",
+  "seconds": 1248.0,
+  "time": 1087.719,
+  "end": 1090.889,
+  "options": [
+   23,
+   24
+  ],
+  "key": "A",
+  "local": null,
+  "astra": "B",
+  "flag": true,
+  "alignment": {
+   "delta": 34.29,
+   "previous": null,
+   "retimed": "A",
+   "second_reader": "A",
+   "flag": false
+  },
+  "frames": 18720,
+  "end_us": 1247889615
+ },
+ {
+  "id": 47,
+  "day": "2022-05-17",
+  "asset": "iss067m261371559_Expedition_67_Inflight_KTTV-TV_220517",
+  "sha256": "d81831c8cdcc12cb2eacdd80ddda23dc2632cf8ec216cdd427ff613e7f70123d",
+  "seconds": 889.467,
+  "time": 72.038,
+  "end": 74.874,
+  "options": [
+   10,
+   11
+  ],
+  "key": "A",
+  "local": "A",
+  "astra": "A",
+  "flag": false,
+  "frames": 13342,
+  "end_us": 889373515
+ },
+ {
+  "id": 48,
+  "day": "2021-08-11",
+  "asset": "iss065m262231359_Expedition_65_Cool_Science_Radio_Podcast_210811",
+  "sha256": "c5dd531ba5e513bef99def60db39c4ddcb7d6b34465d2f20f87491009d44e5ed",
+  "seconds": 1290.533,
+  "time": 1058.924,
+  "end": 1061.026,
+  "options": [
+   100,
+   101
+  ],
+  "key": "A",
+  "local": null,
+  "astra": "A",
+  "flag": true,
+  "alignment": {
+   "delta": 63.42,
+   "previous": null,
+   "retimed": "A",
+   "second_reader": "A",
+   "flag": false
+  },
+  "frames": 19358,
+  "end_us": 1290521451
+ },
+ {
+  "id": 49,
+  "day": "2019-07-15",
+  "asset": "iss060m261971013_Expedition_60_Apollo11_Network_Interviews_2019_0716",
+  "sha256": "412d425205d2d55ef7f0e4b642a2fd9691d6d4ef8c760a8eb2615997ba5f3085",
+  "seconds": 2100.067,
+  "time": 519.685,
+  "end": 522.521,
+  "options": [
+   10,
+   11
+  ],
+  "key": "B",
+  "local": null,
+  "astra": "B",
+  "flag": true,
+  "alignment": {
+   "delta": 121.51,
+   "previous": null,
+   "retimed": "B",
+   "second_reader": "B",
+   "flag": false
+  },
+  "frames": 31501,
+  "end_us": 2100061950
+ },
+ {
+  "id": 50,
+  "day": "2020-04-15",
+  "asset": "iss062m261061639_EXP_62_InFlight_Meir_Colbert_NPR_200415",
+  "sha256": "eff2260acc2c0588dca80b0bb68d463693788df306a6cd3035755089e6bda155",
+  "seconds": 1257.0,
+  "time": 430.997,
+  "end": 433.566,
+  "options": [
+   250,
+   248
+  ],
+  "key": "A",
+  "local": null,
+  "astra": "A",
+  "flag": true,
+  "alignment": {
+   "delta": 29.99,
+   "previous": null,
+   "retimed": "A",
+   "second_reader": "A",
+   "flag": false
+  },
+  "frames": 18855,
+  "end_us": 1256991837
+ },
+ {
+  "id": 51,
+  "day": "2020-10-19",
+  "asset": "GSFC_20201019_M13740_BeauBierhaus",
+  "sha256": "acd78195d619a55801f2cb395b37b11a0b9e980a114c90361f66668102b7e0cb",
+  "seconds": 554.6,
+  "time": 350.08,
+  "end": 355.68,
+  "options": [
+   10,
+   8
+  ],
+  "key": "A",
+  "local": "A",
+  "astra": "A",
+  "flag": false,
+  "frames": 8319,
+  "end_us": 554541769
+ },
+ {
+  "id": 52,
+  "day": "2006-04-25",
+  "asset": "van_042506_cc_volz",
+  "sha256": "06d8d132874d6a7531b470dd5a36c66f78bf79c703fa422f8da37efeb2246f7d",
+  "seconds": 222.267,
+  "time": 191.0,
+  "end": 197.0,
+  "options": [
+   59,
+   61
+  ],
+  "key": "B",
+  "local": "B",
+  "astra": "B",
+  "flag": false,
+  "frames": 3334,
+  "end_us": 222217778
+ },
+ {
+  "id": 53,
+  "day": "2022-01-26",
+  "asset": "jsc2022m000060_Expedition_66_ESA_InFlight_Saarland_University_220126",
+  "sha256": "91c806bc84018b6833d7491882b2e7a2b97a06b253782a1447fb958ebed49439",
+  "seconds": 1540.133,
+  "time": 147.747,
+  "end": 150.683,
+  "options": [
+   91,
+   90
+  ],
+  "key": "B",
+  "local": null,
+  "astra": "B",
+  "flag": true,
+  "alignment": {
+   "delta": 43.97,
+   "previous": null,
+   "retimed": "B",
+   "second_reader": "B",
+   "flag": false
+  },
+  "frames": 23102,
+  "end_us": 1540089524
+ },
+ {
+  "id": 54,
+  "day": "2007-04-25",
+  "asset": "vafb_042507_aim_russell",
+  "sha256": "a82943445a213e15ccfaa58ca9742dd04829c89ad984608caea39a80e0486724",
+  "seconds": 466.2,
+  "time": 230.0,
+  "end": 235.0,
+  "options": [
+   33,
+   34
+  ],
+  "key": "B",
+  "local": "B",
+  "astra": "B",
+  "flag": false,
+  "alignment": {
+   "delta": 4.47,
+   "previous": "B",
+   "retimed": "B",
+   "second_reader": "B",
+   "flag": false
+  },
+  "frames": 6993,
+  "end_us": 466120181
+ },
+ {
+  "id": 55,
+  "day": "2019-06-19",
+  "asset": "iss059m261701427_6-19-19-CSA_Event_With_Saint-Jacques_Canadian_Media",
+  "sha256": "5eddb67d8f3451072d8a8fa00fc4f465bd16d7b9d60ce835bbf6546a86a672b1",
+  "seconds": 1659.2,
+  "time": 989.221,
+  "end": 991.59,
+  "options": [
+   508,
+   509
+  ],
+  "key": "B",
+  "local": null,
+  "astra": "A",
+  "flag": true,
+  "frames": 24888,
+  "end_us": 1659161451
+ },
+ {
+  "id": 56,
+  "day": "2020-03-17",
+  "asset": "iss062m260771549_Expedition_62_PAO_KSAT_Morgan_200317",
+  "sha256": "23892ba6eaa9717abf471520e4fb526ea996a15ee53b7165d2a1df1dd4472304",
+  "seconds": 912.933,
+  "time": 404.337,
+  "end": 405.805,
+  "options": [
+   16,
+   15
+  ],
+  "key": "A",
+  "local": null,
+  "astra": "A",
+  "flag": true,
+  "alignment": {
+   "delta": 37.11,
+   "previous": null,
+   "retimed": "A",
+   "second_reader": "A",
+   "flag": false
+  },
+  "frames": 13694,
+  "end_us": 912933333
+ },
+ {
+  "id": 57,
+  "day": "2022-05-25",
+  "asset": "iss067m261451433_Expedition_67_ESA_World_Economic_Forum_220525",
+  "sha256": "51d496428558c9b869a49380842fb0fb198289bf7bdf8c2f413834dbbbb3b387",
+  "seconds": 921.2,
+  "time": 817.149,
+  "end": 820.152,
+  "options": [
+   8,
+   10
+  ],
+  "key": "B",
+  "local": null,
+  "astra": "B",
+  "flag": true,
+  "alignment": {
+   "delta": 28.23,
+   "previous": null,
+   "retimed": "B",
+   "second_reader": "B",
+   "flag": false
+  },
+  "frames": 13818,
+  "end_us": 921138413
+ },
+ {
+  "id": 58,
+  "day": "2021-01-28",
+  "asset": "iss064m260281734_Expedition_64_InFlight_Interview_NBC_News_Glover_210128",
+  "sha256": "9da9f930c961e4451ada3de18114759ba03d9e3f46d3e128bbfe84c079faed7d",
+  "seconds": 1016.4,
+  "time": 937.102,
+  "end": 938.604,
+  "options": [
+   250,
+   248
+  ],
+  "key": "A",
+  "local": null,
+  "astra": "A",
+  "flag": true,
+  "alignment": {
+   "delta": 32.99,
+   "previous": null,
+   "retimed": "A",
+   "second_reader": "A",
+   "flag": false
+  },
+  "frames": 15246,
+  "end_us": 1016340227
+ },
+ {
+  "id": 59,
+  "day": "2006-03-15",
+  "asset": "van_031506_st5_azarbarzin",
+  "sha256": "f96725b0a35c7c415149f1a432b084093c34790ed2073ed8f2e03447d1c25866",
+  "seconds": 505.6,
+  "time": 427.0,
+  "end": 430.0,
+  "options": [
+   30,
+   32
+  ],
+  "key": "A",
+  "local": "A",
+  "astra": "A",
+  "flag": false,
+  "frames": 7584,
+  "end_us": 505594104
+ },
+ {
+  "id": 60,
+  "day": "2022-06-14",
+  "asset": "iss067m261651257_Expedition_67_Inflight_ESA_Education_220614",
+  "sha256": "932a3b2a5967a7071f2ed18bc1eaa83718d1c58c90a8e87cee439a730b712da6",
+  "seconds": 1300.133,
+  "time": 964.263,
+  "end": 967.099,
+  "options": [
+   22,
+   20
+  ],
+  "key": "B",
+  "local": null,
+  "astra": "B",
+  "flag": true,
+  "frames": 19502,
+  "end_us": 1300088073
+ },
+ {
+  "id": 61,
+  "day": "2022-01-24",
+  "asset": "iss066m260241429_Expedition_66_ESA_Inflight_with_European_Commission_President_220124",
+  "sha256": "eaca81e5a1fb82487b9243d0a079e5c34aedf95f8102e8a4708af1c1e2f1d01c",
+  "seconds": 1247.267,
+  "time": 147.614,
+  "end": 150.35,
+  "options": [
+   2050,
+   2052
+  ],
+  "key": "A",
+  "local": null,
+  "astra": "A",
+  "flag": true,
+  "alignment": {
+   "delta": 16.91,
+   "previous": null,
+   "retimed": "A",
+   "second_reader": "A",
+   "flag": false
+  },
+  "frames": 18709,
+  "end_us": 1247146576
+ },
+ {
+  "id": 62,
+  "day": "2021-08-10",
+  "asset": "iss065m262221423_Expedition_65_SiriusXM_MLB_210810",
+  "sha256": "4b3e27d65f6056ca34603472fd1fa62822853c3c0f4b834c62cec1e1ed6f63b6",
+  "seconds": 1212.467,
+  "time": 123.523,
+  "end": 125.091,
+  "options": [
+   12,
+   13
+  ],
+  "key": "A",
+  "local": null,
+  "astra": "A",
+  "flag": true,
+  "alignment": {
+   "delta": 36.11,
+   "previous": null,
+   "retimed": "A",
+   "second_reader": "A",
+   "flag": false
+  },
+  "frames": 18187,
+  "end_us": 1212409524
+ },
+ {
+  "id": 63,
+  "day": "2005-04-19",
+  "asset": "ksc_041505_dart_snoddy1",
+  "sha256": "ce9d8d8e98ed88b8a1405849a3f3fa2f15f4786fa6801cf431a6a0bce67d4252",
+  "seconds": 470.25,
+  "time": 58.0,
+  "end": 63.0,
+  "options": [
+   720,
+   721
+  ],
+  "key": "A",
+  "local": "A",
+  "astra": "A",
+  "flag": false,
+  "alignment": {
+   "delta": 4.66,
+   "previous": "A",
+   "retimed": "A",
+   "second_reader": "A",
+   "flag": false
+  },
+  "frames": 7045,
+  "end_us": 469666667
+ },
+ {
+  "id": 64,
+  "day": "2009-07-27",
+  "asset": "GSFC_20090727_Hubble_m10473_Legacy",
+  "sha256": "aeab0d9360ecb1c352e3c6fbd08ff0088aabbaecda91cc62428f42a9e954f657",
+  "seconds": 270.333,
+  "time": 17.58,
+  "end": 22.98,
+  "options": [
+   1991,
+   1993
+  ],
+  "key": "B",
+  "local": "B",
+  "astra": "B",
+  "flag": false,
+  "frames": 4055,
+  "end_us": 270329524
+ },
+ {
+  "id": 65,
+  "day": "2021-09-01",
+  "asset": "iss065m262441554_Expedition_65_PAO_REACH_podcast_210901",
+  "sha256": "551a07a0dce5bfc29bc221406113db200dbfc8b5b285750b810541b046449d4f",
+  "seconds": 1167.2,
+  "time": 833.766,
+  "end": 836.402,
+  "options": [
+   7,
+   9
+  ],
+  "key": "A",
+  "local": null,
+  "astra": "A",
+  "flag": true,
+  "alignment": {
+   "delta": 48.64,
+   "previous": null,
+   "retimed": "A",
+   "second_reader": "A",
+   "flag": false
+  },
+  "frames": 17508,
+  "end_us": 1167084172
+ },
+ {
+  "id": 66,
+  "day": "2021-07-22",
+  "asset": "iss065m262031423_Expedition_65_Ryans_World_210722",
+  "sha256": "6b65cd9a6ceacc02ab930ea4e062a1db0754ac7762719bff3576db2dc4aa9f00",
+  "seconds": 1296.667,
+  "time": 659.959,
+  "end": 662.862,
+  "options": [
+   400,
+   402
+  ],
+  "key": "A",
+  "local": null,
+  "astra": "A",
+  "flag": true,
+  "frames": 19450,
+  "end_us": 1296651519
+ },
+ {
+  "id": 67,
+  "day": "2021-07-01",
+  "asset": "iss065m261821439_Expedition_65_KTTV_210701",
+  "sha256": "8f8714cdb8864b8d0cef4e7e5fb2f449baa063e66cfc267c45935d6705bb8d09",
+  "seconds": 1099.067,
+  "time": 607.84,
+  "end": 610.242,
+  "options": [
+   22,
+   20
+  ],
+  "key": "B",
+  "local": null,
+  "astra": "B",
+  "flag": true,
+  "frames": 16486,
+  "end_us": 1099003265
+ },
+ {
+  "id": 68,
+  "day": "2021-04-29",
+  "asset": "iss065m261191339_Expedition_65_Space_Station_Crew_Talks_With_CBS_News_210429",
+  "sha256": "7ebddac03f24dae76b62f76d0d8a3f6c3a068536e4def4a06ff7078850f20b2c",
+  "seconds": 688.133,
+  "time": 469.836,
+  "end": 473.739,
+  "options": [
+   5,
+   4
+  ],
+  "key": "B",
+  "local": null,
+  "astra": "A",
+  "flag": true,
+  "alignment": {
+   "delta": 23.17,
+   "previous": null,
+   "retimed": "B",
+   "second_reader": "B",
+   "flag": false
+  },
+  "frames": 10322,
+  "end_us": 688102948
+ },
+ {
+  "id": 69,
+  "day": "2021-07-01",
+  "asset": "iss065m261821659_Expedition_65_ESPN_ACC_Network_210701",
+  "sha256": "5c370a5bfd8c8a4eb8f5204cc6c7391d284c735a92edf9ee80e91045620e8648",
+  "seconds": 1124.267,
+  "time": 928.794,
+  "end": 930.763,
+  "options": [
+   3,
+   2
+  ],
+  "key": "A",
+  "local": null,
+  "astra": "A",
+  "flag": true,
+  "alignment": {
+   "delta": 16.72,
+   "previous": null,
+   "retimed": "A",
+   "second_reader": "A",
+   "flag": false
+  },
+  "frames": 16864,
+  "end_us": 1124173696
+ },
+ {
+  "id": 70,
+  "day": "2021-02-04",
+  "asset": "jsc2021m000064_Expedition_64_InFlight_MSNBC_Glover_210204",
+  "sha256": "805a1de12406e7a188c8d01a0a2a5c0bb7ae718a4d30746b8b6e0a202a339e76",
+  "seconds": 736.133,
+  "time": 117.884,
+  "end": 119.886,
+  "options": [
+   301,
+   300
+  ],
+  "key": "B",
+  "local": null,
+  "astra": "B",
+  "flag": true,
+  "alignment": {
+   "delta": 29.41,
+   "previous": null,
+   "retimed": null,
+   "second_reader": "B",
+   "flag": false
+  },
+  "frames": 11042,
+  "end_us": 736028934
+ },
+ {
+  "id": 71,
+  "day": "2020-12-22",
+  "asset": "iss064m263571334_Expedition_64_Inflight_Interview_ABC_Fox5_201222",
+  "sha256": "b63fbf1f17f06bc41d05de0aa88485eadc491c73260b5a924170124085766bba",
+  "seconds": 1237.6,
+  "time": 718.451,
+  "end": 720.953,
+  "options": [
+   2023,
+   2022
+  ],
+  "key": "B",
+  "local": null,
+  "astra": "A",
+  "flag": true,
+  "alignment": {
+   "delta": 41.13,
+   "previous": null,
+   "retimed": null,
+   "second_reader": "B",
+   "flag": true
+  },
+  "frames": 18564,
+  "end_us": 1237487075
+ },
+ {
+  "id": 72,
+  "day": "2020-09-08",
+  "asset": "iss063m262521319_Expedition_63_In_Flight_FoxNewsRadio_Cassidy_200908",
+  "sha256": "60b3087666954d94a0a9f94fb542471c9b4e100c68b1bdfa3c3e803836111114",
+  "seconds": 654.8,
+  "time": 121.621,
+  "end": 123.923,
+  "options": [
+   20,
+   22
+  ],
+  "key": "A",
+  "local": "A",
+  "astra": "A",
+  "flag": false,
+  "frames": 9822,
+  "end_us": 654759093
+ },
+ {
+  "id": 73,
+  "day": "2021-05-14",
+  "asset": "iss065m261341419_Expedition_65_InFlight_KFMB_SpaceflightNow_210514",
+  "sha256": "e2dc3993f88aa48bf8cc76b00577a7ffd3078bd112c7ee2b52493b6b0ac3d8c4",
+  "seconds": 1243.467,
+  "time": 286.953,
+  "end": 288.988,
+  "options": [
+   5,
+   7
+  ],
+  "key": "B",
+  "local": null,
+  "astra": "B",
+  "flag": true,
+  "alignment": {
+   "delta": 46.44,
+   "previous": null,
+   "retimed": "B",
+   "second_reader": "B",
+   "flag": false
+  },
+  "frames": 18652,
+  "end_us": 1243431383
+ },
+ {
+  "id": 74,
+  "day": "2023-02-17",
+  "asset": "iss068m260481148_Expedition_68_InFlight_JAXA_News_Conference_230217",
+  "sha256": "81c0a46294d7a9ccaf4058c01a20a0a493fa31a1d3da7b98170149224df9cf19",
+  "seconds": 1256.667,
+  "time": 800.332,
+  "end": 804.136,
+  "options": [
+   2030,
+   2029
+  ],
+  "key": "A",
+  "local": null,
+  "astra": "A",
+  "flag": true,
+  "alignment": {
+   "delta": 82.66,
+   "previous": null,
+   "retimed": "A",
+   "second_reader": "A",
+   "flag": false
+  },
+  "frames": 18850,
+  "end_us": 1256620317
+ },
+ {
+  "id": 75,
+  "day": "2021-07-08",
+  "asset": "iss065m261891729_Expedition_65_WFLA_210708",
+  "sha256": "a2223d6bedd926df6bdef685a8836c52cfd1f3d09b7d852557487fe30e1efad7",
+  "seconds": 1271.467,
+  "time": 77.41,
+  "end": 83.116,
+  "options": [
+   250,
+   251
+  ],
+  "key": "A",
+  "local": null,
+  "astra": "A",
+  "flag": true,
+  "alignment": {
+   "delta": 33.48,
+   "previous": null,
+   "retimed": "A",
+   "second_reader": "A",
+   "flag": false
+  },
+  "frames": 19072,
+  "end_us": 1271388209
+ },
+ {
+  "id": 76,
+  "day": "2006-04-21",
+  "asset": "van_042106_cc_kennedy",
+  "sha256": "72c7958322b36fd6dca433e4af5a8cce638bfd5398226baca8f84866220ff804",
+  "seconds": 232.533,
+  "time": 114.0,
+  "end": 119.0,
+  "options": [
+   27,
+   29
+  ],
+  "key": "A",
+  "local": "A",
+  "astra": "A",
+  "flag": false,
+  "frames": 3488,
+  "end_us": 232434558
+ },
+ {
+  "id": 77,
+  "day": "2023-11-08",
+  "asset": "iss070m263121511_Expedition_70_InFlight_ESA_Denmark_Conference_231108",
+  "sha256": "740f00e1f548e3939837bfe1ef0349acdc3cc8dbf50d99fe519dcca3b6aa7723",
+  "seconds": 1350.6,
+  "time": 349.849,
+  "end": 352.418,
+  "options": [
+   99,
+   100
+  ],
+  "key": "B",
+  "local": null,
+  "astra": "A",
+  "flag": true,
+  "alignment": {
+   "delta": 172.45,
+   "previous": null,
+   "retimed": "B",
+   "second_reader": "B",
+   "flag": false
+  },
+  "frames": 20259,
+  "end_us": 1350521814
+ },
+ {
+  "id": 78,
+  "day": "2020-06-11",
+  "asset": "iss063m261631434_Expedition_63_KNX_Radio_and_Chris_Cassidy_200611",
+  "sha256": "817139c9c209c2965f1265a378dccc37a1cca4d922e243bebb38b01ecfc31deb",
+  "seconds": 661.733,
+  "time": 376.909,
+  "end": 379.445,
+  "options": [
+   8,
+   6
+  ],
+  "key": "B",
+  "local": null,
+  "astra": "B",
+  "flag": true,
+  "alignment": {
+   "delta": 29.74,
+   "previous": null,
+   "retimed": "B",
+   "second_reader": "B",
+   "flag": false
+  },
+  "frames": 9926,
+  "end_us": 661632200
+ },
+ {
+  "id": 79,
+  "day": "2023-11-06",
+  "asset": "iss070m263101319_Expedition70_ESA_PAO_SpaceSummit_231106",
+  "sha256": "616b02671c75f3eaf5be31291b78ba0fddd8a00f1b8bb2e02cffd0df150e23df",
+  "seconds": 786.467,
+  "time": 623.122,
+  "end": 625.658,
+  "options": [
+   25,
+   26
+  ],
+  "key": "A",
+  "local": null,
+  "astra": "A",
+  "flag": true,
+  "alignment": {
+   "delta": 19.32,
+   "previous": null,
+   "retimed": "A",
+   "second_reader": "A",
+   "flag": false
+  },
+  "frames": 11797,
+  "end_us": 786462676
+ },
+ {
+  "id": 80,
+  "day": "2019-09-05",
+  "asset": "iss060m262481358_Expedition_60_InFlight_PAO_Pittsburgh_2019_0905",
+  "sha256": "a870df67089577a262af345f7e5d7d11efdb42aa8692a6a3905c6cd3468b96d6",
+  "seconds": 1531.333,
+  "time": 434.0,
+  "end": 436.202,
+  "options": [
+   2020,
+   2022
+  ],
+  "key": "A",
+  "local": null,
+  "astra": "A",
+  "flag": true,
+  "frames": 22970,
+  "end_us": 1531265941
+ },
+ {
+  "id": 81,
+  "day": "2019-07-29",
+  "asset": "iss060m262101305_Expedition_60_ESA_Inflight_with_European_Media_2019_0729",
+  "sha256": "a4b70c06634637db78a3bac6ed6f946996f6179473dcb4664cb20f94c4b92950",
+  "seconds": 1644.467,
+  "time": 1198.397,
+  "end": 1200.866,
+  "options": [
+   16,
+   18
+  ],
+  "key": "B",
+  "local": null,
+  "astra": "B",
+  "flag": true,
+  "frames": 24667,
+  "end_us": 1644466667
+ },
+ {
+  "id": 82,
+  "day": "2006-10-25",
+  "asset": "ksc_102506_stereo_rex",
+  "sha256": "d674c41760148692025d123ad53129f1fb96b3be1151b3eacfcde2c7602f57d7",
+  "seconds": 467.067,
+  "time": 70.0,
+  "end": 76.0,
+  "options": [
+   17,
+   15
+  ],
+  "key": "A",
+  "local": "A",
+  "astra": "A",
+  "flag": false,
+  "frames": 7006,
+  "end_us": 467048980
+ },
+ {
+  "id": 83,
+  "day": "2022-02-14",
+  "asset": "iss066m260451539-Expedition_66_Inflight_with_Houston_Chronicle_220214",
+  "sha256": "57ebe9463e79d74b0d6181b85fa93c3108cfbb4f1f48dc4603e7e810193a40a7",
+  "seconds": 674.867,
+  "time": 304.404,
+  "end": 306.639,
+  "options": [
+   298,
+   300
+  ],
+  "key": "B",
+  "local": null,
+  "astra": "B",
+  "flag": true,
+  "alignment": {
+   "delta": 76.48,
+   "previous": null,
+   "retimed": "B",
+   "second_reader": "B",
+   "flag": false
+  },
+  "frames": 10123,
+  "end_us": 674821134
+ },
+ {
+  "id": 84,
+  "day": "2020-05-12",
+  "asset": "iss063m261331634_EXP_63_InFlight_Cassidy_CNN_At_Home_200512",
+  "sha256": "863e4e50e8da3519fa8a8bf2744a25370621bb6c7ecf8b32eab42484b9398550",
+  "seconds": 1251.933,
+  "time": 300.433,
+  "end": 302.402,
+  "options": [
+   7,
+   6
+  ],
+  "key": "A",
+  "local": null,
+  "astra": "A",
+  "flag": true,
+  "alignment": {
+   "delta": 30.2,
+   "previous": null,
+   "retimed": "A",
+   "second_reader": "A",
+   "flag": false
+  },
+  "frames": 18779,
+  "end_us": 1251883447
+ },
+ {
+  "id": 85,
+  "day": "2021-07-20",
+  "asset": "iss065m262011639_Expedition_65_Scripps_Institution_210720",
+  "sha256": "78829d3c844895a6d94ca95cec1699a421bf67f5cd804ffc8d215e9cba975452",
+  "seconds": 1245.733,
+  "time": 226.993,
+  "end": 229.729,
+  "options": [
+   70,
+   71
+  ],
+  "key": "A",
+  "local": null,
+  "astra": "A",
+  "flag": true,
+  "alignment": {
+   "delta": 10.65,
+   "previous": null,
+   "retimed": "A",
+   "second_reader": "A",
+   "flag": false
+  },
+  "frames": 18686,
+  "end_us": 1245660499
+ },
+ {
+  "id": 86,
+  "day": "2020-02-12",
+  "asset": "iss061m260432020_2-12-2020_Christina_Koch_Fox_News_Interview",
+  "sha256": "35983f31d92726f1e2dffcfc0efc901ab3833456484a632f6e5803f0a82fe964",
+  "seconds": 307.0,
+  "time": 189.122,
+  "end": 190.957,
+  "options": [
+   330,
+   328
+  ],
+  "key": "B",
+  "local": null,
+  "astra": "B",
+  "flag": true,
+  "alignment": {
+   "delta": -173.83,
+   "previous": null,
+   "retimed": "B",
+   "second_reader": "B",
+   "flag": false
+  },
+  "frames": 4605,
+  "end_us": 307000000
+ },
+ {
+  "id": 87,
+  "day": "2008-02-07",
+  "asset": "ksc_020708_sts122_lyons",
+  "sha256": "ab9aacb878694aa9f1baa60c9198bbce2a0ac5f629b1d81a0b5645f8c374f94b",
+  "seconds": 261.467,
+  "time": 11.0,
+  "end": 17.0,
+  "options": [
+   3,
+   4
+  ],
+  "key": "B",
+  "local": null,
+  "astra": "B",
+  "flag": false,
+  "frames": 3922,
+  "end_us": 261413061
+ },
+ {
+  "id": 88,
+  "day": "2021-09-22",
+  "asset": "iss065m262651659_Expedition_65_PAO_ESA_Radio_France_210922",
+  "sha256": "37debafa98184144229b72793dbecf1130651a1f4195f7cd393d10443dd91db5",
+  "seconds": 1365.267,
+  "time": 265.031,
+  "end": 268.968,
+  "options": [
+   31,
+   30
+  ],
+  "key": "B",
+  "local": null,
+  "astra": "B",
+  "flag": true,
+  "alignment": {
+   "delta": 33.66,
+   "previous": null,
+   "retimed": null,
+   "second_reader": "B",
+   "flag": true
+  },
+  "frames": 20479,
+  "end_us": 1365196825
+ },
+ {
+  "id": 89,
+  "day": "2021-08-06",
+  "asset": "iss065m262181438_Expedition_65_National_Park_Service_210806",
+  "sha256": "eb2c8989bee087e76bfa051638808e1789d6a3858659c5b47effa6619441754d",
+  "seconds": 1245.4,
+  "time": 83.65,
+  "end": 85.652,
+  "options": [
+   92,
+   90
+  ],
+  "key": "B",
+  "local": null,
+  "astra": "B",
+  "flag": true,
+  "alignment": {
+   "delta": 49.7,
+   "previous": null,
+   "retimed": "B",
+   "second_reader": "B",
+   "flag": false
+  },
+  "frames": 18681,
+  "end_us": 1245288980
+ },
+ {
+  "id": 90,
+  "day": "2025-03-17",
+  "asset": "iss072m260761059_NASA_Astronaut_Nichole_Ayers_Talks_with_the_Space_and_Solutions_Conference_in_Seville_Spain_250317",
+  "sha256": "8d48171a74c0067f6af5ae4a7f6788aaabf27500903b400a0e9b46f6a37ca4ec",
+  "seconds": 1306.467,
+  "time": 501.567,
+  "end": 503.703,
+  "options": [
+   36,
+   35
+  ],
+  "key": "A",
+  "local": null,
+  "astra": "A",
+  "flag": true,
+  "alignment": {
+   "delta": 117.55,
+   "previous": null,
+   "retimed": "A",
+   "second_reader": "A",
+   "flag": false
+  },
+  "frames": 19597,
+  "end_us": 1306403900
+ },
+ {
+  "id": 91,
+  "day": "2022-05-17",
+  "asset": "iss067m261371414_Expedition_67_Inflight_KDVR_KWGN_NBC_220517",
+  "sha256": "c309cd9b8943cdc25cfed562a20951291a7b34bfa8b677627d65f2779dc52570",
+  "seconds": 1566.867,
+  "time": 869.034,
+  "end": 871.904,
+  "options": [
+   12,
+   11
+  ],
+  "key": "B",
+  "local": null,
+  "astra": "B",
+  "flag": true,
+  "frames": 23503,
+  "end_us": 1566838912
+ },
+ {
+  "id": 92,
+  "day": "2024-08-02",
+  "asset": "iss071m262131413_NASA_Astronaut_Matt_Dominick_Talks_with_Fox_Weather_240802",
+  "sha256": "704b692d5678d6caca396336ad43f0078857f39e94dc3a5287850e429ddbf13a",
+  "seconds": 813.2,
+  "time": 634.834,
+  "end": 637.303,
+  "options": [
+   90,
+   88
+  ],
+  "key": "A",
+  "local": null,
+  "astra": "A",
+  "flag": true,
+  "alignment": {
+   "delta": 12.28,
+   "previous": null,
+   "retimed": "A",
+   "second_reader": "A",
+   "flag": false
+  },
+  "frames": 12198,
+  "end_us": 813119184
+ },
+ {
+  "id": 93,
+  "day": "2022-01-14",
+  "asset": "iss066m260141434_Expedition_66_ESA_Childrens_Chain-220114",
+  "sha256": "e7730810f62520b96625afe4d6ea99b963c94be8e262e87364e71702d227fb8a",
+  "seconds": 1430.733,
+  "time": 430.83,
+  "end": 433.199,
+  "options": [
+   90,
+   89
+  ],
+  "key": "A",
+  "local": null,
+  "astra": "A",
+  "flag": true,
+  "alignment": {
+   "delta": 43.68,
+   "previous": null,
+   "retimed": "A",
+   "second_reader": "A",
+   "flag": false
+  },
+  "frames": 21461,
+  "end_us": 1430677098
+ },
+ {
+  "id": 94,
+  "day": "2019-06-07",
+  "asset": "Expedition_59_Inflight_Interview_with_Westwood_One_Radio_Network_2019_0607_1212704",
+  "sha256": "e8925c68c5bf844ce71111f42c3b20ab4e82c8c860d8f910789b954aa20601ec",
+  "seconds": 1311.333,
+  "time": 202.068,
+  "end": 204.504,
+  "options": [
+   50,
+   51
+  ],
+  "key": "A",
+  "local": null,
+  "astra": "A",
+  "flag": true,
+  "alignment": {
+   "delta": 59.04,
+   "previous": null,
+   "retimed": "A",
+   "second_reader": "A",
+   "flag": false
+  },
+  "frames": 19670,
+  "end_us": 1311326531
+ },
+ {
+  "id": 95,
+  "day": "2025-03-10",
+  "asset": "iss072m260691633_Space_Station_Crew_Talks_with_AccuWeather_250310",
+  "sha256": "f15aec7e670fb6eed8f0bdfbb2975224e0f78936196edae6427924d97a8bca10",
+  "seconds": 970.733,
+  "time": 565.331,
+  "end": 567.867,
+  "options": [
+   20,
+   22
+  ],
+  "key": "A",
+  "local": null,
+  "astra": "A",
+  "flag": true,
+  "alignment": {
+   "delta": 65.72,
+   "previous": null,
+   "retimed": null,
+   "second_reader": "A",
+   "flag": false
+  },
+  "frames": 14561,
+  "end_us": 970643356
+ },
+ {
+  "id": 96,
+  "day": "2022-05-11",
+  "asset": "iss067m261311435_Expedition_67_Inflight_with_Coloradoan_Newspaper_and_Fox_News_Media_220511",
+  "sha256": "4939eaaf3b666d91bee92aef312c3064e0d7d1e079c91fa5a483873adff85f1b",
+  "seconds": 1406.067,
+  "time": 1136.502,
+  "end": 1139.104,
+  "options": [
+   1981,
+   1980
+  ],
+  "key": "A",
+  "local": null,
+  "astra": "A",
+  "flag": true,
+  "alignment": {
+   "delta": 28.86,
+   "previous": null,
+   "retimed": "A",
+   "second_reader": "A",
+   "flag": false
+  },
+  "frames": 21091,
+  "end_us": 1406063946
+ },
+ {
+  "id": 97,
+  "day": "2024-07-12",
+  "asset": "iss071m261941724_Expedition71_NASA_Astronaut_Matt_Dominick_Talks_With_KGTV-TV_SanDiego_240712",
+  "sha256": "406b9ef997753dbb767dba8f784b8887fccb09759207b09e1dc88a7e6aea7fe8",
+  "seconds": 654.533,
+  "time": 541.007,
+  "end": 543.242,
+  "options": [
+   43,
+   45
+  ],
+  "key": "B",
+  "local": null,
+  "astra": "A",
+  "flag": true,
+  "alignment": {
+   "delta": 17.57,
+   "previous": null,
+   "retimed": "B",
+   "second_reader": "B",
+   "flag": false
+  },
+  "frames": 9818,
+  "end_us": 654480454
+ },
+ {
+  "id": 98,
+  "day": "2023-11-22",
+  "asset": "iss070m263261553_Expedition_70_Astronaut_Mogensen_Talks_with_Students_Celebrates_Danish_Comics_Character_231122",
+  "sha256": "f3ea31317d19ed361d840ff28b51c928931fd25f7505e58dfb24a5e38a7ff59e",
+  "seconds": 1298.8,
+  "time": 301.668,
+  "end": 304.203,
+  "options": [
+   26,
+   25
+  ],
+  "key": "B",
+  "local": null,
+  "astra": "B",
+  "flag": true,
+  "alignment": {
+   "delta": 51.28,
+   "previous": null,
+   "retimed": "B",
+   "second_reader": "B",
+   "flag": false
+  },
+  "frames": 19482,
+  "end_us": 1298787755
+ },
+ {
+  "id": 99,
+  "day": "2019-06-19",
+  "asset": "iss059m261701108_Expedition_59_Inflight_Interview_with_CBS_News_and_Fox_Business_News_2019_0619",
+  "sha256": "0e07e891fb28f75f1d76f01e2ba98f9207084eccea1bd871440151a4bcd8505c",
+  "seconds": 1271.867,
+  "time": 155.755,
+  "end": 157.357,
+  "options": [
+   3,
+   5
+  ],
+  "key": "A",
+  "local": null,
+  "astra": "B",
+  "flag": true,
+  "alignment": {
+   "delta": 64.14,
+   "previous": null,
+   "retimed": "A",
+   "second_reader": "A",
+   "flag": false
+  },
+  "frames": 19078,
+  "end_us": 1271852608
+ },
+ {
+  "id": 100,
+  "day": "2021-11-02",
+  "asset": "iss065m262851554_Expedition_65_Al_Jazeera_211012",
+  "sha256": "2dfc5a109a7e5f5e25b1fe4419535de1ca128381827c5d896d0061dd57b59920",
+  "seconds": 1117.067,
+  "time": 444.277,
+  "end": 445.444,
+  "options": [
+   20,
+   22
+  ],
+  "key": "A",
+  "local": "A",
+  "astra": "A",
+  "flag": false,
+  "frames": 16756,
+  "end_us": 1117021950
+ },
+ {
+  "id": 101,
+  "day": "2021-12-21",
+  "asset": "iss066m263551709_Expedition_66_PAO_Washington_Gov_Inslee_21122",
+  "sha256": "df145decbfc806a35b922606f0d75d590600cc9df942e788b21af88d7f58d52e",
+  "seconds": 826.133,
+  "time": 409.575,
+  "end": 411.711,
+  "options": [
+   8,
+   6
+  ],
+  "key": "B",
+  "local": null,
+  "astra": "B",
+  "flag": true,
+  "alignment": {
+   "delta": 36.44,
+   "previous": null,
+   "retimed": "B",
+   "second_reader": "B",
+   "flag": false
+  },
+  "frames": 12392,
+  "end_us": 826029478
+ },
+ {
+  "id": 102,
+  "day": "2023-05-11",
+  "asset": "iss069m261311058Expedition_69_UAE_with_Mauritius_Students_230511",
+  "sha256": "3716174f9f8e9e0eb7ef126229aea2ab1ae46fe223e061b3b601a7eed946c350",
+  "seconds": 1233.333,
+  "time": 432.565,
+  "end": 435.301,
+  "options": [
+   12,
+   14
+  ],
+  "key": "A",
+  "local": null,
+  "astra": "A",
+  "flag": true,
+  "alignment": {
+   "delta": 87.78,
+   "previous": null,
+   "retimed": "A",
+   "second_reader": "A",
+   "flag": false
+  },
+  "frames": 18500,
+  "end_us": 1233307483
+ },
+ {
+  "id": 103,
+  "day": "2024-07-31",
+  "asset": "iss071m262131413_Expedition_71_Space_Station_Crew_Talks_With_KTRK-TV_Houston-Texas_240731",
+  "sha256": "22f869096834f7570c468d8a5ed535fbd60ad8c9e09a901b09b627eb54b5fe66",
+  "seconds": 815.267,
+  "time": 613.612,
+  "end": 616.248,
+  "options": [
+   14,
+   12
+  ],
+  "key": "B",
+  "local": null,
+  "astra": "A",
+  "flag": true,
+  "alignment": {
+   "delta": 29.23,
+   "previous": null,
+   "retimed": "B",
+   "second_reader": "B",
+   "flag": false
+  },
+  "frames": 12229,
+  "end_us": 815255420
+ },
+ {
+  "id": 104,
+  "day": "2022-08-24",
+  "asset": "iss067m262361309_Expedition_67_Frank_Rubio_Live_Shots_220824",
+  "sha256": "cf3501f929384021e16c22855a863d1b8aaf814edd400e43acc32d187dbce35d",
+  "seconds": 3014.4,
+  "time": 214.581,
+  "end": 217.984,
+  "options": [
+   18,
+   20
+  ],
+  "key": "B",
+  "local": null,
+  "astra": "B",
+  "flag": true,
+  "alignment": {
+   "delta": 15.82,
+   "previous": null,
+   "retimed": "B",
+   "second_reader": "B",
+   "flag": false
+  },
+  "frames": 45216,
+  "end_us": 3014370884
+ },
+ {
+  "id": 105,
+  "day": "2024-06-28",
+  "asset": "iss071m261801525_Expedition_71_Space_Station_Crew_Talks_With_Yahoo_Finance_240628",
+  "sha256": "d5387148ca15bea72c7ba39dd2239eb266dec7f75f8a511b01221ac02814ffe0",
+  "seconds": 842.8,
+  "time": 11.211,
+  "end": 13.146,
+  "options": [
+   2,
+   3
+  ],
+  "key": "B",
+  "local": null,
+  "astra": "A",
+  "flag": true,
+  "frames": 12642,
+  "end_us": 842747846
+ },
+ {
+  "id": 106,
+  "day": "2024-05-10",
+  "asset": "iss071m261311538_NASA_Astronaut_Matt_Dominick_Talks_with_KMGH_Denver_240510",
+  "sha256": "5fa21dca5bea7c4c38654c074afd60410cdde157f9aefab40195f85e1b519f95",
+  "seconds": 927.467,
+  "time": 232.832,
+  "end": 234.968,
+  "options": [
+   75,
+   76
+  ],
+  "key": "A",
+  "local": null,
+  "astra": "A",
+  "flag": true,
+  "alignment": {
+   "delta": 37.79,
+   "previous": null,
+   "retimed": "A",
+   "second_reader": "A",
+   "flag": false
+  },
+  "frames": 13912,
+  "end_us": 927454240
+ },
+ {
+  "id": 107,
+  "day": "2024-03-26",
+  "asset": "iss070m260861703_Expedition_70_Astronaut_Mike_Barratt_Talks_with_KGW-TV_Portland_Oregon_240326",
+  "sha256": "78da3d74968f66fb79fbcdd047201c2a1d6c7da526aed9e3facf7195306d9a35",
+  "seconds": 1156.467,
+  "time": 57.757,
+  "end": 61.561,
+  "options": [
+   250,
+   252
+  ],
+  "key": "A",
+  "local": null,
+  "astra": "A",
+  "flag": true,
+  "frames": 17347,
+  "end_us": 1156402993
+ },
+ {
+  "id": 108,
+  "day": "2021-10-02",
+  "asset": "iss065m262751539_Expedition_65_Expo_2020_211002",
+  "sha256": "8db60b786e3a8eec246a8c3d5915f526c854ec399bdadf91512510118c16ea0f",
+  "seconds": 1033.933,
+  "time": 37.103,
+  "end": 39.172,
+  "options": [
+   20,
+   19
+  ],
+  "key": "A",
+  "local": null,
+  "astra": "A",
+  "flag": true,
+  "alignment": {
+   "delta": 24.02,
+   "previous": null,
+   "retimed": "A",
+   "second_reader": "A",
+   "flag": false
+  },
+  "frames": 15509,
+  "end_us": 1033894512
+ },
+ {
+  "id": 109,
+  "day": "2021-10-06",
+  "asset": "iss065m262791344_Expedition_65_ESA_CNES_Education_211006",
+  "sha256": "35eca9e268fbbc7632668d26acee35e6b51f1e259d84cb4245c1a16adee9c59a",
+  "seconds": 1269.8,
+  "time": 1100.766,
+  "end": 1102.634,
+  "options": [
+   2,
+   4
+  ],
+  "key": "B",
+  "local": null,
+  "astra": "A",
+  "flag": true,
+  "alignment": {
+   "delta": 46.8,
+   "previous": null,
+   "retimed": null,
+   "second_reader": "B",
+   "flag": false
+  },
+  "frames": 19047,
+  "end_us": 1269716372
+ },
+ {
+  "id": 110,
+  "day": "2023-09-28",
+  "asset": "iss070m262711214_Expedition_70_Astronaut_Mogensen_Talks_with_Business_Summitt_Herning_Denmark_230928",
+  "sha256": "522252c60fdfb9c3d6366b6e3394e343c07ca0b4c48dae724ceacb4b9ff6ca39",
+  "seconds": 1137.333,
+  "time": 588.788,
+  "end": 591.624,
+  "options": [
+   95,
+   93
+  ],
+  "key": "A",
+  "local": null,
+  "astra": "A",
+  "flag": true,
+  "alignment": {
+   "delta": 121.11,
+   "previous": null,
+   "retimed": "A",
+   "second_reader": "A",
+   "flag": false
+  },
+  "frames": 17060,
+  "end_us": 1137269751
+ },
+ {
+  "id": 111,
+  "day": "2020-06-24",
+  "asset": "iss063m261761709_Late_Late_Show_and_NPR_Morning_Edition_200624",
+  "sha256": "1fc1b5722e36402860b477e977daf3661f0a4eb888439317410c6d4d785a9ce8",
+  "seconds": 1406.067,
+  "time": 1241.373,
+  "end": 1244.176,
+  "options": [
+   20,
+   18
+  ],
+  "key": "A",
+  "local": null,
+  "astra": "A",
+  "flag": true,
+  "alignment": {
+   "delta": 89.51,
+   "previous": null,
+   "retimed": "A",
+   "second_reader": "A",
+   "flag": false
+  },
+  "frames": 21091,
+  "end_us": 1405971066
+ },
+ {
+  "id": 112,
+  "day": "2023-03-21",
+  "asset": "iss068m260801119_Expedition_68_UAE_Event_with_Students_230321",
+  "sha256": "2ec8a88df9a27b3b933332e1a899a7d599789ecf2560b4a965ba222f7f3ac68e",
+  "seconds": 1379.533,
+  "time": 633.532,
+  "end": 636.068,
+  "options": [
+   4,
+   6
+  ],
+  "key": "A",
+  "local": null,
+  "astra": "B",
+  "flag": true,
+  "alignment": {
+   "delta": 15.42,
+   "previous": null,
+   "retimed": null,
+   "second_reader": "A",
+   "flag": true
+  },
+  "frames": 20693,
+  "end_us": 1379500317
+ },
+ {
+  "id": 113,
+  "day": "2020-01-28",
+  "asset": "iss061m260281119_EXP_61_PAO_ABC_NEWS_AP_Koch_2020_0128",
+  "sha256": "7a4494e2aeab9a3ac9241dbccfa055e1ee173fd5c56e740a422bcad867f8a81e",
+  "seconds": 1348.667,
+  "time": 1176.108,
+  "end": 1179.945,
+  "options": [
+   28,
+   29
+  ],
+  "key": "A",
+  "local": "A",
+  "astra": "A",
+  "flag": false,
+  "frames": 20230,
+  "end_us": 1348571338
+ },
+ {
+  "id": 114,
+  "day": "2021-09-13",
+  "asset": "iss065m262561739_Expedition_65_Education_Inflight_with_Nebraska_4-H_Club_210913",
+  "sha256": "7487b3d0ef8ba4aae90aa5610787c9c8d369bc0e8bc1faabec01db0b43b85b93",
+  "seconds": 1217.8,
+  "time": 281.314,
+  "end": 284.751,
+  "options": [
+   250,
+   248
+  ],
+  "key": "A",
+  "local": "A",
+  "astra": "A",
+  "flag": false,
+  "alignment": {
+   "delta": 14.62,
+   "previous": "A",
+   "retimed": "A",
+   "second_reader": "A",
+   "flag": false
+  },
+  "frames": 18267,
+  "end_us": 1217796553
+ },
+ {
+  "id": 115,
+  "day": "2019-04-04",
+  "asset": "iss059m260911243_Network_Interviews_Apr1_2019_1245_1186560",
+  "sha256": "e3acff9e684b63b06d11b3e6d5af8022718ab1c16cc4602dd0425793b18472be",
+  "seconds": 1924.933,
+  "time": 393.126,
+  "end": 395.194,
+  "options": [
+   251,
+   250
+  ],
+  "key": "B",
+  "local": null,
+  "astra": "B",
+  "flag": true,
+  "alignment": {
+   "delta": 120.17,
+   "previous": null,
+   "retimed": "B",
+   "second_reader": "B",
+   "flag": false
+  },
+  "frames": 28874,
+  "end_us": 1924890612
+ },
+ {
+  "id": 116,
+  "day": "2019-05-28",
+  "asset": "iss059m261481523_Expedition_59_Inflight_Interview_with_The_Washington_Post_2019_0528",
+  "sha256": "5dbdaa2d8f1e0f54c598b5571ee6e7d2e5759e0a566ce988e7da7338a2ffa1bb",
+  "seconds": 1636.067,
+  "time": 448.381,
+  "end": 450.383,
+  "options": [
+   70,
+   68
+  ],
+  "key": "A",
+  "local": null,
+  "astra": "A",
+  "flag": true,
+  "alignment": {
+   "delta": 135.25,
+   "previous": null,
+   "retimed": "A",
+   "second_reader": "A",
+   "flag": false
+  },
+  "frames": 24541,
+  "end_us": 1635941497
+ },
+ {
+  "id": 117,
+  "day": "2020-06-16",
+  "asset": "iss063m261681528_Expedition_63_Inflight_CBS_News_Fox_Business_CNN_Business_200616",
+  "sha256": "f8a651a67918c19823ae73b8dc55e2a6f8c50f7226ef0dd387423ef0fc762d8a",
+  "seconds": 1565.333,
+  "time": 343.409,
+  "end": 346.145,
+  "options": [
+   1,
+   2
+  ],
+  "key": "A",
+  "local": "A",
+  "astra": "A",
+  "flag": true,
+  "alignment": {
+   "delta": 59.47,
+   "previous": "A",
+   "retimed": "A",
+   "second_reader": "A",
+   "flag": false
+  },
+  "frames": 23480,
+  "end_us": 1565259955
+ },
+ {
+  "id": 118,
+  "day": "2020-07-07",
+  "asset": "iss063m261891628_Exp.63_Inflight_New_York_Times_Fox_News_USA_Today_200707",
+  "sha256": "b474a49b8ae8f15603966287bf05333d3ae95844029d0b3d7e5fa6c45e8bcb8c",
+  "seconds": 1258.733,
+  "time": 507.64,
+  "end": 510.543,
+  "options": [
+   1976,
+   1975
+  ],
+  "key": "B",
+  "local": null,
+  "astra": "B",
+  "flag": true,
+  "alignment": {
+   "delta": 49.42,
+   "previous": null,
+   "retimed": "B",
+   "second_reader": "B",
+   "flag": false
+  },
+  "frames": 18881,
+  "end_us": 1258733333
+ },
+ {
+  "id": 119,
+  "day": "2024-05-01",
+  "asset": "iss071m261221448_Space_Station_Crew_Talks_with_The_Associated_Press_240501",
+  "sha256": "68f83d0dda09f0d2fdceb34cfaede0eee050521bc302dfe5ad3e12598401b6be",
+  "seconds": 1239.0,
+  "time": 717.983,
+  "end": 720.686,
+  "options": [
+   70,
+   68
+  ],
+  "key": "A",
+  "local": null,
+  "astra": "A",
+  "flag": true,
+  "alignment": {
+   "delta": 70.07,
+   "previous": null,
+   "retimed": "A",
+   "second_reader": "A",
+   "flag": false
+  },
+  "frames": 18585,
+  "end_us": 1238973152
+ },
+ {
+  "id": 120,
+  "day": "2024-08-13",
+  "asset": "iss071m262261535_NASA_Astronaut_Jeanette_Epps_Talks_with_WBAL-TV_Baltimore_240813",
+  "sha256": "0aa0f0a3d832be9be4b237578c129885c99f85b39f8fcc3dbeae9842cb0bb0ff",
+  "seconds": 976.667,
+  "time": 160.059,
+  "end": 163.196,
+  "options": [
+   13,
+   15
+  ],
+  "key": "B",
+  "local": null,
+  "astra": "B",
+  "flag": true,
+  "alignment": {
+   "delta": 18.82,
+   "previous": null,
+   "retimed": "B",
+   "second_reader": "B",
+   "flag": false
+  },
+  "frames": 14650,
+  "end_us": 976666667
+ },
+ {
+  "id": 121,
+  "day": "2021-09-17",
+  "asset": "iss065m262601324_Expedition_65_PAO_Today_Show_210917",
+  "sha256": "39b84df90eb2f694b1f59219a6848392e78689c5575ab68cc6215176acb16e59",
+  "seconds": 710.333,
+  "time": 103.603,
+  "end": 105.605,
+  "options": [
+   175,
+   174
+  ],
+  "key": "A",
+  "local": null,
+  "astra": "A",
+  "flag": true,
+  "frames": 10655,
+  "end_us": 710301224
+ },
+ {
+  "id": 122,
+  "day": "2021-07-02",
+  "asset": "iss065m261831419_Expedition_65_Inflight_Interview_with_CBS_News_and_ABC_News_210702",
+  "sha256": "59199059642ae6f62b961c6e83e2165befc2371dab463fd0ef9b047a6df5c9bb",
+  "seconds": 1252.733,
+  "time": 1056.722,
+  "end": 1059.224,
+  "options": [
+   21,
+   20
+  ],
+  "key": "B",
+  "local": null,
+  "astra": "B",
+  "flag": true,
+  "alignment": {
+   "delta": 25.23,
+   "previous": null,
+   "retimed": "B",
+   "second_reader": "B",
+   "flag": false
+  },
+  "frames": 18791,
+  "end_us": 1252719365
+ },
+ {
+  "id": 123,
+  "day": "2019-06-17",
+  "asset": "iss059m261681433_Expedition_59_Inflight_with_CNN_and_Our_State_Magazine_2019_0617_1216231",
+  "sha256": "94922f74f545f1ccd7ccbfd2f2db2a69d2c16a3015530e17de60b51824bf4bc1",
+  "seconds": 1331.667,
+  "time": 685.051,
+  "end": 689.955,
+  "options": [
+   12,
+   14
+  ],
+  "key": "A",
+  "local": null,
+  "astra": "A",
+  "flag": true,
+  "alignment": {
+   "delta": 59.67,
+   "previous": null,
+   "retimed": "A",
+   "second_reader": "A",
+   "flag": false
+  },
+  "frames": 19975,
+  "end_us": 1331666667
+ },
+ {
+  "id": 124,
+  "day": "2023-09-26",
+  "asset": "iss069m262691033_Expedition69_Andreas_Mogensen_Answers_Danish_Student__Questions_230926",
+  "sha256": "ea0ca886c45f995e03f3fef951051dc6b7aae376fd37a6ed90385ace10f8d626",
+  "seconds": 1307.267,
+  "time": 468.167,
+  "end": 472.104,
+  "options": [
+   21,
+   20
+  ],
+  "key": "B",
+  "local": null,
+  "astra": "B",
+  "flag": true,
+  "alignment": {
+   "delta": 83.98,
+   "previous": null,
+   "retimed": null,
+   "second_reader": "B",
+   "flag": true
+  },
+  "frames": 19609,
+  "end_us": 1307239819
+ },
+ {
+  "id": 125,
+  "day": "2019-10-02",
+  "asset": "iss060m262751237_10-2-19_In_flight_Interviews_for_CBSThisMorning_NewsCenterMaine",
+  "sha256": "e28d466e1dc6d9ffed4912300af5cf0b6b40731a33d45be6aa95a8c598c96a55",
+  "seconds": 1474.8,
+  "time": 875.174,
+  "end": 877.543,
+  "options": [
+   9,
+   8
+  ],
+  "key": "B",
+  "local": null,
+  "astra": "B",
+  "flag": true,
+  "frames": 22122,
+  "end_us": 1474702132
+ },
+ {
+  "id": 126,
+  "day": "2025-03-31",
+  "asset": "iss072m260901634_NASA_Astronaut_Anne_McClain_Talks_with_Fox13_News_Seattle_250331",
+  "sha256": "c410b2b55678888f1fd5f33a9ca3cc406c581d3d1e9de99ed1d6645f43bb2d8e",
+  "seconds": 1209.2,
+  "time": 580.846,
+  "end": 583.783,
+  "options": [
+   2016,
+   2018
+  ],
+  "key": "B",
+  "local": null,
+  "astra": "A",
+  "flag": true,
+  "alignment": {
+   "delta": 32.92,
+   "previous": null,
+   "retimed": "B",
+   "second_reader": "B",
+   "flag": false
+  },
+  "frames": 18138,
+  "end_us": 1209158730
+ },
+ {
+  "id": 127,
+  "day": "2024-05-03",
+  "asset": "iss071m261241559_Space_Station_Crew_Talks_with_Syracuse_com-The_Post-Standard_240503",
+  "sha256": "ecf6b5500843f6c7edda04734f68d2b55d14cd0a2a3f02ff6b655d818d467c7b",
+  "seconds": 1304.867,
+  "time": 1016.849,
+  "end": 1018.917,
+  "options": [
+   44,
+   42
+  ],
+  "key": "B",
+  "local": null,
+  "astra": "A",
+  "flag": true,
+  "alignment": {
+   "delta": 20.92,
+   "previous": null,
+   "retimed": "B",
+   "second_reader": "B",
+   "flag": false
+  },
+  "frames": 19573,
+  "end_us": 1304824943
+ },
+ {
+  "id": 128,
+  "day": "2022-10-24",
+  "asset": "jsc2022m000261_Expedition_68_JAXA_Saitama_Astronomical_Museum_221024",
+  "sha256": "7db41b685518d041386fb0493d3e734c6381b6a9661a7119e55856f375231b60",
+  "seconds": 1333.133,
+  "time": 472.438,
+  "end": 475.942,
+  "options": [
+   1998,
+   1996
+  ],
+  "key": "B",
+  "local": null,
+  "astra": "A",
+  "flag": true,
+  "alignment": {
+   "delta": 132.36,
+   "previous": null,
+   "retimed": "B",
+   "second_reader": "B",
+   "flag": false
+  },
+  "frames": 19997,
+  "end_us": 1333060408
+ },
+ {
+  "id": 129,
+  "day": "2023-12-11",
+  "asset": "iss070m263451407_Expedition_70_Astronaut_Mogensen_Talks_with_Nobel_Prize_Laureates_231210",
+  "sha256": "3ffcbfb371d09840b2f74936512de109e751d35fc8adb34b07485c2781a62365",
+  "seconds": 1189.0,
+  "time": 497.763,
+  "end": 500.7,
+  "options": [
+   27,
+   25
+  ],
+  "key": "B",
+  "local": null,
+  "astra": "B",
+  "flag": true,
+  "alignment": {
+   "delta": 127.38,
+   "previous": null,
+   "retimed": "B",
+   "second_reader": "B",
+   "flag": false
+  },
+  "frames": 17835,
+  "end_us": 1188910930
+ },
+ {
+  "id": 130,
+  "day": "2024-04-19",
+  "asset": "iss071m261101619_Astronaut_Matt_Dominick_Talks_with_University_of_San_Diego_240419",
+  "sha256": "a4d43ff9fd789113ec97de15b418b09fbe6debe7e9fe9cfb718222310970a034",
+  "seconds": 1064.4,
+  "time": 232.432,
+  "end": 234.367,
+  "options": [
+   200,
+   199
+  ],
+  "key": "A",
+  "local": null,
+  "astra": "A",
+  "flag": true,
+  "frames": 15966,
+  "end_us": 1064359093
+ },
+ {
+  "id": 131,
+  "day": "2025-04-16",
+  "asset": "iss072m261061434_NASA_Astronaut_Don_Pettit_Talks_with_KOIN-TV_Portland_Oregon_250416",
+  "sha256": "dd25c47fe908fd57315e5a72b3c1cc61155bae1b9ddc1a7dcf4d4779b1b5a469",
+  "seconds": 954.733,
+  "time": 770.236,
+  "end": 771.871,
+  "options": [
+   24,
+   25
+  ],
+  "key": "A",
+  "local": null,
+  "astra": "B",
+  "flag": true,
+  "alignment": {
+   "delta": 5.21,
+   "previous": null,
+   "retimed": "A",
+   "second_reader": "A",
+   "flag": false
+  },
+  "frames": 14321,
+  "end_us": 954668027
+ },
+ {
+  "id": 132,
+  "day": "2021-05-04",
+  "asset": "iss065m261241519_Expedition_65_GA_Tech_WXIA_210504",
+  "sha256": "3002e136abe71c0c87d14bdab6cc0c81a8be92afc1ee84ca97da7be2f8726cff",
+  "seconds": 1251.2,
+  "time": 945.878,
+  "end": 948.013,
+  "options": [
+   13,
+   12
+  ],
+  "key": "A",
+  "local": null,
+  "astra": "B",
+  "flag": true,
+  "alignment": {
+   "delta": 33.07,
+   "previous": null,
+   "retimed": "A",
+   "second_reader": "A",
+   "flag": false
+  },
+  "frames": 18768,
+  "end_us": 1251140408
+ },
+ {
+  "id": 133,
+  "day": "2021-12-29",
+  "asset": "iss066m263631758-Expedition_66_KGW_News_211229",
+  "sha256": "e81328bd71d9cf2999e3dc611b213215b42d20cda7083ef7b7dea5598572ac0e",
+  "seconds": 1133.4,
+  "time": 432.932,
+  "end": 435.334,
+  "options": [
+   164,
+   165
+  ],
+  "key": "B",
+  "local": null,
+  "astra": "B",
+  "flag": true,
+  "alignment": {
+   "delta": 39.79,
+   "previous": null,
+   "retimed": "B",
+   "second_reader": "B",
+   "flag": false
+  },
+  "frames": 17001,
+  "end_us": 1133368798
+ },
+ {
+  "id": 134,
+  "day": "2021-06-01",
+  "asset": "iss065m261521519_Expedition_65_People_Magazine_210601",
+  "sha256": "12438a7cf60483d30a0b4c79933fe1b90a60bf2453a64bb96115c5746775311d",
+  "seconds": 1144.933,
+  "time": 547.947,
+  "end": 550.116,
+  "options": [
+   20,
+   19
+  ],
+  "key": "A",
+  "local": null,
+  "astra": "A",
+  "flag": true,
+  "alignment": {
+   "delta": 35.02,
+   "previous": null,
+   "retimed": "A",
+   "second_reader": "A",
+   "flag": false
+  },
+  "frames": 17174,
+  "end_us": 1144885896
+ },
+ {
+  "id": 135,
+  "day": "2024-10-24",
+  "asset": "iss072m262981438_NASA_Astronaut_Butch_Wilmore_Talks_with_City_Cast_Nashville_241024",
+  "sha256": "6434a9f82c76e4cab692c43d042c83067e490b680d64763831a9ed7b32d6f408",
+  "seconds": 1235.667,
+  "time": 477.81,
+  "end": 479.178,
+  "options": [
+   61,
+   60
+  ],
+  "key": "B",
+  "local": null,
+  "astra": "B",
+  "flag": true,
+  "alignment": {
+   "delta": 90.03,
+   "previous": null,
+   "retimed": "B",
+   "second_reader": "B",
+   "flag": false
+  },
+  "frames": 18535,
+  "end_us": 1235629478
+ },
+ {
+  "id": 136,
+  "day": "2019-07-10",
+  "asset": "iss060m261911444_Expedition_60_InFlight_with_BBC_World_News_and_WRAL-TV_2019_0710",
+  "sha256": "5e426e7229df2afc378304c0f3aba7e232a59239ea62db5e597ba40e256c59f5",
+  "seconds": 1530.4,
+  "time": 1115.447,
+  "end": 1117.783,
+  "options": [
+   20,
+   18
+  ],
+  "key": "A",
+  "local": null,
+  "astra": "A",
+  "flag": true,
+  "frames": 22956,
+  "end_us": 1530337143
+ },
+ {
+  "id": 137,
+  "day": "2024-07-17",
+  "asset": "iss071m261991604_Expedition71_Space_Station_Crew_talks_with_SpectrumNews1_240717",
+  "sha256": "e7e81cdc85940b1e24973f7c43353e5e76ed263d89df68ac984bad92b4f60763",
+  "seconds": 1061.933,
+  "time": 12.212,
+  "end": 16.449,
+  "options": [
+   1,
+   3
+  ],
+  "key": "A",
+  "local": null,
+  "astra": "A",
+  "flag": true,
+  "frames": 15929,
+  "end_us": 1061851338
+ },
+ {
+  "id": 138,
+  "day": "2021-03-26",
+  "asset": "iss064m260851459_SpaceCast_Weekly_210326",
+  "sha256": "7ac5b13ef785f7d37236a843f3429854004f33ef3faa123541fd283ec1baa3ca",
+  "seconds": 1743.333,
+  "time": 109.409,
+  "end": 112.345,
+  "options": [
+   20,
+   18
+  ],
+  "key": "B",
+  "local": "B",
+  "astra": "B",
+  "flag": false,
+  "frames": 26150,
+  "end_us": 1743310567
+ },
+ {
+  "id": 139,
+  "day": "2022-01-28",
+  "asset": "iss066m260281639_Expedition_66_Inflight_Telangana_Today_and_KWWL-TV_220128",
+  "sha256": "2595c4a82f84b7f65a59b48de8c7c74cb8bc12f41fc82c5d2b76e40ee7a4a964",
+  "seconds": 1545.533,
+  "time": 41.274,
+  "end": 43.61,
+  "options": [
+   299,
+   300
+  ],
+  "key": "B",
+  "local": null,
+  "astra": "B",
+  "flag": true,
+  "frames": 23183,
+  "end_us": 1545476553
+ },
+ {
+  "id": 140,
+  "day": "2020-06-08",
+  "asset": "iss063m261601529_Expedition_63_InFlight_with_ABC_and_NBC_200608",
+  "sha256": "ed283bfdb95b86897c271d4d73a45fb533b85ff244b87db4844df977c50c3089",
+  "seconds": 1253.6,
+  "time": 939.204,
+  "end": 943.208,
+  "options": [
+   39,
+   41
+  ],
+  "key": "A",
+  "local": null,
+  "astra": "A",
+  "flag": true,
+  "alignment": {
+   "delta": 6.1,
+   "previous": null,
+   "retimed": "A",
+   "second_reader": "A",
+   "flag": false
+  },
+  "frames": 18804,
+  "end_us": 1253555283
+ },
+ {
+  "id": 141,
+  "day": "2023-02-15",
+  "asset": "iss068m260461235_Expedition_68_JAXA_Recruitment_230215",
+  "sha256": "9170c440ea8af133b9f3414a9fe83df38856c7b4e89e6cf860b03cbb947af34f",
+  "seconds": 1067.667,
+  "time": 376.743,
+  "end": 380.379,
+  "options": [
+   31,
+   30
+  ],
+  "key": "B",
+  "local": "B",
+  "astra": "B",
+  "flag": false,
+  "alignment": {
+   "delta": 7.06,
+   "previous": "B",
+   "retimed": "B",
+   "second_reader": "B",
+   "flag": false
+  },
+  "frames": 16015,
+  "end_us": 1067609887
+ },
+ {
+  "id": 142,
+  "day": "2019-09-23",
+  "asset": "iss061m262661959_Soyuz_rollout_and_interviews_2019_0923",
+  "sha256": "cc89977d14734d567582ace9df43df27efc3a5eb1f1578c1de22fb117736d8dc",
+  "seconds": 1109.667,
+  "time": 526.926,
+  "end": 531.43,
+  "options": [
+   2001,
+   2000
+  ],
+  "key": "B",
+  "local": null,
+  "astra": "B",
+  "flag": true,
+  "alignment": {
+   "delta": 63.25,
+   "previous": null,
+   "retimed": "B",
+   "second_reader": "B",
+   "flag": false
+  },
+  "frames": 16645,
+  "end_us": 1109591565
+ },
+ {
+  "id": 143,
+  "day": "2025-07-14",
+  "asset": "iss073m261951403_NASA_Astronauts_Discuss_Life_In_Space_With_Florida_Students_250714",
+  "sha256": "d4f04afafc37ee9c8c03e2f16c84cff266dbba34f9109f23e875d836298c5ec3",
+  "seconds": 1264.667,
+  "time": 223.69,
+  "end": 225.592,
+  "options": [
+   251,
+   250
+  ],
+  "key": "B",
+  "local": null,
+  "astra": "B",
+  "flag": true,
+  "frames": 18970,
+  "end_us": 1264607982
+ },
+ {
+  "id": 144,
+  "day": "2024-03-28",
+  "asset": "iss070m260881513_Expedition_70_Station_Crew_Talks_with_Women_in_Aerospace_Engineering_Conference_240328",
+  "sha256": "5778b14bcc92889273880bcfb461e423b57a3436b044f39c7bd8b98f588ac86e",
+  "seconds": 1534.267,
+  "time": 446.312,
+  "end": 449.415,
+  "options": [
+   2010,
+   2008
+  ],
+  "key": "A",
+  "local": null,
+  "astra": "A",
+  "flag": true,
+  "alignment": {
+   "delta": 82.28,
+   "previous": null,
+   "retimed": "A",
+   "second_reader": "A",
+   "flag": false
+  },
+  "frames": 23014,
+  "end_us": 1534238095
+ },
+ {
+  "id": 145,
+  "day": "2019-03-12",
+  "asset": "iss058m260711959_NTV_VF_Expedition_59-60_Crew_Prepares_for_Launch_in_Kazakhstan_767361",
+  "sha256": "2b6ecea372783c3a6e45fc153d83f58cd16ac503e4b0e03857791ba9b872e918",
+  "seconds": 1800.933,
+  "time": 1411.176,
+  "end": 1414.412,
+  "options": [
+   23,
+   22
+  ],
+  "key": "B",
+  "local": null,
+  "astra": "A",
+  "flag": true,
+  "alignment": {
+   "delta": -129.82,
+   "previous": null,
+   "retimed": "B",
+   "second_reader": "B",
+   "flag": true
+  },
+  "frames": 27014,
+  "end_us": 1800896054
+ },
+ {
+  "id": 146,
+  "day": "2023-04-04",
+  "asset": "jsc2023m000098_Artemis_II_Crew_Talks_with_Media_230404",
+  "sha256": "700382c42da5762db2ab5d217a8242e48e83d602ce7a41c356dcc2a8297c5a58",
+  "seconds": 455.667,
+  "time": 274.707,
+  "end": 276.442,
+  "options": [
+   16,
+   18
+  ],
+  "key": "B",
+  "local": null,
+  "astra": "B",
+  "flag": true,
+  "alignment": {
+   "delta": 7.61,
+   "previous": null,
+   "retimed": "B",
+   "second_reader": "B",
+   "flag": false
+  },
+  "frames": 6835,
+  "end_us": 455624762
+ },
+ {
+  "id": 147,
+  "day": "2024-05-14",
+  "asset": "iss071m261351614_Space_Station_Crew_Answers_Tucson_AZ_Student_Questions_240514",
+  "sha256": "b18b69d47d25314e3a13348066ca02c4cd2004d786ea388ea146a5234a5c765d",
+  "seconds": 1020.6,
+  "time": 157.323,
+  "end": 160.059,
+  "options": [
+   252,
+   250
+  ],
+  "key": "B",
+  "local": null,
+  "astra": "B",
+  "flag": true,
+  "alignment": {
+   "delta": 27.48,
+   "previous": null,
+   "retimed": "B",
+   "second_reader": "B",
+   "flag": false
+  },
+  "frames": 15309,
+  "end_us": 1020519819
+ },
+ {
+  "id": 148,
+  "day": "2021-05-06",
+  "asset": "jsc2021m000154_Expedition_65_Inflight_WCCO_US_Military_210506",
+  "sha256": "bb33c27c2c5c9d02389cda840c1c0d76094f481e02221c32c987030a38593485",
+  "seconds": 1190.067,
+  "time": 717.75,
+  "end": 721.687,
+  "options": [
+   20,
+   22
+  ],
+  "key": "B",
+  "local": null,
+  "astra": "A",
+  "flag": true,
+  "alignment": {
+   "delta": 31.03,
+   "previous": null,
+   "retimed": "B",
+   "second_reader": "B",
+   "flag": false
+  },
+  "frames": 17851,
+  "end_us": 1190025488
+ },
+ {
+  "id": 149,
+  "day": "2025-05-27",
+  "asset": "iss073m261471723_Space_Station_Astronaut_Discusses_Life_In_Space_With_Washington_Students_250527",
+  "sha256": "f59121ebd750599b19033b956a82d5a876228dd88bccede2a3f2967c6f13e45d",
+  "seconds": 1297.2,
+  "time": 624.957,
+  "end": 627.026,
+  "options": [
+   1,
+   2
+  ],
+  "key": "A",
+  "local": null,
+  "astra": "A",
+  "flag": true,
+  "alignment": {
+   "delta": 62.07,
+   "previous": null,
+   "retimed": "A",
+   "second_reader": "A",
+   "flag": false
+  },
+  "frames": 19458,
+  "end_us": 1297200000
+ },
+ {
+  "id": 150,
+  "day": "2020-05-21",
+  "asset": "iss063m261421458_EXP_63_InFlight_Discovery_Cbs_Chronicle_200521",
+  "sha256": "71aea5cceb9ea89f5562d7630ada67d79e9f5c2866283ee06221d36bf84cc89a",
+  "seconds": 1655.533,
+  "time": 1112.644,
+  "end": 1115.747,
+  "options": [
+   42,
+   40
+  ],
+  "key": "B",
+  "local": null,
+  "astra": "B",
+  "flag": true,
+  "alignment": {
+   "delta": 29.41,
+   "previous": null,
+   "retimed": "B",
+   "second_reader": "B",
+   "flag": false
+  },
+  "frames": 24833,
+  "end_us": 1655446259
+ },
+ {
+  "id": 151,
+  "day": "2025-03-05",
+  "asset": "iss072m260641753_Space_Station_Crew_Talks_with_The_Achievery_250305",
+  "sha256": "a7885768e5f04747a88ce61fea9227d6d95b16db2c7a463f796ba48087a0b998",
+  "seconds": 1118.533,
+  "time": 132.532,
+  "end": 136.569,
+  "options": [
+   3,
+   5
+  ],
+  "key": "B",
+  "local": null,
+  "astra": "B",
+  "flag": true,
+  "alignment": {
+   "delta": 43.73,
+   "previous": null,
+   "retimed": "B",
+   "second_reader": "B",
+   "flag": false
+  },
+  "frames": 16778,
+  "end_us": 1118508027
+ },
+ {
+  "id": 152,
+  "day": "2022-03-25",
+  "asset": "iss066m260831429_Expedition_66_Vande_Hei_PAO_Interview_220324",
+  "sha256": "452b348d328f8d51be93bb5dad3d032afe45a0786d79d653780ad2749d6a23a6",
+  "seconds": 1077.2,
+  "time": 514.28,
+  "end": 517.667,
+  "options": [
+   21,
+   19
+  ],
+  "key": "B",
+  "local": "B",
+  "astra": "B",
+  "flag": false,
+  "frames": 16158,
+  "end_us": 1077176508
+ },
+ {
+  "id": 153,
+  "day": "2023-12-27",
+  "asset": "iss070m263611624_Expedition_70_Space_Station_Crew_Talks_with_KCTV_Kansas_City_Missouri_231227",
+  "sha256": "cc8bc8ccff00f3be296febdffe9b7bb20542248b34079a0bcf2484f9fbcf4828",
+  "seconds": 1285.6,
+  "time": 113.279,
+  "end": 116.916,
+  "options": [
+   9003,
+   9005
+  ],
+  "key": "B",
+  "local": null,
+  "astra": "A",
+  "flag": true,
+  "alignment": {
+   "delta": 23.53,
+   "previous": null,
+   "retimed": null,
+   "second_reader": "B",
+   "flag": true
+  },
+  "frames": 19284,
+  "end_us": 1285505941
+ },
+ {
+  "id": 154,
+  "day": "2025-01-27",
+  "asset": "iss072m260271634_NASA_Astronaut_Suni_Williams_Talks_with_Needham_High_School_in_Massachusetts_250127",
+  "sha256": "dfbc409716589ab9cd74c8513ec4f10e5e896f9fdc6dbfc1e6905564967738fd",
+  "seconds": 1214.2,
+  "time": 1066.999,
+  "end": 1070.169,
+  "options": [
+   87,
+   85
+  ],
+  "key": "A",
+  "local": null,
+  "astra": "A",
+  "flag": true,
+  "frames": 18213,
+  "end_us": 1214174240
+ },
+ {
+  "id": 155,
+  "day": "2023-08-11",
+  "asset": "iss069m262231429_Expedition_69_InFlight_Good_Morning_America_081123",
+  "sha256": "b0968a7bfee602f698782089d5d2f5534f865389a7bc29e04c4b2d01ceaf8a45",
+  "seconds": 1132.533,
+  "time": 204.804,
+  "end": 207.34,
+  "options": [
+   23,
+   25
+  ],
+  "key": "B",
+  "local": "B",
+  "astra": "B",
+  "flag": false,
+  "alignment": {
+   "delta": 5.06,
+   "previous": "B",
+   "retimed": "B",
+   "second_reader": "B",
+   "flag": false
+  },
+  "frames": 16988,
+  "end_us": 1132532880
+ },
+ {
+  "id": 156,
+  "day": "2025-08-20",
+  "asset": "iss073m262321459_NASA_Astronauts_Discuss_Life_In_Space_With_Minnesota_Students_250820",
+  "sha256": "0c2bc48543d3364f5adf7f1b07cb07e710ad1b8d88031c1846fcb2622fa9059f",
+  "seconds": 1040.733,
+  "time": 909.074,
+  "end": 911.043,
+  "options": [
+   73,
+   72
+  ],
+  "key": "A",
+  "local": null,
+  "astra": "B",
+  "flag": true,
+  "alignment": {
+   "delta": 76.15,
+   "previous": null,
+   "retimed": "A",
+   "second_reader": "A",
+   "flag": false
+  },
+  "frames": 15611,
+  "end_us": 1040674739
+ },
+ {
+  "id": 157,
+  "day": "2025-05-20",
+  "asset": "Iss073m261401418_Space_Station_Astronauts_Discuss_Life_In_Space_With_New_York_Students_250520",
+  "sha256": "d12fb2877e3f7405531eb504f1078ef5fca59b80ad9fffc36dd2db2def94d564",
+  "seconds": 1243.267,
+  "time": 79.546,
+  "end": 81.614,
+  "options": [
+   201,
+   200
+  ],
+  "key": "B",
+  "local": null,
+  "astra": "B",
+  "flag": true,
+  "alignment": {
+   "delta": 61.95,
+   "previous": null,
+   "retimed": "B",
+   "second_reader": "B",
+   "flag": false
+  },
+  "frames": 18649,
+  "end_us": 1243245624
+ },
+ {
+  "id": 158,
+  "day": "2023-07-13",
+  "asset": "iss069m261941544_Expedition_69_InFlight_with_CongressionalHispanicCaucus_230713",
+  "sha256": "95399428b519d9c9317193c5a0d3fa1140d335d6bc375621c5c406be5aeb0027",
+  "seconds": 1124.467,
+  "time": 894.159,
+  "end": 896.262,
+  "options": [
+   14,
+   12
+  ],
+  "key": "B",
+  "local": null,
+  "astra": "B",
+  "flag": true,
+  "alignment": {
+   "delta": 36.03,
+   "previous": null,
+   "retimed": "B",
+   "second_reader": "B",
+   "flag": false
+  },
+  "frames": 16867,
+  "end_us": 1124452336
+ },
+ {
+  "id": 159,
+  "day": "2020-04-06",
+  "asset": "iss063m260971959_NTV-Video_File_Expedition-63_Crew_Activities_200406",
+  "sha256": "c840b9b4a80da7216eee387219d0ae082d644423a837552069a88921b9032466",
+  "seconds": 921.333,
+  "time": 385.418,
+  "end": 388.387,
+  "options": [
+   20,
+   21
+  ],
+  "key": "A",
+  "local": null,
+  "astra": "A",
+  "flag": true,
+  "frames": 13820,
+  "end_us": 921231293
+ },
+ {
+  "id": 160,
+  "day": "2025-05-23",
+  "asset": "iss073m261431413_Space_Station_Astronaut_Discusses_Life_In_Space_With_Ohio_Students_250523",
+  "sha256": "b8d2455f693cdd1ca95ac094de3364a208eca956163c2149d3856e2592bf3086",
+  "seconds": 1312.933,
+  "time": 1053.252,
+  "end": 1054.319,
+  "options": [
+   98,
+   100
+  ],
+  "key": "B",
+  "local": null,
+  "astra": "B",
+  "flag": true,
+  "alignment": {
+   "delta": 112.92,
+   "previous": null,
+   "retimed": "B",
+   "second_reader": "B",
+   "flag": false
+  },
+  "frames": 19694,
+  "end_us": 1312905488
+ },
+ {
+  "id": 161,
+  "day": "2019-12-27",
+  "asset": "iss061m263611103_2019_1227_Christina_Koch_Record_Breaking_Spaceflight_Live_Interviews",
+  "sha256": "669e47a86fee2d30e840e1cc20dd6f9bf1c8a035090c6d1af0b0786dce369f66",
+  "seconds": 1721.933,
+  "time": 132.198,
+  "end": 133.833,
+  "options": [
+   327,
+   328
+  ],
+  "key": "B",
+  "local": null,
+  "astra": "B",
+  "flag": true,
+  "frames": 25829,
+  "end_us": 1721855329
+ },
+ {
+  "id": 162,
+  "day": "2023-07-05",
+  "asset": "iss069m261861359_Expedition_69_Robot_Brains_Podcast_230705",
+  "sha256": "25ded42a4618426be58482c7caacaed7feb2d43a58667c552489d78f36c2cc52",
+  "seconds": 1249.667,
+  "time": 760.226,
+  "end": 763.462,
+  "options": [
+   99,
+   100
+  ],
+  "key": "B",
+  "local": null,
+  "astra": "B",
+  "flag": true,
+  "alignment": {
+   "delta": 9.16,
+   "previous": null,
+   "retimed": "B",
+   "second_reader": "B",
+   "flag": false
+  },
+  "frames": 18745,
+  "end_us": 1249561451
+ },
+ {
+  "id": 163,
+  "day": "2025-08-27",
+  "asset": "iss073m262391414_NASA_Astronaut_Discusses_Life_In_Space_With_Ohio_Students_250827",
+  "sha256": "ba4465f86a2d13e9443495227f86c8c5b020a40bfd45c6b84f413d37f633a128",
+  "seconds": 1278.467,
+  "time": 1037.269,
+  "end": 1038.704,
+  "options": [
+   44,
+   45
+  ],
+  "key": "B",
+  "local": null,
+  "astra": "B",
+  "flag": true,
+  "alignment": {
+   "delta": 13.34,
+   "previous": null,
+   "retimed": "B",
+   "second_reader": "B",
+   "flag": false
+  },
+  "frames": 19177,
+  "end_us": 1278323220
+ },
+ {
+  "id": 164,
+  "day": "2019-03-15",
+  "asset": "iss059m260732159_NTV_VF_Exp59-60_Soyuz_MS-12_Launch_786406",
+  "sha256": "2ec1f8e377af51c880fe531d44483f82e0fbbbd487b1da31065b1fb909b2b854",
+  "seconds": 1859.667,
+  "time": 57.86,
+  "end": 63.549,
+  "options": [
+   52,
+   54
+  ],
+  "key": "B",
+  "local": null,
+  "astra": "B",
+  "flag": false,
+  "frames": 27895,
+  "end_us": 1859596100
+ },
+ {
+  "id": 165,
+  "day": "2025-05-05",
+  "asset": "iss073m261251438_Space_Station_Astronauts_Discuss_Life_In_Space_With_Texas_Students_250505",
+  "sha256": "815728c9ec3218b883cf4a383bd58e0bcded9c0e09e24352555976246debd657",
+  "seconds": 1285.4,
+  "time": 1019.451,
+  "end": 1020.586,
+  "options": [
+   199,
+   200
+  ],
+  "key": "B",
+  "local": null,
+  "astra": "B",
+  "flag": true,
+  "alignment": {
+   "delta": 62.6,
+   "previous": null,
+   "retimed": "B",
+   "second_reader": "B",
+   "flag": false
+  },
+  "frames": 19281,
+  "end_us": 1285320181
+ },
+ {
+  "id": 166,
+  "day": "2024-04-18",
+  "asset": "iss071m261091400_Astronaut_Jeanette_Epps_Answers_Syracuse_Student_Questions_240418",
+  "sha256": "5620f8b920ca50c8e84850a78e043045441ea952e13d803bc24ef97b5d264f25",
+  "seconds": 1138.267,
+  "time": 410.443,
+  "end": 412.678,
+  "options": [
+   30,
+   31
+  ],
+  "key": "A",
+  "local": null,
+  "astra": "A",
+  "flag": true,
+  "alignment": {
+   "delta": 9.19,
+   "previous": null,
+   "retimed": "A",
+   "second_reader": "A",
+   "flag": false
+  },
+  "frames": 17074,
+  "end_us": 1138198549
+ },
+ {
+  "id": 167,
+  "day": "2023-03-07",
+  "asset": "jsc2023m000082_Expedition_68_Astronaut_Frank_Rubio_Talks_with_TelevisaUnivision_230307",
+  "sha256": "fd471d108e0675c7c426d210b7c5b79a739722625bb82801573b5b0e21f52dab",
+  "seconds": 1290.2,
+  "time": 219.152,
+  "end": 222.889,
+  "options": [
+   14,
+   12
+  ],
+  "key": "B",
+  "local": null,
+  "astra": "A",
+  "flag": true,
+  "frames": 19353,
+  "end_us": 1290149932
+ },
+ {
+  "id": 168,
+  "day": "2020-07-24",
+  "asset": "iss063m262061434_Expedition_63_Inflight_interview_with_Yahoo_Finance_KPRC-TV_200724",
+  "sha256": "a28bcbacc8a098e8437837fefd81bbb9a88ce226ba0300977cab8a80b93fa586",
+  "seconds": 1047.4,
+  "time": 363.396,
+  "end": 369.302,
+  "options": [
+   11,
+   9
+  ],
+  "key": "A",
+  "local": null,
+  "astra": "B",
+  "flag": true,
+  "alignment": {
+   "delta": 26.99,
+   "previous": null,
+   "retimed": "A",
+   "second_reader": "A",
+   "flag": false
+  },
+  "frames": 15711,
+  "end_us": 1047362086
+ },
+ {
+  "id": 169,
+  "day": "2022-01-05",
+  "asset": "iss066m260051408_Expedition_66_PAO_Grant_Larson_220105",
+  "sha256": "af0c622efcf8b8a185e96d83d8583e156dd31755bce14f95c5d36fcf3c21de4e",
+  "seconds": 1263.133,
+  "time": 47.38,
+  "end": 50.216,
+  "options": [
+   2009,
+   2010
+  ],
+  "key": "A",
+  "local": null,
+  "astra": "A",
+  "flag": true,
+  "alignment": {
+   "delta": 29.89,
+   "previous": null,
+   "retimed": "A",
+   "second_reader": "A",
+   "flag": false
+  },
+  "frames": 18947,
+  "end_us": 1263029025
+ },
+ {
+  "id": 170,
+  "day": "2023-03-20",
+  "asset": "iss068m260791539_Expedition_68_InFlight_NPR_All_Things_Considered_230320",
+  "sha256": "a8a8fc541a5475ed0d0850e735dcdc19724586cbe87a792f59bb011bfa30ab5f",
+  "seconds": 1163.733,
+  "time": 140.54,
+  "end": 142.509,
+  "options": [
+   13,
+   11
+  ],
+  "key": "B",
+  "local": null,
+  "astra": "A",
+  "flag": true,
+  "frames": 17456,
+  "end_us": 1163647619
+ },
+ {
+  "id": 171,
+  "day": "2025-04-29",
+  "asset": "iss073m261191608_NASA_Astronaut_Jonny_Kim_Discusses_Life_In_Space_With_California_Students_250429",
+  "sha256": "4fac21c7ccb0e033808483a905ff2b24cd74f73230b40bd05994ea22e4d40ba3",
+  "seconds": 1310.133,
+  "time": 1041.907,
+  "end": 1043.308,
+  "options": [
+   72,
+   73
+  ],
+  "key": "B",
+  "local": null,
+  "astra": "B",
+  "flag": true,
+  "alignment": {
+   "delta": 88.88,
+   "previous": null,
+   "retimed": "B",
+   "second_reader": "B",
+   "flag": false
+  },
+  "frames": 19652,
+  "end_us": 1310119093
+ },
+ {
+  "id": 172,
+  "day": "2025-09-05",
+  "asset": "iss073m262481319_NASA_JAXA_Astronauts_Discuss_Life_In_Space_With_New_York_Students_250905",
+  "sha256": "926080d4dd6eed428654242c75cc5583cac32eee4ec39f4c5d4eb840514d1a8c",
+  "seconds": 883.4,
+  "time": 181.18,
+  "end": 184.083,
+  "options": [
+   2018,
+   2017
+  ],
+  "key": "B",
+  "local": "B",
+  "astra": "B",
+  "flag": false,
+  "frames": 13251,
+  "end_us": 883305351
+ },
+ {
+  "id": 173,
+  "day": "2023-04-12",
+  "asset": "iss069m261021754_Expedition_69_InFlight_UAE_Media_230412",
+  "sha256": "2ca170b20935edb311973f45093d83eeffa89c1feb39a18a2601e84343087e5c",
+  "seconds": 1437.0,
+  "time": 320.286,
+  "end": 322.088,
+  "options": [
+   39,
+   40
+  ],
+  "key": "B",
+  "local": null,
+  "astra": "B",
+  "flag": true,
+  "alignment": {
+   "delta": 41.58,
+   "previous": null,
+   "retimed": "B",
+   "second_reader": "B",
+   "flag": false
+  },
+  "frames": 21555,
+  "end_us": 1436900045
+ },
+ {
+  "id": 174,
+  "day": "2025-04-21",
+  "asset": "Iss073m261111553_NASA_Astronaut_Discusses_Life_In_Space_With_Colorado_Students_250421",
+  "sha256": "6057082f400fc809cdc64e91ac045cf06debb75e454523a5a43a748f8150d9e5",
+  "seconds": 1275.733,
+  "time": 257.223,
+  "end": 258.758,
+  "options": [
+   200,
+   201
+  ],
+  "key": "A",
+  "local": null,
+  "astra": "A",
+  "flag": true,
+  "alignment": {
+   "delta": 59.92,
+   "previous": null,
+   "retimed": "A",
+   "second_reader": "A",
+   "flag": false
+  },
+  "frames": 19136,
+  "end_us": 1275733333
+ },
+ {
+  "id": 175,
+  "day": "2020-02-04",
+  "asset": "iss061m260351124_EXP_61_PAO_InFlight_Koch_2020_0204",
+  "sha256": "5ea2772a67730bdd9a3b3ac3b98a759aabfd33b73d9d2951b96f764af5aaa15e",
+  "seconds": 1740.333,
+  "time": 1607.072,
+  "end": 1609.007,
+  "options": [
+   41,
+   40
+  ],
+  "key": "B",
+  "local": null,
+  "astra": "B",
+  "flag": true,
+  "alignment": {
+   "delta": 30.75,
+   "previous": null,
+   "retimed": "B",
+   "second_reader": "B",
+   "flag": false
+  },
+  "frames": 26105,
+  "end_us": 1740333333
+ },
+ {
+  "id": 176,
+  "day": "2006-01-15",
+  "asset": "ksc_011506_nh_weaver9",
+  "sha256": "1729df96b9adc23455c2fac619544db05b22b721a1a636838422865826f462db",
+  "seconds": 168.867,
+  "time": 62.0,
+  "end": 68.0,
+  "options": [
+   11,
+   10
+  ],
+  "key": "B",
+  "local": "B",
+  "astra": "B",
+  "flag": false,
+  "frames": 2533,
+  "end_us": 168811882
+ },
+ {
+  "id": 177,
+  "day": "2013-01-31",
+  "asset": "GSFC_20130131_Landsat_m11202_Chesapeake",
+  "sha256": "bfed9bd8a92e9de717ef9d38ded4321dd2404d94f3f11ea9a4d9901acd0aeecb",
+  "seconds": 266.733,
+  "time": 49.87,
+  "end": 54.93,
+  "options": [
+   92,
+   90
+  ],
+  "key": "B",
+  "local": "B",
+  "astra": "B",
+  "flag": false,
+  "frames": 4001,
+  "end_us": 266707211
+ },
+ {
+  "id": 178,
+  "day": "2004-06-25",
+  "asset": "ksc_062504_scup",
+  "sha256": "d39a09a5b140fdb7652468a6d9253178bbf1a49834e3e2994d587a0bd10a4130",
+  "seconds": 82.384,
+  "time": 18.0,
+  "end": 24.0,
+  "options": [
+   1,
+   3
+  ],
+  "key": "B",
+  "local": "B",
+  "astra": "B",
+  "flag": false,
+  "frames": 1222,
+  "end_us": 81466667
+ },
+ {
+  "id": 179,
+  "day": "2006-01-17",
+  "asset": "ksc_011706_nh_stern",
+  "sha256": "2cfe0fc944f620df188235f55940b376ff785334ad1e2f70f783a52b1a93f418",
+  "seconds": 337.2,
+  "time": 43.0,
+  "end": 49.0,
+  "options": [
+   84,
+   85
+  ],
+  "key": "A",
+  "local": "A",
+  "astra": "A",
+  "flag": false,
+  "frames": 5058,
+  "end_us": 337110113
+ },
+ {
+  "id": 180,
+  "day": "2006-01-15",
+  "asset": "ksc_011506_nh_weaver3",
+  "sha256": "e1f062ae4082092e3e9dd97ca4ffbfbcc632ae39a94e4876ad08222f34f9d17e",
+  "seconds": 79.533,
+  "time": 20.0,
+  "end": 25.0,
+  "options": [
+   72,
+   70
+  ],
+  "key": "B",
+  "local": "B",
+  "astra": "B",
+  "flag": false,
+  "frames": 1193,
+  "end_us": 79533333
+ }
+]

@@ -1,0 +1,12 @@
+{
+  "n": 107,
+  "dates": 106,
+  "first_reader_correct": 87,
+  "second_reader_correct": 107,
+  "first_reader_flags": 97,
+  "second_reader_flags": 7,
+  "short_recovered": 11,
+  "retimed_recovered": 98,
+  "gained": 87,
+  "lost": 0
+}

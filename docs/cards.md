@@ -2,7 +2,7 @@
 
 **No.** In the primary test, GPT-6.3 Astra matched 43 of 63 starting-card records. Adaptive fusion matched 38, two more than fixed fusion. It corrected three Astra errors and introduced eight. A constant prediction of “matches the card” would score 39.
 
-[Offline explorer](https://github.com/felipelobomotta-blip/lie-to-me/releases/download/v0.23.0/Lie-To-Me-Benchmark.html) · [Locked primary protocol](card-protocol.md) · [Primary results](../reports/cards-v19.json) · [Follow-up protocol](card-followup.md) · [Follow-up results](../reports/guarded-v19.json)
+[Offline explorer](https://github.com/felipelobomotta-blip/lie-to-me/releases/download/v0.24.0/Lie-To-Me-Benchmark.html) · [Locked primary protocol](card-protocol.md) · [Primary results](../reports/cards-v19.json) · [Follow-up protocol](card-followup.md) · [Follow-up results](../reports/guarded-v19.json)
 
 ## What was verified
 

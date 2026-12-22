@@ -1,6 +1,6 @@
 # Evaluation · 17 December 2026
 
-[New comparison on 160 interview claims, dialogue model and retrieval results](dialogue.md)
+[Numeric quote check on 180 recordings](recordings.md) · [Comparison on 160 interview claims, dialogue model and retrieval results](dialogue.md)
 
 [Plan recorded before measurement](protocol.md) · [Paired summary](../reports/v15-paired.json) · [Raw reference counts](../reports/validacao-ptbr.json)
 

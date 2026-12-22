@@ -144,6 +144,31 @@ class Loopback(unittest.TestCase):
             self.assertEqual(self.send(path, {"op": "status"})[0], 503)
             binary.assert_called_once()
 
+    def test_mcp_origin_and_revocation(self):
+        from lightman.companion import bridge
+
+        path = "/api/studio/companion"
+        request = {"op": "open", "confirm": True}
+        self.assertEqual(self.send(path, request, "https://example.org")[0], 403)
+        self.assertEqual(self.send(path, {"op": "open"})[0], 403)
+        _, _, data = self.send(path, request)
+        session = json.loads(data)
+        route = "/mcp/" + session["token"]
+        rpc = dict(jsonrpc="2.0", method="tools/list", id=1)
+        try:
+            self.assertEqual(self.send(route)[0], 405)
+            self.assertEqual(self.send(route, rpc, "https://example.org")[0], 403)
+            self.assertEqual(self.send(route, rpc)[0], 200)
+            self.assertEqual(
+                self.send(
+                    route, dict(jsonrpc="2.0", method="notifications/initialized")
+                )[::2],
+                (202, b""),
+            )
+        finally:
+            bridge.control({"op": "close", "owner": session["owner"]})
+        self.assertEqual(self.send(route, rpc)[0], 404)
+
     def test_local_records(self):
         path = "/api/studio/compare"
         payload = dict(

@@ -1,0 +1,40 @@
+{
+  "primary": {
+    "n": 180,
+    "dates": 157,
+    "astra_correct": 155,
+    "resolved": 56,
+    "local_correct": 56,
+    "assisted_correct": 155,
+    "wins": 0,
+    "losses": 0,
+    "delta": 0.0,
+    "mcnemar": 1.0,
+    "day_p": 1.0,
+    "day_ci95": [
+      0.0,
+      0.0
+    ],
+    "supported": false
+  },
+  "flagged": 121,
+  "exploratory_unflagged": {
+    "n": 59,
+    "dates": 41,
+    "astra_correct": 59,
+    "resolved": 55,
+    "local_correct": 55,
+    "assisted_correct": 59,
+    "wins": 0,
+    "losses": 0,
+    "delta": 0.0,
+    "mcnemar": 1.0,
+    "day_p": 1.0,
+    "day_ci95": [
+      0.0,
+      0.0
+    ],
+    "supported": false
+  },
+  "hours": 53.0656397222222
+}

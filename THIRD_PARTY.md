@@ -38,3 +38,7 @@ Setup downloads two SHA-256 checked files from [ONNX Community's quantized expor
 The included classifier coefficients were trained on DECODE. LIAR2 and BEIR SciFact were used for research evaluation. The [study](docs/dialogue.md) links the original datasets and metrics. Their respective source terms still apply. No source articles, LIAR2 transcripts or DECODE dialogues are bundled.
 
 The optional [Codex CLI](https://github.com/openai/codex) is supplied by the user. Account and plan terms apply. No provider client or credential is distributed here.
+
+## Interview recording audit
+
+Source IDs refer to the [NASA Image and Video Library](https://images.nasa.gov/). Use of source media remains subject to [NASA media guidelines](https://www.nasa.gov/nasa-brand-center/images-and-media/). The recording study distributes measurements, choices and identifiers only. No NASA endorsement is implied. Claude Code and Antigravity are optional user-installed clients. Their own authentication, plan limits and privacy rules apply.
