@@ -75,7 +75,7 @@ class Loopback(unittest.TestCase):
             for spec, expected in (
                 ("3-9", raw[3:10]),
                 ("-7", raw[-7:]),
-                (f"{len(raw)-7}-", raw[-7:]),
+                (f"{len(raw) - 7}-", raw[-7:]),
             ):
                 code, headers, body = self.send(url, byte_range="bytes=" + spec)
                 self.assertEqual(code, 206)
@@ -129,6 +129,21 @@ class Loopback(unittest.TestCase):
             self.assertEqual(len(json.loads(content)["pairs"]), expected)
         self.assertEqual(self.send("/api/studio/compare", {"text": "invalid"})[0], 400)
 
+    def test_plan_is_manual_and_same_origin(self):
+        from unittest.mock import patch
+
+        path = "/api/studio/plan"
+        with patch("start.plan.executable", return_value=None) as binary:
+            self.assertEqual(
+                self.send(path, {"op": "status"}, "https://example.org")[0], 403
+            )
+            self.assertEqual(
+                self.send(path, {"op": "review", "packet": "text"})[0], 400
+            )
+            binary.assert_not_called()
+            self.assertEqual(self.send(path, {"op": "status"})[0], 503)
+            binary.assert_called_once()
+
     def test_local_records(self):
         path = "/api/studio/compare"
         payload = dict(
@@ -169,7 +184,7 @@ class Loopback(unittest.TestCase):
             )
             lookup.assert_not_called()
             self.assertEqual(self.send(path, data)[0], 200)
-            lookup.assert_called_once_with("Public topic", "en")
+            lookup.assert_called_once_with("Public topic", "en", claim=data["claim"])
 
     def test_model_absence_keeps_literal_comparisons(self):
         from unittest.mock import patch

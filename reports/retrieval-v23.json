@@ -1,0 +1,10 @@
+{
+  "queries": 300,
+  "candidate_hits": 171,
+  "previous_hits_at_3": 132,
+  "revised_hits_at_3": 149,
+  "previous_mrr_at_3": 0.3749999999999999,
+  "revised_mrr_at_3": 0.4483333333333333,
+  "wins": 25,
+  "losses": 8
+}

@@ -1,4 +1,5 @@
 """Paired analysis on 80 preselected interview statements."""
+
 import json
 import math
 from pathlib import Path
@@ -66,17 +67,19 @@ def scores(rows):
         losses=losses,
         delta=sum(diff) / len(y),
         ci95=[boot[499], boot[19499]],
-        p=min(
-            1, 2 * sum(math.comb(n, k) for k in range(min(wins, losses) + 1)) / 2**n
-        ),
+        p=min(1, 2 * sum(math.comb(n, k) for k in range(min(wins, losses) + 1)) / 2**n),
     )
     return out
 
 
+def replication(rows):
+    fallback = [
+        dict(r, assisted=r["assisted"] if r["sources"] else r["astra"]) for r in rows
+    ]
+    return {"raw": scores(rows), "fallback": scores(fallback)}
+
+
 if __name__ == "__main__":
-    print(
-        json.dumps(
-            scores(json.loads((ROOT / "validation/panel-readings.json").read_bytes())),
-            indent=2,
-        )
-    )
+    for name, evaluate in [("panel", scores), ("replication", replication)]:
+        readings = ROOT / f"validation/{name}-readings.json"
+        print(json.dumps(evaluate(json.loads(readings.read_bytes())), indent=2))

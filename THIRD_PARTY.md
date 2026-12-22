@@ -32,3 +32,9 @@ The adapted [TalkNet code](https://github.com/TaoRuijie/TalkNet-ASD/tree/6d68214
 Setup downloads two SHA-256 checked files from [ONNX Community's quantized export](https://huggingface.co/onnx-community/multilingual-MiniLMv2-L6-mnli-xnli-ONNX/tree/ca5daf3d11b6c4b3143b1f4602a2edfb64c3ad7e) of [Moritz Laurer's multilingual MiniLMv2 L6 MNLI XNLI model](https://huggingface.co/MoritzLaurer/multilingual-MiniLMv2-L6-mnli-xnli). The base model card lists MIT. Files are external and not bundled with this project. [DECODE](https://parl.ai/projects/contradiction/) is a separate research benchmark. No dialogues are included.
 
 [FactCheck.org](https://www.factcheck.org/) and [Wikipedia](https://www.wikipedia.org/) retain their respective terms. Follow the original links for context and attribution. Interview media credits and primary references are in the [interview study](docs/interviews.md).
+
+## Dialogue review and plan access
+
+The included classifier coefficients were trained on DECODE. LIAR2 and BEIR SciFact were used for research evaluation. The [study](docs/dialogue.md) links the original datasets and metrics. Their respective source terms still apply. No source articles, LIAR2 transcripts or DECODE dialogues are bundled.
+
+The optional [Codex CLI](https://github.com/openai/codex) is supplied by the user. Account and plan terms apply. No provider client or credential is distributed here.

@@ -1,0 +1,72 @@
+{
+  "raw": {
+    "n": 80,
+    "with_sources": 63,
+    "passages": 167,
+    "astra": {
+      "correct": 71,
+      "resolved": 80,
+      "false_alerts": 6,
+      "misses": 3,
+      "brier": 0.08378124999999995
+    },
+    "assisted": {
+      "correct": 73,
+      "resolved": 80,
+      "false_alerts": 6,
+      "misses": 1,
+      "brier": 0.07519374999999998
+    },
+    "local": {
+      "correct": 0,
+      "resolved": 0,
+      "false_alerts": 0,
+      "misses": 0
+    },
+    "paired": {
+      "wins": 4,
+      "losses": 2,
+      "delta": 0.025,
+      "ci95": [
+        -0.0375,
+        0.0875
+      ],
+      "p": 0.6875
+    }
+  },
+  "fallback": {
+    "n": 80,
+    "with_sources": 63,
+    "passages": 167,
+    "astra": {
+      "correct": 71,
+      "resolved": 80,
+      "false_alerts": 6,
+      "misses": 3,
+      "brier": 0.08378124999999995
+    },
+    "assisted": {
+      "correct": 74,
+      "resolved": 80,
+      "false_alerts": 5,
+      "misses": 1,
+      "brier": 0.07052499999999998
+    },
+    "local": {
+      "correct": 0,
+      "resolved": 0,
+      "false_alerts": 0,
+      "misses": 0
+    },
+    "paired": {
+      "wins": 4,
+      "losses": 1,
+      "delta": 0.0375,
+      "ci95": [
+        -0.0125,
+        0.1
+      ],
+      "p": 0.375
+    }
+  }
+}

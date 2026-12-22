@@ -41,3 +41,4 @@ lightman-review*.json
 !/reports/interviews-v22.json
 !/reports/decode-v22.json
 !/reports/decode-review-v22.json
+!/reports/*-v23.json

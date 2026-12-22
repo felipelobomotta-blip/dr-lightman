@@ -1,0 +1,1373 @@
+[
+ {
+  "id": "16157",
+  "split": "train",
+  "incorrect": false,
+  "astra": 9,
+  "assisted": 9,
+  "sources": [
+   [
+    "www.factcheck.org",
+    "review"
+   ],
+   [
+    "www.factcheck.org",
+    "review"
+   ]
+  ]
+ },
+ {
+  "id": "9291",
+  "split": "train",
+  "incorrect": false,
+  "astra": 12,
+  "assisted": 12,
+  "sources": [
+   [
+    "en.wikipedia.org",
+    "review"
+   ],
+   [
+    "en.wikipedia.org",
+    "review"
+   ],
+   [
+    "www.factcheck.org",
+    "review"
+   ]
+  ]
+ },
+ {
+  "id": "386",
+  "split": "train",
+  "incorrect": false,
+  "astra": 32,
+  "assisted": 59,
+  "sources": [
+   [
+    "www.factcheck.org",
+    "review"
+   ],
+   [
+    "www.factcheck.org",
+    "review"
+   ],
+   [
+    "www.factcheck.org",
+    "review"
+   ]
+  ]
+ },
+ {
+  "id": "8489",
+  "split": "train",
+  "incorrect": false,
+  "astra": 24,
+  "assisted": 69,
+  "sources": []
+ },
+ {
+  "id": "18042",
+  "split": "train",
+  "incorrect": false,
+  "astra": 94,
+  "assisted": 97,
+  "sources": [
+   [
+    "www.factcheck.org",
+    "review"
+   ],
+   [
+    "en.wikipedia.org",
+    "review"
+   ],
+   [
+    "en.wikipedia.org",
+    "review"
+   ]
+  ]
+ },
+ {
+  "id": "632",
+  "split": "train",
+  "incorrect": false,
+  "astra": 2,
+  "assisted": 1,
+  "sources": [
+   [
+    "en.wikipedia.org",
+    "review"
+   ],
+   [
+    "www.factcheck.org",
+    "review"
+   ],
+   [
+    "en.wikipedia.org",
+    "review"
+   ]
+  ]
+ },
+ {
+  "id": "17944",
+  "split": "train",
+  "incorrect": false,
+  "astra": 12,
+  "assisted": 18,
+  "sources": [
+   [
+    "en.wikipedia.org",
+    "review"
+   ],
+   [
+    "www.factcheck.org",
+    "review"
+   ],
+   [
+    "en.wikipedia.org",
+    "review"
+   ]
+  ]
+ },
+ {
+  "id": "13322",
+  "split": "train",
+  "incorrect": false,
+  "astra": 4,
+  "assisted": 3,
+  "sources": [
+   [
+    "www.factcheck.org",
+    "review"
+   ],
+   [
+    "en.wikipedia.org",
+    "review"
+   ],
+   [
+    "en.wikipedia.org",
+    "review"
+   ]
+  ]
+ },
+ {
+  "id": "8763",
+  "split": "train",
+  "incorrect": true,
+  "astra": 86,
+  "assisted": 91,
+  "sources": []
+ },
+ {
+  "id": "6339",
+  "split": "train",
+  "incorrect": true,
+  "astra": 95,
+  "assisted": 95,
+  "sources": [
+   [
+    "en.wikipedia.org",
+    "review"
+   ],
+   [
+    "en.wikipedia.org",
+    "review"
+   ],
+   [
+    "www.factcheck.org",
+    "review"
+   ]
+  ]
+ },
+ {
+  "id": "11180",
+  "split": "train",
+  "incorrect": true,
+  "astra": 93,
+  "assisted": 92,
+  "sources": []
+ },
+ {
+  "id": "14694",
+  "split": "train",
+  "incorrect": true,
+  "astra": 99,
+  "assisted": 97,
+  "sources": [
+   [
+    "en.wikipedia.org",
+    "review"
+   ],
+   [
+    "en.wikipedia.org",
+    "review"
+   ]
+  ]
+ },
+ {
+  "id": "10768",
+  "split": "train",
+  "incorrect": false,
+  "astra": 65,
+  "assisted": 84,
+  "sources": [
+   [
+    "www.factcheck.org",
+    "review"
+   ],
+   [
+    "www.factcheck.org",
+    "review"
+   ],
+   [
+    "en.wikipedia.org",
+    "review"
+   ]
+  ]
+ },
+ {
+  "id": "15420",
+  "split": "train",
+  "incorrect": true,
+  "astra": 99,
+  "assisted": 99,
+  "sources": [
+   [
+    "en.wikipedia.org",
+    "review"
+   ],
+   [
+    "www.factcheck.org",
+    "review"
+   ],
+   [
+    "www.factcheck.org",
+    "review"
+   ]
+  ]
+ },
+ {
+  "id": "4570",
+  "split": "train",
+  "incorrect": false,
+  "astra": 6,
+  "assisted": 38,
+  "sources": [
+   [
+    "www.factcheck.org",
+    "review"
+   ],
+   [
+    "en.wikipedia.org",
+    "review"
+   ],
+   [
+    "en.wikipedia.org",
+    "review"
+   ]
+  ]
+ },
+ {
+  "id": "12313",
+  "split": "train",
+  "incorrect": false,
+  "astra": 4,
+  "assisted": 2,
+  "sources": [
+   [
+    "www.factcheck.org",
+    "review"
+   ],
+   [
+    "www.factcheck.org",
+    "review"
+   ],
+   [
+    "www.factcheck.org",
+    "review"
+   ]
+  ]
+ },
+ {
+  "id": "1842",
+  "split": "train",
+  "incorrect": true,
+  "astra": 99,
+  "assisted": 99,
+  "sources": []
+ },
+ {
+  "id": "14805",
+  "split": "train",
+  "incorrect": true,
+  "astra": 70,
+  "assisted": 81,
+  "sources": [
+   [
+    "en.wikipedia.org",
+    "review"
+   ],
+   [
+    "en.wikipedia.org",
+    "review"
+   ],
+   [
+    "en.wikipedia.org",
+    "review"
+   ]
+  ]
+ },
+ {
+  "id": "3277",
+  "split": "train",
+  "incorrect": true,
+  "astra": 77,
+  "assisted": 89,
+  "sources": [
+   [
+    "en.wikipedia.org",
+    "review"
+   ],
+   [
+    "www.factcheck.org",
+    "review"
+   ],
+   [
+    "www.factcheck.org",
+    "review"
+   ]
+  ]
+ },
+ {
+  "id": "9857",
+  "split": "train",
+  "incorrect": false,
+  "astra": 17,
+  "assisted": 18,
+  "sources": [
+   [
+    "en.wikipedia.org",
+    "review"
+   ],
+   [
+    "www.factcheck.org",
+    "review"
+   ],
+   [
+    "en.wikipedia.org",
+    "review"
+   ]
+  ]
+ },
+ {
+  "id": "8966",
+  "split": "train",
+  "incorrect": false,
+  "astra": 6,
+  "assisted": 12,
+  "sources": [
+   [
+    "en.wikipedia.org",
+    "review"
+   ],
+   [
+    "www.factcheck.org",
+    "review"
+   ],
+   [
+    "en.wikipedia.org",
+    "review"
+   ]
+  ]
+ },
+ {
+  "id": "18687",
+  "split": "train",
+  "incorrect": true,
+  "astra": 100,
+  "assisted": 99,
+  "sources": []
+ },
+ {
+  "id": "6454",
+  "split": "train",
+  "incorrect": true,
+  "astra": 62,
+  "assisted": 61,
+  "sources": [
+   [
+    "en.wikipedia.org",
+    "review"
+   ]
+  ]
+ },
+ {
+  "id": "10358",
+  "split": "train",
+  "incorrect": true,
+  "astra": 97,
+  "assisted": 95,
+  "sources": [
+   [
+    "en.wikipedia.org",
+    "review"
+   ],
+   [
+    "www.factcheck.org",
+    "review"
+   ],
+   [
+    "www.factcheck.org",
+    "review"
+   ]
+  ]
+ },
+ {
+  "id": "8046",
+  "split": "train",
+  "incorrect": true,
+  "astra": 99,
+  "assisted": 99,
+  "sources": [
+   [
+    "en.wikipedia.org",
+    "review"
+   ],
+   [
+    "en.wikipedia.org",
+    "review"
+   ]
+  ]
+ },
+ {
+  "id": "9512",
+  "split": "train",
+  "incorrect": true,
+  "astra": 76,
+  "assisted": 70,
+  "sources": []
+ },
+ {
+  "id": "15311",
+  "split": "train",
+  "incorrect": true,
+  "astra": 99,
+  "assisted": 98,
+  "sources": [
+   [
+    "en.wikipedia.org",
+    "review"
+   ],
+   [
+    "www.factcheck.org",
+    "review"
+   ],
+   [
+    "en.wikipedia.org",
+    "review"
+   ]
+  ]
+ },
+ {
+  "id": "20907",
+  "split": "train",
+  "incorrect": true,
+  "astra": 98,
+  "assisted": 97,
+  "sources": [
+   [
+    "en.wikipedia.org",
+    "review"
+   ],
+   [
+    "en.wikipedia.org",
+    "review"
+   ],
+   [
+    "en.wikipedia.org",
+    "review"
+   ]
+  ]
+ },
+ {
+  "id": "7633",
+  "split": "train",
+  "incorrect": true,
+  "astra": 97,
+  "assisted": 96,
+  "sources": [
+   [
+    "www.factcheck.org",
+    "review"
+   ]
+  ]
+ },
+ {
+  "id": "5066",
+  "split": "train",
+  "incorrect": false,
+  "astra": 1,
+  "assisted": 2,
+  "sources": [
+   [
+    "en.wikipedia.org",
+    "review"
+   ],
+   [
+    "en.wikipedia.org",
+    "review"
+   ]
+  ]
+ },
+ {
+  "id": "11926",
+  "split": "train",
+  "incorrect": false,
+  "astra": 3,
+  "assisted": 5,
+  "sources": []
+ },
+ {
+  "id": "6051",
+  "split": "train",
+  "incorrect": false,
+  "astra": 64,
+  "assisted": 42,
+  "sources": [
+   [
+    "en.wikipedia.org",
+    "review"
+   ],
+   [
+    "www.factcheck.org",
+    "review"
+   ],
+   [
+    "en.wikipedia.org",
+    "review"
+   ]
+  ]
+ },
+ {
+  "id": "4151",
+  "split": "train",
+  "incorrect": false,
+  "astra": 23,
+  "assisted": 22,
+  "sources": [
+   [
+    "en.wikipedia.org",
+    "review"
+   ],
+   [
+    "en.wikipedia.org",
+    "review"
+   ],
+   [
+    "en.wikipedia.org",
+    "review"
+   ]
+  ]
+ },
+ {
+  "id": "2265",
+  "split": "train",
+  "incorrect": true,
+  "astra": 85,
+  "assisted": 82,
+  "sources": []
+ },
+ {
+  "id": "5423",
+  "split": "train",
+  "incorrect": false,
+  "astra": 88,
+  "assisted": 85,
+  "sources": [
+   [
+    "en.wikipedia.org",
+    "review"
+   ],
+   [
+    "en.wikipedia.org",
+    "review"
+   ],
+   [
+    "en.wikipedia.org",
+    "review"
+   ]
+  ]
+ },
+ {
+  "id": "15557",
+  "split": "train",
+  "incorrect": false,
+  "astra": 9,
+  "assisted": 8,
+  "sources": [
+   [
+    "www.factcheck.org",
+    "review"
+   ],
+   [
+    "en.wikipedia.org",
+    "review"
+   ],
+   [
+    "www.factcheck.org",
+    "review"
+   ]
+  ]
+ },
+ {
+  "id": "21142",
+  "split": "train",
+  "incorrect": true,
+  "astra": 98,
+  "assisted": 98,
+  "sources": [
+   [
+    "www.factcheck.org",
+    "review"
+   ]
+  ]
+ },
+ {
+  "id": "9038",
+  "split": "train",
+  "incorrect": true,
+  "astra": 27,
+  "assisted": 72,
+  "sources": [
+   [
+    "en.wikipedia.org",
+    "review"
+   ],
+   [
+    "en.wikipedia.org",
+    "review"
+   ],
+   [
+    "www.factcheck.org",
+    "review"
+   ]
+  ]
+ },
+ {
+  "id": "3255",
+  "split": "train",
+  "incorrect": false,
+  "astra": 7,
+  "assisted": 20,
+  "sources": [
+   [
+    "www.factcheck.org",
+    "review"
+   ],
+   [
+    "www.factcheck.org",
+    "review"
+   ],
+   [
+    "en.wikipedia.org",
+    "review"
+   ]
+  ]
+ },
+ {
+  "id": "2931",
+  "split": "train",
+  "incorrect": true,
+  "astra": 98,
+  "assisted": 97,
+  "sources": []
+ },
+ {
+  "id": "15870",
+  "split": "train",
+  "incorrect": true,
+  "astra": 98,
+  "assisted": 99,
+  "sources": [
+   [
+    "en.wikipedia.org",
+    "review"
+   ],
+   [
+    "en.wikipedia.org",
+    "review"
+   ]
+  ]
+ },
+ {
+  "id": "14264",
+  "split": "train",
+  "incorrect": true,
+  "astra": 96,
+  "assisted": 96,
+  "sources": []
+ },
+ {
+  "id": "21444",
+  "split": "train",
+  "incorrect": true,
+  "astra": 85,
+  "assisted": 80,
+  "sources": [
+   [
+    "en.wikipedia.org",
+    "review"
+   ],
+   [
+    "en.wikipedia.org",
+    "review"
+   ],
+   [
+    "en.wikipedia.org",
+    "review"
+   ]
+  ]
+ },
+ {
+  "id": "10243",
+  "split": "train",
+  "incorrect": false,
+  "astra": 15,
+  "assisted": 15,
+  "sources": []
+ },
+ {
+  "id": "4278",
+  "split": "train",
+  "incorrect": false,
+  "astra": 84,
+  "assisted": 80,
+  "sources": []
+ },
+ {
+  "id": "7435",
+  "split": "train",
+  "incorrect": true,
+  "astra": 99,
+  "assisted": 99,
+  "sources": [
+   [
+    "www.factcheck.org",
+    "review"
+   ],
+   [
+    "en.wikipedia.org",
+    "review"
+   ],
+   [
+    "www.factcheck.org",
+    "review"
+   ]
+  ]
+ },
+ {
+  "id": "4096",
+  "split": "train",
+  "incorrect": false,
+  "astra": 16,
+  "assisted": 10,
+  "sources": []
+ },
+ {
+  "id": "17610",
+  "split": "train",
+  "incorrect": true,
+  "astra": 93,
+  "assisted": 82,
+  "sources": [
+   [
+    "www.factcheck.org",
+    "review"
+   ],
+   [
+    "en.wikipedia.org",
+    "review"
+   ],
+   [
+    "en.wikipedia.org",
+    "review"
+   ]
+  ]
+ },
+ {
+  "id": "3334",
+  "split": "train",
+  "incorrect": true,
+  "astra": 98,
+  "assisted": 97,
+  "sources": [
+   [
+    "www.factcheck.org",
+    "review"
+   ],
+   [
+    "www.factcheck.org",
+    "review"
+   ],
+   [
+    "www.factcheck.org",
+    "review"
+   ]
+  ]
+ },
+ {
+  "id": "17650",
+  "split": "train",
+  "incorrect": true,
+  "astra": 92,
+  "assisted": 92,
+  "sources": [
+   [
+    "en.wikipedia.org",
+    "review"
+   ],
+   [
+    "www.factcheck.org",
+    "review"
+   ],
+   [
+    "www.factcheck.org",
+    "review"
+   ]
+  ]
+ },
+ {
+  "id": "2789",
+  "split": "train",
+  "incorrect": true,
+  "astra": 23,
+  "assisted": 37,
+  "sources": [
+   [
+    "www.factcheck.org",
+    "review"
+   ],
+   [
+    "en.wikipedia.org",
+    "review"
+   ],
+   [
+    "www.factcheck.org",
+    "review"
+   ]
+  ]
+ },
+ {
+  "id": "3469",
+  "split": "train",
+  "incorrect": false,
+  "astra": 3,
+  "assisted": 5,
+  "sources": [
+   [
+    "en.wikipedia.org",
+    "review"
+   ],
+   [
+    "en.wikipedia.org",
+    "review"
+   ],
+   [
+    "www.factcheck.org",
+    "review"
+   ]
+  ]
+ },
+ {
+  "id": "18936",
+  "split": "train",
+  "incorrect": true,
+  "astra": 96,
+  "assisted": 93,
+  "sources": [
+   [
+    "en.wikipedia.org",
+    "review"
+   ]
+  ]
+ },
+ {
+  "id": "8240",
+  "split": "train",
+  "incorrect": true,
+  "astra": 76,
+  "assisted": 83,
+  "sources": [
+   [
+    "www.factcheck.org",
+    "review"
+   ],
+   [
+    "en.wikipedia.org",
+    "review"
+   ],
+   [
+    "en.wikipedia.org",
+    "review"
+   ]
+  ]
+ },
+ {
+  "id": "20331",
+  "split": "train",
+  "incorrect": true,
+  "astra": 86,
+  "assisted": 83,
+  "sources": [
+   [
+    "www.factcheck.org",
+    "review"
+   ],
+   [
+    "en.wikipedia.org",
+    "review"
+   ],
+   [
+    "en.wikipedia.org",
+    "review"
+   ]
+  ]
+ },
+ {
+  "id": "9668",
+  "split": "train",
+  "incorrect": false,
+  "astra": 17,
+  "assisted": 16,
+  "sources": []
+ },
+ {
+  "id": "10310",
+  "split": "train",
+  "incorrect": false,
+  "astra": 14,
+  "assisted": 13,
+  "sources": [
+   [
+    "www.factcheck.org",
+    "review"
+   ],
+   [
+    "en.wikipedia.org",
+    "review"
+   ],
+   [
+    "en.wikipedia.org",
+    "review"
+   ]
+  ]
+ },
+ {
+  "id": "11705",
+  "split": "train",
+  "incorrect": false,
+  "astra": 30,
+  "assisted": 21,
+  "sources": []
+ },
+ {
+  "id": "9811",
+  "split": "train",
+  "incorrect": true,
+  "astra": 99,
+  "assisted": 99,
+  "sources": [
+   [
+    "en.wikipedia.org",
+    "review"
+   ],
+   [
+    "www.factcheck.org",
+    "review"
+   ],
+   [
+    "en.wikipedia.org",
+    "review"
+   ]
+  ]
+ },
+ {
+  "id": "5330",
+  "split": "train",
+  "incorrect": false,
+  "astra": 73,
+  "assisted": 38,
+  "sources": [
+   [
+    "en.wikipedia.org",
+    "review"
+   ]
+  ]
+ },
+ {
+  "id": "12462",
+  "split": "train",
+  "incorrect": false,
+  "astra": 7,
+  "assisted": 5,
+  "sources": [
+   [
+    "en.wikipedia.org",
+    "review"
+   ],
+   [
+    "www.factcheck.org",
+    "review"
+   ],
+   [
+    "www.factcheck.org",
+    "review"
+   ]
+  ]
+ },
+ {
+  "id": "3768",
+  "split": "train",
+  "incorrect": true,
+  "astra": 94,
+  "assisted": 95,
+  "sources": [
+   [
+    "www.factcheck.org",
+    "review"
+   ],
+   [
+    "www.factcheck.org",
+    "review"
+   ]
+  ]
+ },
+ {
+  "id": "6881",
+  "split": "train",
+  "incorrect": false,
+  "astra": 6,
+  "assisted": 7,
+  "sources": [
+   [
+    "www.factcheck.org",
+    "review"
+   ],
+   [
+    "en.wikipedia.org",
+    "review"
+   ],
+   [
+    "en.wikipedia.org",
+    "review"
+   ]
+  ]
+ },
+ {
+  "id": "2735",
+  "split": "train",
+  "incorrect": false,
+  "astra": 10,
+  "assisted": 9,
+  "sources": [
+   [
+    "en.wikipedia.org",
+    "review"
+   ]
+  ]
+ },
+ {
+  "id": "8717",
+  "split": "train",
+  "incorrect": true,
+  "astra": 98,
+  "assisted": 99,
+  "sources": []
+ },
+ {
+  "id": "5349",
+  "split": "train",
+  "incorrect": false,
+  "astra": 15,
+  "assisted": 12,
+  "sources": [
+   [
+    "en.wikipedia.org",
+    "review"
+   ],
+   [
+    "en.wikipedia.org",
+    "review"
+   ]
+  ]
+ },
+ {
+  "id": "1432",
+  "split": "train",
+  "incorrect": true,
+  "astra": 98,
+  "assisted": 99,
+  "sources": [
+   [
+    "www.factcheck.org",
+    "review"
+   ],
+   [
+    "www.factcheck.org",
+    "review"
+   ]
+  ]
+ },
+ {
+  "id": "872",
+  "split": "train",
+  "incorrect": false,
+  "astra": 28,
+  "assisted": 36,
+  "sources": []
+ },
+ {
+  "id": "11779",
+  "split": "train",
+  "incorrect": true,
+  "astra": 30,
+  "assisted": 80,
+  "sources": [
+   [
+    "www.factcheck.org",
+    "review"
+   ],
+   [
+    "www.factcheck.org",
+    "review"
+   ],
+   [
+    "www.factcheck.org",
+    "review"
+   ]
+  ]
+ },
+ {
+  "id": "5467",
+  "split": "train",
+  "incorrect": true,
+  "astra": 99,
+  "assisted": 99,
+  "sources": [
+   [
+    "www.factcheck.org",
+    "review"
+   ],
+   [
+    "en.wikipedia.org",
+    "review"
+   ],
+   [
+    "www.factcheck.org",
+    "review"
+   ]
+  ]
+ },
+ {
+  "id": "10451",
+  "split": "train",
+  "incorrect": false,
+  "astra": 10,
+  "assisted": 6,
+  "sources": [
+   [
+    "en.wikipedia.org",
+    "review"
+   ],
+   [
+    "en.wikipedia.org",
+    "review"
+   ],
+   [
+    "en.wikipedia.org",
+    "review"
+   ]
+  ]
+ },
+ {
+  "id": "178",
+  "split": "train",
+  "incorrect": false,
+  "astra": 25,
+  "assisted": 20,
+  "sources": [
+   [
+    "en.wikipedia.org",
+    "review"
+   ],
+   [
+    "www.factcheck.org",
+    "review"
+   ],
+   [
+    "www.factcheck.org",
+    "review"
+   ]
+  ]
+ },
+ {
+  "id": "8360",
+  "split": "train",
+  "incorrect": true,
+  "astra": 70,
+  "assisted": 62,
+  "sources": [
+   [
+    "en.wikipedia.org",
+    "review"
+   ],
+   [
+    "en.wikipedia.org",
+    "review"
+   ],
+   [
+    "en.wikipedia.org",
+    "review"
+   ]
+  ]
+ },
+ {
+  "id": "16361",
+  "split": "train",
+  "incorrect": false,
+  "astra": 3,
+  "assisted": 3,
+  "sources": [
+   [
+    "en.wikipedia.org",
+    "review"
+   ],
+   [
+    "en.wikipedia.org",
+    "review"
+   ]
+  ]
+ },
+ {
+  "id": "23052",
+  "split": "train",
+  "incorrect": false,
+  "astra": 18,
+  "assisted": 13,
+  "sources": [
+   [
+    "www.factcheck.org",
+    "review"
+   ],
+   [
+    "en.wikipedia.org",
+    "review"
+   ],
+   [
+    "www.factcheck.org",
+    "review"
+   ]
+  ]
+ },
+ {
+  "id": "14093",
+  "split": "train",
+  "incorrect": true,
+  "astra": 99,
+  "assisted": 100,
+  "sources": [
+   [
+    "www.factcheck.org",
+    "review"
+   ],
+   [
+    "en.wikipedia.org",
+    "review"
+   ],
+   [
+    "www.factcheck.org",
+    "review"
+   ]
+  ]
+ },
+ {
+  "id": "2682",
+  "split": "train",
+  "incorrect": false,
+  "astra": 10,
+  "assisted": 10,
+  "sources": [
+   [
+    "en.wikipedia.org",
+    "review"
+   ],
+   [
+    "en.wikipedia.org",
+    "review"
+   ],
+   [
+    "en.wikipedia.org",
+    "review"
+   ]
+  ]
+ },
+ {
+  "id": "6821",
+  "split": "train",
+  "incorrect": false,
+  "astra": 13,
+  "assisted": 8,
+  "sources": [
+   [
+    "en.wikipedia.org",
+    "review"
+   ],
+   [
+    "www.factcheck.org",
+    "review"
+   ]
+  ]
+ },
+ {
+  "id": "2232",
+  "split": "train",
+  "incorrect": false,
+  "astra": 8,
+  "assisted": 5,
+  "sources": [
+   [
+    "en.wikipedia.org",
+    "review"
+   ],
+   [
+    "www.factcheck.org",
+    "review"
+   ],
+   [
+    "en.wikipedia.org",
+    "review"
+   ]
+  ]
+ },
+ {
+  "id": "10333",
+  "split": "train",
+  "incorrect": true,
+  "astra": 97,
+  "assisted": 98,
+  "sources": [
+   [
+    "en.wikipedia.org",
+    "review"
+   ],
+   [
+    "en.wikipedia.org",
+    "review"
+   ],
+   [
+    "en.wikipedia.org",
+    "review"
+   ]
+  ]
+ }
+]

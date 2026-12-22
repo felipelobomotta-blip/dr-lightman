@@ -129,12 +129,23 @@ def factcheck(q, lang, read):
         )
 
 
-def lookup(query, language="en", *, read=fetch):
+def lookup(query, language="en", *, read=fetch, claim=None):
     q = keywords(query)
     if language not in ("pt", "en"):
         raise ValueError("Unsupported language")
 
+    if claim is not None and (not isinstance(claim, str) or len(claim) > 500):
+        raise ValueError("Invalid statement")
+
+    def documents(base, params):
+        if claim is not None and base.endswith("/w/api.php"):
+            params.update(exintro=1, exlimit=5, gsrlimit=5)
+            params.pop("exchars", None)
+        return read(base, params)
+
     def collect(fn):
+        if claim is not None:
+            return list(fn(q, language, documents))
         entries = []
         for title, link, stamp, body in fn(q, language, read):
             for hits, excerpt in passages(body, q):
@@ -153,10 +164,15 @@ def lookup(query, language="en", *, read=fetch):
     pool = ThreadPoolExecutor(max_workers=2)
     futures = {fn.__name__: pool.submit(collect, fn) for fn in (factcheck, wikipedia)}
     results = []
+    available = {}
     unavailable = []
     for name, future in futures.items():
         try:
-            results.extend(future.result(timeout=10))
+            data = future.result(timeout=10)
+            if claim is None:
+                results.extend(data)
+            else:
+                available[name] = data
         except (
             TimeoutError,
             OSError,
@@ -168,9 +184,15 @@ def lookup(query, language="en", *, read=fetch):
         ):
             unavailable.append(name)
     pool.shutdown(wait=False, cancel_futures=True)
+    if claim is not None:
+        from .retrieval import rank
+
+        results = rank(available, q, claim)
+    else:
+        results = sorted(results, key=lambda x: -x["hits"])[:8]
     return dict(
         query=q,
         checked=datetime.now(timezone.utc).isoformat(timespec="seconds"),
         unavailable=unavailable,
-        results=sorted(results, key=lambda x: -x["hits"])[:8],
+        results=results,
     )

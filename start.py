@@ -13,7 +13,7 @@ from threading import BoundedSemaphore
 ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT / "src"))
 from lightman.evidence import verify
-from lightman import semantic, sources
+from lightman import dialogue, plan, semantic, sources
 from lightman.interview_context import text_report
 from lightman.stream_hub import discard_rejected_body, handle, hub
 
@@ -111,7 +111,11 @@ class Handler(BaseHTTPRequestHandler):
     def do_POST(self):
         if self.path == "/api/realtime":
             return handle(self)
-        if self.path not in ("/api/studio/compare", "/api/studio/research"):
+        if self.path not in (
+            "/api/studio/compare",
+            "/api/studio/research",
+            "/api/studio/plan",
+        ):
             return self._send_json({}, 404)
         if (
             not self.local()
@@ -127,6 +131,8 @@ class Handler(BaseHTTPRequestHandler):
             body = json.loads(self.rfile.read(size))
             if not isinstance(body, dict):
                 raise ValueError
+            if self.path == "/api/studio/plan":
+                return self._send_json(*plan.handle(body))
             if self.path == "/api/studio/research":
                 if (
                     set(body) - {"query", "language", "claim"}
@@ -140,7 +146,9 @@ class Handler(BaseHTTPRequestHandler):
                     )
                 try:
                     found = sources.lookup(
-                        body.get("query"), body.get("language", "en")
+                        body.get("query"),
+                        body.get("language", "en"),
+                        claim=body.get("claim", ""),
                     )
                     try:
                         found["results"] = semantic.annotate(
@@ -163,7 +171,12 @@ class Handler(BaseHTTPRequestHandler):
             if body.get("semantic") is True:
                 try:
                     semantic.load_model()
-                    meaning = semantic.compare_meaning(
+                    compare = (
+                        dialogue.compare
+                        if body.get("dialogue") is True
+                        else semantic.compare_meaning
+                    )
+                    meaning = compare(
                         report["transcripts"], expanded=body.get("expanded") is True
                     )
                 except (ImportError, OSError, ValueError, RuntimeError):

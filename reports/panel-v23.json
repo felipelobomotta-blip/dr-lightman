@@ -1,0 +1,35 @@
+{
+  "n": 80,
+  "with_sources": 69,
+  "passages": 192,
+  "astra": {
+    "correct": 76,
+    "resolved": 80,
+    "false_alerts": 1,
+    "misses": 3,
+    "brier": 0.03974875000000001
+  },
+  "assisted": {
+    "correct": 76,
+    "resolved": 80,
+    "false_alerts": 2,
+    "misses": 2,
+    "brier": 0.039709999999999995
+  },
+  "local": {
+    "correct": 0,
+    "resolved": 0,
+    "false_alerts": 0,
+    "misses": 0
+  },
+  "paired": {
+    "wins": 1,
+    "losses": 1,
+    "delta": 0.0,
+    "ci95": [
+      -0.0375,
+      0.0375
+    ],
+    "p": 1
+  }
+}

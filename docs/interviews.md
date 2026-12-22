@@ -6,7 +6,7 @@
 
 ## Using the feature
 
-Run [Setup.cmd](../Setup.cmd) once on Windows. For an existing installation, run `.venv\Scripts\python.exe scripts\setup_nli.py` from the project directory. This fetches and verifies about 125 MB of optional local model files. The repository ZIP contains no model weights. The capture app works without this model.
+Run [Setup.cmd](../Setup.cmd) once on Windows. For an existing installation, run `.venv\Scripts\python.exe scripts\setup_nli.py` from the project directory. This fetches and verifies about 125 MB of optional local model files. The repository ZIP excludes the external ONNX model. The capture app works without this model.
 
 Open **Run Lie To Me.cmd**, go to **Transcript → Check facts & earlier answers**, and assign a speaker to each clear answer. For a camera-free example, paste these two lines in **Optional transcript** and select **Check transcript**.
 
