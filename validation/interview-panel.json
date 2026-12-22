@@ -1,0 +1,130 @@
+{
+  "sources": {
+    "biden": "30e4e3ac0299e47e3f4757aeab4733fdf9996b2db4c551f89a0f6dc117e2c5fe",
+    "david": "77e2bd5d99efceb6ff21e8d4aaaf2c448a8b842a73b876247efb537d4ea3afed",
+    "white": "723210898fd027441e9d3d2a3263daeb7a336ee4b81fb55d1eed7cb231fdc263",
+    "youtube": "85e4d6ca6d6801549bdd3079ee4f5c25661244672c20d5635474d5e950917e18"
+  },
+  "cases": [
+    {
+      "id": 1,
+      "video": "david",
+      "interval": [
+        859.7,
+        868.8
+      ],
+      "claim": "In 2015, David Attenborough said the UN reported that over half the world's population lived in urban areas.",
+      "query": "UN urban population 2014",
+      "packet": [
+        "cedbc96513a5d053d68826c4181f6efe7a14c7e6c5eba0a09ecfaee1bb54318b",
+        "879567a99fdf70ffb6adeda331ca5dd4e2702bc4d5e335968c63a3b758c2bb84",
+        "bb0477455ca219bd946b10a8a5ace4a294a98a48c45a1e8056436e65d2cece9b"
+      ]
+    },
+    {
+      "id": 2,
+      "video": "white",
+      "interval": [
+        3129.2,
+        3137.5
+      ],
+      "claim": "In 2017, Donald Trump said that Hillary Clinton gave Russia 20 percent of the uranium in the United States.",
+      "query": "Clinton uranium Russia",
+      "packet": [
+        "1a36f687c27860ed85a8f24cb566605293e21a9502e54d98b1e0b7338a2f792d",
+        "a4068598e0e53ba1e603c672c798afc03e237f4f0fd3689d31b436b8bd037964",
+        "12a860ce23bcae3f6a8a974242cd189e5fe7be9e0c92ed51e7ee587c9b67a2a4"
+      ]
+    },
+    {
+      "id": 3,
+      "video": "youtube",
+      "interval": [
+        1363.6,
+        1374.9
+      ],
+      "claim": "In January 2015, Barack Obama said his administration had eased restrictions on Cuban Americans visiting family in Cuba and sending them money.",
+      "query": "Cuba travel remittances Obama",
+      "packet": [
+        "b7db8fbf0280abcce4bb108f2cfbdc1e6f0c672afcdab6e0f931a475d58f0986",
+        "bebc45273a5ce2a83ace7d421aaa6449aeb649ee0eee0824d33c7f78c5a0dae3",
+        "b4bcbf01eac96d0bef616c92931086f5c0684fa5a777e8b420f3b50b0cde4a97"
+      ]
+    },
+    {
+      "id": 4,
+      "video": "biden",
+      "interval": [
+        923.3,
+        930.05
+      ],
+      "claim": "Joe Biden said that Richard Nixon got over 60 percent of the vote in Delaware in the 1972 presidential election. Evaluate the strict threshold for Delaware.",
+      "query": "Delaware 1972 presidential election",
+      "packet": [
+        "3ae6633b83300798d52cb336f71fc3df9e008c46c11841731a6dbf645e3484e9",
+        "36888e5df4e7fade742b2fe5b2e99f837539e243a15aa7cbe1f73dfcf3bfe4e0",
+        "3fcc0825f58429cb0cd0f61440d47ecd24bc5700768be07dee85d65059bec4b0"
+      ]
+    },
+    {
+      "id": 5,
+      "video": "white",
+      "interval": [
+        3155.6,
+        3163.5
+      ],
+      "claim": "Donald Trump said Hillary Clinton had used a physical button in the reset of US relations with Russia. Evaluate the event only, excluding material, cost and opinions.",
+      "query": "Clinton Russia reset button",
+      "packet": [
+        "5e6cc801449416fa6e2e8220d868d8e7e67629634cdd3a1ffa3fa2aab2c03f85",
+        "31ef980c547a1e1d50ea29c98b50c90074e58676bd7c16edde7fc162d5dd4e76",
+        "55ce4224880eef18b19a6e72b39273a01097e9d37e0787bf2ca10cfd62d52753"
+      ]
+    },
+    {
+      "id": 6,
+      "video": "youtube",
+      "interval": [
+        706.0,
+        718.6
+      ],
+      "claim": "In January 2015 Barack Obama said Colorado and Washington had moved to legalize marijuana through state ballot votes.",
+      "query": "Colorado Washington marijuana legalization 2012",
+      "packet": [
+        "3f2e6d9fefefebcf8aa5ddd298024913013d0d6e5f03ca735c3c7a7f70484047",
+        "f7bba0951f66f20bcaba50896465ba2f7ae07c7d6e9d61232b56f5173c8b1e09",
+        "e7d9b2ace454ca57cd30b9c59b07a7cea332d721935e6a25d09a334db949451b"
+      ]
+    },
+    {
+      "id": 7,
+      "video": "biden",
+      "interval": [
+        919.45,
+        927.95
+      ],
+      "claim": "Joe Biden said Richard Nixon won the 1972 US presidential election by a wide margin. Evaluate the national result.",
+      "query": "1972 presidential election Nixon",
+      "packet": [
+        "8d408c0c3b1d2d6d17a5c5d312fcbd336b524c177686c0d3b1eeb351d2e4ddd3",
+        "2687da6560e2c47c9698c2ea69010ca4a1e6916ec99bdeaf515f707fe28960de",
+        "ae22ee2a74e3c3b1c7634797edf9e010b04846ec0d55940bca1ebbef43a90645"
+      ]
+    },
+    {
+      "id": 8,
+      "video": "david",
+      "interval": [
+        313.15,
+        320.75
+      ],
+      "claim": "Speaking in 2015, Barack Obama said the previous year he had secured an agreement with China to work on emissions reductions.",
+      "query": "2014 US China climate agreement",
+      "packet": [
+        "1aa1d0e176f6d508b39c644368a71b724a1e88a2e8346ad73c271a1f7b221118",
+        "e8a3b2123af746d1b69a7c45da7c4ede351bf05eac21c33bb58ba89d9864fbe2",
+        "eb5257fc7f2bc083506346cd5c2625b72e2c50f5f5a4ade664b342d751384576"
+      ]
+    }
+  ]
+}
