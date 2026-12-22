@@ -26,3 +26,9 @@ The adapted [TalkNet code](https://github.com/TaoRuijie/TalkNet-ASD/tree/6d68214
 ## Evaluation sources
 
 [MuPe-Diversidades](https://github.com/nilc-nlp/MuPe-Diversidades) was used for local research. [Google FLEURS](https://huggingface.co/datasets/google/fleurs) was used for the external check. The repository includes only aggregate metrics, technical identifiers and counts from those corpora. It contains none of their recordings or reference transcripts.
+
+## Optional semantic comparisons
+
+Setup downloads two SHA-256 checked files from [ONNX Community's quantized export](https://huggingface.co/onnx-community/multilingual-MiniLMv2-L6-mnli-xnli-ONNX/tree/ca5daf3d11b6c4b3143b1f4602a2edfb64c3ad7e) of [Moritz Laurer's multilingual MiniLMv2 L6 MNLI XNLI model](https://huggingface.co/MoritzLaurer/multilingual-MiniLMv2-L6-mnli-xnli). The base model card lists MIT. Files are external and not bundled with this project. [DECODE](https://parl.ai/projects/contradiction/) is a separate research benchmark. No dialogues are included.
+
+[FactCheck.org](https://www.factcheck.org/) and [Wikipedia](https://www.wikipedia.org/) retain their respective terms. Follow the original links for context and attribution. Interview media credits and primary references are in the [interview study](docs/interviews.md).

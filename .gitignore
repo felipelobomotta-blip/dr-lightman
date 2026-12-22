@@ -38,3 +38,6 @@ lightman-review*.json
 !/reports/personal-v20.json
 !/reports/shuttle-v21.json
 !/reports/coverage-v21.json
+!/reports/interviews-v22.json
+!/reports/decode-v22.json
+!/reports/decode-review-v22.json

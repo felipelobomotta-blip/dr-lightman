@@ -1,5 +1,7 @@
 # Check a statement against a record
 
+For external search, semantic comparison and the subsequent real interview study, see [Public interview results](interviews.md).
+
 [Blind protocol](shuttle-protocol.md) · [All 19 controlled readings](../validation/launch-readings.json) · [Paired results](../reports/shuttle-v21.json) · [Transcript coverage](../reports/coverage-v21.json)
 
 ## Try it without a camera
@@ -20,7 +22,7 @@ To use your records, clear the example. Paste a JSON array or open a local JSON 
 ]
 ```
 
-The URL above illustrates the format. Replace it with the source you checked. The app never visits the URL and cannot authenticate a record. The file picker accepts at most 250 entries and 96,000 bytes. The full request, including the transcript, must fit in 128 KiB.
+The URL above illustrates the format. Replace it with the source you checked. The app never visits an imported record URL and cannot authenticate a record. The file picker accepts at most 250 entries and 96,000 bytes. The full request, including the transcript, must fit in 128 KiB.
 
 Assign clear live answers to speaker 1 or 2. Alternatively, paste a transcript in this format and choose **Check transcript**.
 

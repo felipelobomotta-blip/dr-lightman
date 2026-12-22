@@ -148,3 +148,39 @@ class Loopback(unittest.TestCase):
         self.assertEqual(self.send(path, dict(payload, references=[None]))[0], 400)
         _, _, again = self.send(path, dict(text=payload["text"]))
         self.assertEqual(json.loads(again)["facts"][0]["status"], "unknown")
+
+    def test_research_is_explicit_and_separates_claim(self):
+        from unittest.mock import patch
+
+        path = "/api/studio/research"
+        data = dict(
+            query="Public topic", language="en", claim="Private interview words"
+        )
+        with patch("start.sources.lookup", return_value={"results": []}) as lookup:
+            self.assertEqual(self.send(path, data, "https://example.org")[0], 403)
+            self.assertEqual(
+                self.send(path, dict(data, url="https://example.org"))[0], 400
+            )
+            self.assertEqual(
+                self.send(
+                    "/api/studio/compare", dict(text="0|1|R:a|We arrived at noon.")
+                )[0],
+                200,
+            )
+            lookup.assert_not_called()
+            self.assertEqual(self.send(path, data)[0], 200)
+            lookup.assert_called_once_with("Public topic", "en")
+
+    def test_model_absence_keeps_literal_comparisons(self):
+        from unittest.mock import patch
+
+        with patch("start.semantic.load_model", side_effect=FileNotFoundError()):
+            status, _, body = self.send(
+                "/api/studio/compare",
+                dict(semantic=True, text="0|1|R:1|Bus 2 arrived at 09:00."),
+            )
+            self.assertEqual(status, 200)
+            data = json.loads(body)
+            self.assertTrue(data["model_unavailable"])
+            self.assertFalse(data["semantic"])
+            self.assertEqual(data["facts"][0]["status"], "unknown")

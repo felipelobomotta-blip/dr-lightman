@@ -2,21 +2,29 @@
 
 [![Offline tests](https://github.com/felipelobomotta-blip/lie-to-me/actions/workflows/tests.yml/badge.svg)](https://github.com/felipelobomotta-blip/lie-to-me/actions/workflows/tests.yml) · [MIT](LICENSE) · [How we tested it](docs/evaluation.md) · [Privacy](SECURITY.md)
 
-**[New · Check facts and earlier answers](docs/evidence.md)** · [Watch the live demo](docs/demo.md)
+**[New · Public interview results and sources](docs/interviews.md)** · [Watch the live demo](docs/demo.md)
 
-**What happens when a voice keeps talking but the camera cuts away?** Lie To Me lets you hear the words, inspect the face measurements and check the transcript against the recording. Everything runs on your computer.
+**What happens when a voice keeps talking but the camera cuts away?** Lie To Me lets you hear the words, inspect the face measurements and check the transcript against the recording. Audio, video and meaning checks run locally. Optional online search sends keywords to external sources.
 
-**[↓ Try the Archive Lab](https://github.com/felipelobomotta-blip/lie-to-me/releases/download/v0.21.0/Lie-To-Me-Archive.html)** · **[↓ Download the project](https://github.com/felipelobomotta-blip/lie-to-me/releases/download/v0.21.0/Lie-To-Me-0.21.0.zip)** · [Watch the 34-second demo with audio](https://github.com/felipelobomotta-blip/lie-to-me/releases/download/v0.21.0/lightman-live.mp4)
+**[↓ Try the Archive Lab](https://github.com/felipelobomotta-blip/lie-to-me/releases/download/v0.22.0/Lie-To-Me-Archive.html)** · **[↓ Download the project](https://github.com/felipelobomotta-blip/lie-to-me/releases/download/v0.22.0/Lie-To-Me-0.22.0.zip)** · [Watch the 34-second demo with audio](https://github.com/felipelobomotta-blip/lie-to-me/releases/download/v0.22.0/lightman-live.mp4)
 
 Open the downloaded HTML in Chrome or Edge. The three recordings, transcripts and measurements are inside the file. No Python, microphone, camera or account required.
 
-[![Archive Lab showing John F. Kennedy at Rice University, three listening points, an audio level plot, eye-line tilt, lip gap and a clickable transcript.](docs/archive.png)](https://github.com/felipelobomotta-blip/lie-to-me/releases/download/v0.21.0/Lie-To-Me-Archive.html)
+[![Archive Lab showing John F. Kennedy at Rice University, three listening points, an audio level plot, eye-line tilt, lip gap and a clickable transcript.](docs/archive.png)](https://github.com/felipelobomotta-blip/lie-to-me/releases/download/v0.22.0/Lie-To-Me-Archive.html)
+
+## Does source search beat Astra?
+
+**The result was a tie.** Astra alone and Astra reading Lie To Me's search results both got 8/8 on factual statements from three interviews and one press Q&A. Six matched public records and two did not. The local verifier alone abstained on all eight. This small pilot cannot establish a person's intent.
+
+[Inspect the video timestamps, sources and blind comparison](docs/interviews.md) · [Replay the scores](validation/score_interviews.py)
+
+In **Check facts & earlier answers**, use **Look up public evidence** to search FactCheck.org and Wikipedia. **Automatic search is off by default** because keywords can reveal private information. A local multilingual model also checks earlier statements by the same speaker. On 4,216 written DECODE dialogues, the broader setting caught 403 of 2,108 contradictions with 59 false alerts. Most contradictions went undetected.
 
 ## What does a record add?
 
 [See the evidence panel and reproduce both checks](docs/evidence.md). In the live transcript, open **Check facts & earlier answers**. Try the sample or load your own records. The local checker links changes to earlier answers by the same speaker and shows where the reference came from.
 
-**The new test was a tie.** Astra and Lie To Me both scored 19/19 on controlled launch-time statements paired with new NASA footage. Memory increased local lookup coverage from 9 to 19. The statements were written for the experiment.
+**The earlier controlled test was a tie.** Astra and Lie To Me both scored 19/19 on controlled launch-time statements paired with new NASA footage. Memory increased local lookup coverage from 9 to 19. The statements were written for the experiment.
 
 On 1,328 real video transcripts from GroundLie360, the initial rules found no matches. A broader pass surfaced numbers for review in 282 transcripts. That measures coverage only. We have no evidence of improved lie detection.
 
@@ -26,9 +34,9 @@ On 1,328 real video transcripts from GroundLie360, the initial rules found no ma
 
 The personalized model slightly reduced probability error. The uncertainty interval includes zero. Removing the local voice channel changed no final decisions. Select **All flags removed** to inspect the result without eight pairs flagged for speaker, media or editorial issues.
 
-[![Interactive comparison with 48 speaker pairs showing matching decisions.](docs/benchmark.png)](https://github.com/felipelobomotta-blip/lie-to-me/releases/download/v0.21.0/Lie-To-Me-Benchmark.html)
+[![Interactive comparison with 48 speaker pairs showing matching decisions.](docs/benchmark.png)](https://github.com/felipelobomotta-blip/lie-to-me/releases/download/v0.22.0/Lie-To-Me-Benchmark.html)
 
-**[↓ Open the offline comparison](https://github.com/felipelobomotta-blip/lie-to-me/releases/download/v0.21.0/Lie-To-Me-Benchmark.html)** · [Methods and limitations](docs/personal.md) · [Aggregate results](reports/personal-v20.json) · [Earlier Qwen study](docs/benchmark-vlm.md)
+**[↓ Open the offline comparison](https://github.com/felipelobomotta-blip/lie-to-me/releases/download/v0.22.0/Lie-To-Me-Benchmark.html)** · [Methods and limitations](docs/personal.md) · [Aggregate results](reports/personal-v20.json) · [Earlier Qwen study](docs/benchmark-vlm.md)
 
 ### In a live session
 
@@ -77,7 +85,7 @@ Click a word to seek, listen at half speed or use the arrow keys on the timeline
 
 ## From the webcam to a reviewable timeline
 
-[![Six seconds of the interview replay with landmarks, pitch, review markers and automatic subtitles.](docs/live-preview.gif)](https://github.com/felipelobomotta-blip/lie-to-me/releases/download/v0.21.0/lightman-live.mp4)
+[![Six seconds of the interview replay with landmarks, pitch, review markers and automatic subtitles.](docs/live-preview.gif)](https://github.com/felipelobomotta-blip/lie-to-me/releases/download/v0.22.0/lightman-live.mp4)
 
 The video above visualizes a real run on a public Brazilian interview played at **1×**. The lower transcript appears as the model returned it, including the delay. [Recording method](docs/demo.md)
 

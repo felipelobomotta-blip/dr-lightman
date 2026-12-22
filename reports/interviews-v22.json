@@ -1,0 +1,72 @@
+{
+  "all": {
+    "n": 8,
+    "incorrect": 2,
+    "constant_accurate": 6,
+    "astra": {
+      "resolved": 8,
+      "correct": 8,
+      "false_alerts": 0,
+      "misses": 0
+    },
+    "assisted": {
+      "resolved": 8,
+      "correct": 8,
+      "false_alerts": 0,
+      "misses": 0
+    },
+    "local": {
+      "resolved": 0,
+      "correct": 0,
+      "false_alerts": 0,
+      "misses": 0
+    },
+    "paired": {
+      "wins": 0,
+      "losses": 0,
+      "clusters": 4,
+      "two_sided_p": 1.0
+    },
+    "shared_speaker": {
+      "wins": 0,
+      "losses": 0,
+      "clusters": 3,
+      "two_sided_p": 1.0
+    }
+  },
+  "without_press_conference": {
+    "n": 6,
+    "incorrect": 1,
+    "constant_accurate": 5,
+    "astra": {
+      "resolved": 6,
+      "correct": 6,
+      "false_alerts": 0,
+      "misses": 0
+    },
+    "assisted": {
+      "resolved": 6,
+      "correct": 6,
+      "false_alerts": 0,
+      "misses": 0
+    },
+    "local": {
+      "resolved": 0,
+      "correct": 0,
+      "false_alerts": 0,
+      "misses": 0
+    },
+    "paired": {
+      "wins": 0,
+      "losses": 0,
+      "clusters": 3,
+      "two_sided_p": 1.0
+    },
+    "shared_speaker": {
+      "wins": 0,
+      "losses": 0,
+      "clusters": 2,
+      "two_sided_p": 1.0
+    }
+  }
+}

@@ -8,13 +8,16 @@ from pathlib import Path
 import sys
 from urllib.parse import urlsplit
 import webbrowser
+from threading import BoundedSemaphore
 
 ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT / "src"))
 from lightman.evidence import verify
+from lightman import semantic, sources
 from lightman.interview_context import text_report
 from lightman.stream_hub import discard_rejected_body, handle, hub
 
+SEARCH_LIMIT = BoundedSemaphore(3)
 PAGES = {
     "/": "index.html",
     "/docs/benchmark.html": "docs/benchmark.html",
@@ -108,7 +111,7 @@ class Handler(BaseHTTPRequestHandler):
     def do_POST(self):
         if self.path == "/api/realtime":
             return handle(self)
-        if self.path != "/api/studio/compare":
+        if self.path not in ("/api/studio/compare", "/api/studio/research"):
             return self._send_json({}, 404)
         if (
             not self.local()
@@ -122,13 +125,49 @@ class Handler(BaseHTTPRequestHandler):
             if not 0 < size <= 131072:
                 raise ValueError
             body = json.loads(self.rfile.read(size))
-            if not isinstance(body, dict) or not isinstance(body.get("text"), str):
+            if not isinstance(body, dict):
+                raise ValueError
+            if self.path == "/api/studio/research":
+                if (
+                    set(body) - {"query", "language", "claim"}
+                    or not isinstance(body.get("claim", ""), str)
+                    or len(body.get("claim", "")) > 500
+                ):
+                    raise ValueError
+                if not SEARCH_LIMIT.acquire(blocking=False):
+                    return self._send_json(
+                        {"error": "Other searches in progress. Try again shortly."}, 429
+                    )
+                try:
+                    found = sources.lookup(
+                        body.get("query"), body.get("language", "en")
+                    )
+                    try:
+                        found["results"] = semantic.annotate(
+                            found["results"], body.get("claim", "")
+                        )
+                    except (ImportError, OSError, ValueError, RuntimeError):
+                        found["model_unavailable"] = True
+                    return self._send_json(found)
+                finally:
+                    SEARCH_LIMIT.release()
+            if not isinstance(body.get("text"), str):
                 raise ValueError
             lines = body["text"].splitlines()
             if len(lines) > 160:
                 raise ValueError
             report = text_report(body["text"])
             ctx = report["interview_context"]
+            meaning = []
+            missing = False
+            if body.get("semantic") is True:
+                try:
+                    semantic.load_model()
+                    meaning = semantic.compare_meaning(
+                        report["transcripts"], expanded=body.get("expanded") is True
+                    )
+                except (ImportError, OSError, ValueError, RuntimeError):
+                    missing = True
             facts = verify(
                 report["transcripts"], body.get("references", []), passages=True
             )
@@ -137,7 +176,13 @@ class Handler(BaseHTTPRequestHandler):
                 {"error": "Check the text, timestamps and reference format."}, 400
             )
         self._send_json(
-            dict(pairs=ctx["contradictions"], unknown=ctx["unknown_turns"], facts=facts)
+            dict(
+                pairs=ctx["contradictions"],
+                unknown=ctx["unknown_turns"],
+                facts=facts,
+                semantic=meaning,
+                model_unavailable=missing,
+            )
         )
 
 

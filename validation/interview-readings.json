@@ -1,0 +1,338 @@
+[
+  {
+    "id": 1,
+    "video": "david",
+    "incorrect": false,
+    "astra": 1,
+    "assisted": 1,
+    "checked": "2026-12-22T11:30:50+00:00",
+    "unavailable": [],
+    "packet_sha256": "e48201621d29b9862dff16a79c4b85c3d0033eb4ceb97d71b8d7324d18bfd272",
+    "signals": [
+      {
+        "url": "https://en.wikipedia.org/w/index.php?oldid=1378393823",
+        "signal": "review",
+        "sha256": "c92497636153cab0f40328664cbb02afb983d15c393546024523ef2a6b413d02"
+      },
+      {
+        "url": "https://www.factcheck.org/es/2025/12/verificacion-de-datos-del-acelerado-discurso-de-trump-en-horario-de-punta/",
+        "signal": "review",
+        "sha256": "4941456d0bc62b3329af6c901c193e491948ab4eaa467095ef5ab71e7bc72f64"
+      },
+      {
+        "url": "https://www.factcheck.org/2025/07/unraveling-the-big-beautiful-bill-spin/",
+        "signal": "review",
+        "sha256": "4b85dd4494a6f623b056f774a179382187499ba9ad44b0f4c2b12583782314c4"
+      },
+      {
+        "url": "https://www.factcheck.org/2025/07/unraveling-the-big-beautiful-bill-spin/",
+        "signal": "review",
+        "sha256": "89f25e74aea43ba74cf79c11a7982073a1d65e441a87d667212c906f52606b6f"
+      },
+      {
+        "url": "https://www.factcheck.org/2024/03/factchecking-bidens-state-of-the-union/",
+        "signal": "review",
+        "sha256": "c4be534d9fa80c7248ec7971b9a1a0749490ef76bc103eaac01172a000317546"
+      },
+      {
+        "url": "https://www.factcheck.org/2024/03/factchecking-bidens-state-of-the-union/",
+        "signal": "review",
+        "sha256": "521dd6d8187ea0a0c47b554877cbd98ffad86bd3101cab941e895bb2133a1e44"
+      },
+      {
+        "url": "https://www.factcheck.org/2023/05/online-claims-misrepresent-washington-bill-aimed-at-runaway-transgender-youth/",
+        "signal": "review",
+        "sha256": "8d71960f0decd402ce0290153772fbf9d64f0a9b464a44c677ff240a37519575"
+      },
+      {
+        "url": "https://www.factcheck.org/2023/05/online-claims-misrepresent-washington-bill-aimed-at-runaway-transgender-youth/",
+        "signal": "review",
+        "sha256": "3cef53fc044bc493b79c3b262a042299cde09f3e16d69fd0a5b30f8ff80fa2c7"
+      }
+    ]
+  },
+  {
+    "id": 2,
+    "video": "white",
+    "incorrect": true,
+    "astra": 99,
+    "assisted": 99,
+    "checked": "2026-12-22T11:30:51+00:00",
+    "unavailable": [],
+    "packet_sha256": "4ba8dac8edd8148e287724ed9ff25a5c330ab6fa841a364d749455654b2ce35f",
+    "signals": [
+      {
+        "url": "https://www.factcheck.org/2017/10/facts-uranium-one/",
+        "signal": "review",
+        "sha256": "0026fe6bf58e1f817bbb229ea40c08ce8910da246fdf0251e77e4a06983ae6dd"
+      },
+      {
+        "url": "https://www.factcheck.org/2016/06/trumps-attack-on-clintons-character/",
+        "signal": "review",
+        "sha256": "eaceb5d3dd9cd7214b305df65393cabadac97c0e194aff36691615ac23bb5e97"
+      },
+      {
+        "url": "https://www.factcheck.org/2016/06/trumps-attack-on-clintons-character/",
+        "signal": "review",
+        "sha256": "bfd74cf3a4ba6ed1ce30908e2bf0f9c5b4027eecc72145bf204fb5659d61e5e8"
+      },
+      {
+        "url": "https://www.factcheck.org/2015/04/no-veto-power-for-clinton-on-uranium-deal/",
+        "signal": "review",
+        "sha256": "c556a5f85daca09ffcb9337bb77812a34bc5dbcdd10acefd5b1b52d29eba1762"
+      },
+      {
+        "url": "https://www.factcheck.org/2017/10/facts-uranium-one/",
+        "signal": "review",
+        "sha256": "e095c1079539bcc168be7848d9fd83ca0af9ef389c91de6ab9f35983c38cfb2e"
+      },
+      {
+        "url": "https://www.factcheck.org/2015/04/no-veto-power-for-clinton-on-uranium-deal/",
+        "signal": "review",
+        "sha256": "2ea59c1735faca2239227cbf18a6ec2d0ede19d9d4a7e52d047f6be41beaf51f"
+      },
+      {
+        "url": "https://www.factcheck.org/es/2025/11/verificacion-de-datos-de-la-entrevista-de-trump-en-60-minutes/",
+        "signal": "review",
+        "sha256": "4505f54498694f411bd9cf0346e9524373254cba9008446c05a9db3958eeb13a"
+      },
+      {
+        "url": "https://en.wikipedia.org/w/index.php?oldid=1390073767",
+        "signal": "review",
+        "sha256": "50be74ee7e21e14999f604f6c2c83895792600a11cd971e7e8e93c39b8b4a3ce"
+      }
+    ]
+  },
+  {
+    "id": 3,
+    "video": "youtube",
+    "incorrect": false,
+    "astra": 1,
+    "assisted": 1,
+    "checked": "2026-12-22T11:30:53+00:00",
+    "unavailable": [],
+    "packet_sha256": "b1fa7089b269699e6553f43aea1822a42528d069318b2c1652a9216efb486a33",
+    "signals": [
+      {
+        "url": "https://en.wikipedia.org/w/index.php?oldid=1391770561",
+        "signal": "review",
+        "sha256": "76ed21ba1b7feac84781d84790018726a03a5acca6f43372b41894b703707d8a"
+      },
+      {
+        "url": "https://en.wikipedia.org/w/index.php?oldid=1391770561",
+        "signal": "review",
+        "sha256": "6c32c31831489a1d499eb19e1abe205e60391211e34b3a102accaae61130d095"
+      }
+    ]
+  },
+  {
+    "id": 4,
+    "video": "biden",
+    "incorrect": true,
+    "astra": 97,
+    "assisted": 97,
+    "checked": "2026-12-22T11:30:55+00:00",
+    "unavailable": [],
+    "packet_sha256": "f53e570849af5b0e2e4eb4cbe970a860ffc70229a1fc84437516de548ad0a92c",
+    "signals": [
+      {
+        "url": "https://www.factcheck.org/2016/10/more-bogus-voter-fraud-from-trump/",
+        "signal": "review",
+        "sha256": "7f585a5bb115514d6bd942d2d3b30267df2ac894f1c9c08f538e995547f7611d"
+      },
+      {
+        "url": "https://en.wikipedia.org/w/index.php?oldid=1388958218",
+        "signal": "review",
+        "sha256": "2fb6fedaff8ea4b8e9be86ff928f171e4c690ad450ab1ffa9f875bda8cd4b05c"
+      },
+      {
+        "url": "https://en.wikipedia.org/w/index.php?oldid=1388958218",
+        "signal": "review",
+        "sha256": "aedbaaa7f212c9da405cbcf19f3d3bf6e80b2e1eb869a07b388b19b3a361a364"
+      },
+      {
+        "url": "https://www.factcheck.org/2020/09/factchecking-the-first-trump-biden-debate/",
+        "signal": "review",
+        "sha256": "60c43164be95ff4abe07d26548b749bcf83a43ee301d99a05c6c78efd9bbc40e"
+      },
+      {
+        "url": "https://www.factcheck.org/2020/09/factchecking-the-first-trump-biden-debate/",
+        "signal": "review",
+        "sha256": "88a1ad76553fce84ec5703307ea787e8abdfcf91d1178d167f1447241e926fa8"
+      },
+      {
+        "url": "https://www.factcheck.org/2020/10/trumps-false-claims-about-biden-wealth-recovery-wishes/",
+        "signal": "review",
+        "sha256": "0730def18ea1e715408f49932b439473c9217d01fb0833e51bddff4684e4dc23"
+      },
+      {
+        "url": "https://www.factcheck.org/2020/10/trumps-false-claims-about-biden-wealth-recovery-wishes/",
+        "signal": "review",
+        "sha256": "7f2f45af6001406b69586133a5562f4156d3a02c8c6f4d0679d45d079c8e1f18"
+      },
+      {
+        "url": "https://www.factcheck.org/2016/10/more-bogus-voter-fraud-from-trump/",
+        "signal": "review",
+        "sha256": "d9e3ac90a4d3605708a92b72b151d5b872cc7d2b050b768c3ca74542b6f66b0f"
+      }
+    ]
+  },
+  {
+    "id": 5,
+    "video": "white",
+    "incorrect": false,
+    "astra": 1,
+    "assisted": 1,
+    "checked": "2026-12-22T11:30:56+00:00",
+    "unavailable": [],
+    "packet_sha256": "db59eb18cbea53d35be16b990618f2202ee7cb59d8c76b9af2cd03040cd55ff5",
+    "signals": [
+      {
+        "url": "https://en.wikipedia.org/w/index.php?oldid=1392711454",
+        "signal": "review",
+        "sha256": "a9ed2d5bdf7382dda92e95bd9f5c6d4381bc970f73a02099db96b72ae2690375"
+      },
+      {
+        "url": "https://en.wikipedia.org/w/index.php?oldid=1392711454",
+        "signal": "review",
+        "sha256": "ac307a4162c1488ff5af14d4bc4a487c2c8530c9b9e76dbb42d30c4a007f3b72"
+      }
+    ]
+  },
+  {
+    "id": 6,
+    "video": "youtube",
+    "incorrect": false,
+    "astra": 1,
+    "assisted": 1,
+    "checked": "2026-12-22T11:30:58+00:00",
+    "unavailable": [],
+    "packet_sha256": "96a1bb3e74e4c05e830a7fd749bd783b9712d264e4a0feabd3d652969cd8e855",
+    "signals": [
+      {
+        "url": "https://www.factcheck.org/2016/08/unpacking-pots-impact-in-colorado/",
+        "signal": "review",
+        "sha256": "0df92d0885051c754120908ef89accd1a8ff641c1e9c1f6c480858c9d6d8d771"
+      },
+      {
+        "url": "https://www.factcheck.org/2016/08/unpacking-pots-impact-in-colorado/",
+        "signal": "review",
+        "sha256": "ca9b39c26494b764095c4f99b0be7f0a0df80ca2fb8a39dc552122286d9d31a6"
+      },
+      {
+        "url": "https://en.wikipedia.org/w/index.php?oldid=1391902188",
+        "signal": "review",
+        "sha256": "d55ace96e4349c5ad1da5e0c273a958e173e33b207740bfd130f86d2d0023efb"
+      },
+      {
+        "url": "https://en.wikipedia.org/w/index.php?oldid=1391902188",
+        "signal": "review",
+        "sha256": "3870fc7554e614fcaf3f9a9b4266579caaefccd4871f0810d726111863ad54ce"
+      }
+    ]
+  },
+  {
+    "id": 7,
+    "video": "biden",
+    "incorrect": false,
+    "astra": 0,
+    "assisted": 0,
+    "checked": "2026-12-22T11:31:00+00:00",
+    "unavailable": [],
+    "packet_sha256": "9b327e2f109ad71e57d34e11ad8f07ab34301cdf2732538ca0f8a0dd63a3f598",
+    "signals": [
+      {
+        "url": "https://www.factcheck.org/2018/07/trump-wrong-about-wisconsin-election-results/",
+        "signal": "review",
+        "sha256": "55648176d17d0551db78a7df3ccd03e94b3f80ff1a70ec194956cc38796ca878"
+      },
+      {
+        "url": "https://www.factcheck.org/2018/07/trump-wrong-about-wisconsin-election-results/",
+        "signal": "review",
+        "sha256": "738ad6e237aec0b4422d7c056a7b8220c75aeb417e64ae9078f59b4a35d41062"
+      },
+      {
+        "url": "https://www.factcheck.org/2018/11/the-presidents-tax-returns/",
+        "signal": "review",
+        "sha256": "0e2f1f5ecea5e3e898da2a0447b46fc998d64a4e87decfe351ffbba19254c533"
+      },
+      {
+        "url": "https://www.factcheck.org/2016/12/groundhog-friday-16/",
+        "signal": "review",
+        "sha256": "5c33c7db2eda868c0bca173d50989fa03d4e57197ac1a56f613e91b18f1aeb2f"
+      },
+      {
+        "url": "https://en.wikipedia.org/w/index.php?oldid=1392447354",
+        "signal": "review",
+        "sha256": "b25871104bd046845d845b7131bb3409694997cace61ff46aaeb8b7e51375e16"
+      },
+      {
+        "url": "https://www.factcheck.org/2022/12/trump-swapped-prisoners-too/",
+        "signal": "review",
+        "sha256": "9e20db36aca4e1a74f0b1ffa8a24d473ff683226b97d5fb67237bd1f57d6d398"
+      },
+      {
+        "url": "https://www.factcheck.org/2022/12/trump-swapped-prisoners-too/",
+        "signal": "review",
+        "sha256": "e38a2c952cb7eb26a5067577f237859ea45caa987e0b198112644bb6d28da9ba"
+      },
+      {
+        "url": "https://www.factcheck.org/2018/11/the-presidents-tax-returns/",
+        "signal": "review",
+        "sha256": "b8600de1c8b373a16c8fb9409803522d925abc3c224c0e7496d8f5ec3bfd972d"
+      }
+    ]
+  },
+  {
+    "id": 8,
+    "video": "david",
+    "incorrect": false,
+    "astra": 1,
+    "assisted": 1,
+    "checked": "2026-12-22T11:31:03+00:00",
+    "unavailable": [],
+    "packet_sha256": "4420d6e8e0023a194897565e2929594cb0325b42f79427dd676ca73d7bb14e8c",
+    "signals": [
+      {
+        "url": "https://www.factcheck.org/2025/09/trump-misleads-on-climate-change-and-renewables-at-u-n/",
+        "signal": "review",
+        "sha256": "412cc0a8abafa267363b12cf3c9bb20f77209dab7f194d495a2f900de9528041"
+      },
+      {
+        "url": "https://www.factcheck.org/2018/12/trumps-misleading-paris-agreement-tweets/",
+        "signal": "review",
+        "sha256": "5ba8d4b2518db912ff8ea1c2721d93f4ca1a783a37fbefecc0f8b5ea167a80c0"
+      },
+      {
+        "url": "https://www.factcheck.org/2018/12/trumps-misleading-paris-agreement-tweets/",
+        "signal": "review",
+        "sha256": "b9a12748bd59d1220103c193698728023e07168b8b688ad9d04c2336a6014019"
+      },
+      {
+        "url": "https://www.factcheck.org/2025/09/trump-misleads-on-climate-change-and-renewables-at-u-n/",
+        "signal": "review",
+        "sha256": "26167d1475ecbe117a5fd080e8a2eef6d08440fba2d006df562970e023787de8"
+      },
+      {
+        "url": "https://www.factcheck.org/2024/12/where-trumps-picks-for-epa-interior-and-energy-stand-on-climate-change/",
+        "signal": "review",
+        "sha256": "c0fd213fadb98758d8a54887e54f8132556dd79742a971130e8942a0ec663225"
+      },
+      {
+        "url": "https://www.factcheck.org/2024/12/where-trumps-picks-for-epa-interior-and-energy-stand-on-climate-change/",
+        "signal": "review",
+        "sha256": "4c0434a25248b589372ff16e4cfeb815c72f924456b27907a62813133d75be46"
+      },
+      {
+        "url": "https://www.factcheck.org/2024/09/trumps-problematic-claims-on-the-auto-industry/",
+        "signal": "review",
+        "sha256": "ea6939b933b062555fed082b4bb1bdaf11b1817dfd49a08334674ca74d1a8cbc"
+      },
+      {
+        "url": "https://www.factcheck.org/2024/09/trumps-problematic-claims-on-the-auto-industry/",
+        "signal": "review",
+        "sha256": "a4c6febc957c1209414834730dd3d47461b0a8fcfd9267c498ea9587566f6467"
+      }
+    ]
+  }
+]

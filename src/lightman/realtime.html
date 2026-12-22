@@ -35,6 +35,14 @@ h1,h2,p,h3{margin:0}h1{font-size:clamp(25px,3.2vw,38px);letter-spacing:-1px;font
 #facts .statement{font-size:15px;color:#f2fafc;margin-bottom:4px}
 #facts .conflict,#facts .disputed{border-color:#ffc17e}
 #facts .supported{border-color:#80edca}
+#research{margin:16px 0;padding:14px;border:1px solid #324c58;border-radius:12px;background:#0c1c26}
+#research input[type=text]{box-sizing:border-box;width:100%;border:1px solid #43616f;border-radius:8px;background:#07131c;color:#eef7fa;padding:10px;margin:6px 0;font-size:14px}
+#research section,#meaning article{border-left:2px solid #77deca;margin:12px 0;padding:6px 10px;overflow-wrap:anywhere;line-height:1.5}
+#research section p{font-size:14px;margin:6px 0}
+#research a{color:#8ae2db}
+#research select{max-width:100%}
+#meaning article{border-color:#ecbb76}
+#research small,#meaning small{display:block;margin:6px 0}
 </style></head><body><main>
 <header><a class="brand" href="/"><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Lie To Me" viewBox="0 0 96 96" width="36" height="36"><rect width="96" height="96" rx="24" fill="#83f4d0"/>
 <g fill="none" stroke="#09212c" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
@@ -62,7 +70,7 @@ h1,h2,p,h3{margin:0}h1{font-size:clamp(25px,3.2vw,38px);letter-spacing:-1px;font
 <div class="section">
 <section class="panel pad"><div class="bar"><h2>Transcript</h2><div><span class="k" id="asr">EN</span><small id="suppressed"></small></div></div><div class="items" id="speech"></div><small>Speech appears after a pause or nine seconds of audio, plus processing time. Assign the same number to each speaker and use 3 for the interviewer. Check yellow passages against the audio before comparing.</small><div id="profiles"><div class="bar"><h2>Speaker baselines</h2><button id="clearProfile">Start fresh</button></div><div id="perSpeaker" aria-live="polite"></div>
 <small>Assign three clear answers to the same person. The latest answer is compared with earlier ones in the visible transcript. Overlapping voices can skew this comparison.</small></div><details id="evidence"><summary>Check facts &amp; earlier answers</summary>
-<p>Match short statements to records you supply. Longer numeric passages require identical wording around the number. The app does not fetch links or authenticate sources. A difference calls for review.</p>
+<p>Match short statements to records you supply. Longer numeric passages require identical wording around the number. Imported links stay offline. Verify source authenticity yourself. A difference calls for review.</p>
 <small>Use a unique event name and the same local clock. Include digits. Try “Trip 8 arrived at 09:15.” or “Pedido 8 custou 90 reais.”</small>
 <label for="refs">Reference records · JSON</label>
 <input type="file" style="width:100%;margin:8px 0" id="refFile" aria-label="Load local JSON records" accept="application/json,.json">
@@ -70,8 +78,26 @@ h1,h2,p,h3{margin:0}h1{font-size:clamp(25px,3.2vw,38px);letter-spacing:-1px;font
 <small id="refNote">Assign answers for automatic checks. Up to 120 recent turns stay in this tab until you stop or clear them.</small>
 <label for="manual">Optional transcript · seconds | end | speaker | words</label>
 <textarea id="manual" autocomplete="off" rows="3" placeholder="0 | 2 | R:1 | Trip 8 arrived at 09:15."></textarea>
+<label><input type="checkbox" id="useNli" checked> Compare meaning locally · optional model</label>
+<label><input type="checkbox" id="expanded" autocomplete="off"> Broader review · more false alerts</label>
+<small id="modelNote">Possible changes in meaning need human review. No credibility score.</small>
 <div class="row"><button class="small" id="sampleFacts">Load example</button><button class="small" id="runFacts">Check transcript</button><button class="small" id="clearFacts">Clear facts &amp; speakers</button></div>
-<small>Manual checks are separate from live answers. Clear private records before switching sessions. Stopping clears the panel.</small></details>
+<small>Manual checks are separate from live answers. Clear private records before switching sessions. Stopping clears the panel.</small>
+<div id="research">
+<b>Look up public evidence</b>
+<small>Use the latest assigned answer or enter a statement. Comparing wording runs locally. Manual search sends only your reviewed topic to FactCheck.org and Wikipedia. Review the suggested keywords and remove private details before searching.</small>
+<button class="small" id="lastClaim">Use latest answer</button>
+<label for="claim">Statement · analyzed locally</label>
+<textarea id="claim" rows="2" maxlength="500" autocomplete="off" placeholder="Enter one checkable statement"></textarea>
+<label for="topic">Public search terms · sent when you search</label>
+<input type="text" id="topic" autocomplete="off" maxlength="144" placeholder="e.g. Delaware 1972 presidential election">
+<div class="row"><select id="wikiLang" aria-label="Wikipedia language"><option value="en">English Wikipedia</option><option value="pt">Portuguese Wikipedia</option></select>
+<button class="small" id="searchPublic">Search sources</button></div>
+<small id="researchStatus" role="status"></small>
+<label><input id="autoPublic" type="checkbox" autocomplete="off"> Automatically search new assigned live answers</label>
+<small>Optional. Sends up to six extracted terms per new clear answer, which can include personal information. Turn on only for public material. No media is sent. Turning this off stops future searches.</small>
+<div id="results"></div></div></details>
+<div id="meaning" aria-live="polite"></div>
 <div id="facts" aria-live="polite"></div><div id="checks" aria-live="polite"></div></section>
 <section class="panel pad"><div class="bar"><h2>Review markers</h2><small id="quality">This session</small></div><div class="items" id="events"></div><small>Times are relative to capture start. Review covers the most recent window.</small></section>
 </div>
@@ -132,7 +158,68 @@ function profiles(){
 $('clearProfile').onclick=()=>{profileSince=Math.max(sessionMs,...speech.map(t=>t.end_ms));profiles()};
 
 const historyTurns=new Map();
+let queryStamp=0,autoTimer=0,autoToken='';
+function suggestTopic(claim){
+ const tokens=claim.match(/[\p{L}\d]+/gu)||[];
+ const ignored=new Set(('people about this that these those around more have been will could their which should what there would when very from said they them were than with into here before after because years time also back think just only some never again we had him her then also hoje ontem foram ainda porque para como pelo pela entre essa esse comigo realmente tenho sempre mesmo muito tinha quando onde isso sobre depois disse estava eram mais').split(' '));
+ return [...new Set(tokens.filter(t=>(/^\d{4}$/.test(t)||t.length>=4)&&!ignored.has(t.toLowerCase())))].slice(0,6).join(' ').slice(0,144).trim()
+}
+function autoLookup(){
+ clearTimeout(autoTimer);
+ if(!$('autoPublic').checked||!key)return;
+ const answer=[...historyTurns.values()].filter(t=>!t.uncertain&&assignments.get(turnId(t))?.startsWith('R:')).at(-1);
+ if(!answer||autoToken===turnId(answer)||/[@:\/]|\d{5}/.test(answer.text))return;
+ const topic=suggestTopic(answer.text);
+ if(!topic)return;
+ const run=epoch;
+ autoTimer=setTimeout(()=>{
+  if(stopping||!key||run!==epoch||!$('autoPublic').checked||!assignments.get(turnId(answer))?.startsWith('R:'))return;
+  autoToken=turnId(answer);$('claim').value=answer.text.slice(0,500);$('topic').value=topic;
+  $('searchPublic').disabled=false;$('searchPublic').click()
+ },900)
+}
+$('autoPublic').onchange=()=>{
+ clearTimeout(autoTimer);
+ autoToken=[...historyTurns.values()].filter(t=>assignments.get(turnId(t))?.startsWith('R:')).map(turnId).at(-1)||'';
+ if($('autoPublic').checked)text('researchStatus','Automatic public search on for new live answers.');else invalidateLookup()
+};
+function invalidateLookup(){
+ queryStamp++;$('results').replaceChildren();text('researchStatus','');$('searchPublic').disabled=false
+}
+for(const id of ['topic','claim','wikiLang'])$(id).oninput=()=>{clearTimeout(autoTimer);$('autoPublic').checked=false;invalidateLookup()};
+$('lastClaim').onclick=()=>{
+ clearTimeout(autoTimer);$('autoPublic').checked=false;invalidateLookup();
+ const assigned=$('manual').value.trim()?$('manual').value.split(/\r?\n/).filter(line=>/^\s*[\d.,]+\s*\|\s*[\d.,]+\s*\|\s*R:[\w-]+\s*\|/.test(line)).map(line=>line.split('|').slice(3).join('|').trim()):[...historyTurns.values()].filter(t=>!t.uncertain&&assignments.get(turnId(t))?.startsWith('R:')).map(t=>t.text);
+ const claim=assigned.at(-1)||'';
+ $('claim').value=claim.slice(0,500);
+ $('topic').value=suggestTopic(claim);
+ text('researchStatus',claim?'Review the public search terms before sending.':'Assign an answer or enter a statement first.')
+};
+$('searchPublic').onclick=async()=>{
+ invalidateLookup();
+ const stamp=queryStamp,query=$('topic').value.trim(),claim=$('claim').value.trim();
+ if(query.length<2){text('researchStatus','Add public search terms first.');return}
+ $('searchPublic').disabled=true;text('researchStatus','Looking up public sources…');
+ try{
+  const response=await fetch('/api/studio/research',{method:'POST',cache:'no-store',headers:{'Content-Type':'application/json'},body:JSON.stringify({query,claim:$('useNli').checked?claim:'',language:$('wikiLang').value})});
+  const data=await response.json();if(stamp!==queryStamp)return;
+  if(!response.ok)throw Error();
+  text('researchStatus',(data.results.length?data.results.length+' passages · '+data.checked.slice(0,10)+' · Check originals and dates.':'No passages found. Try fewer keywords.')+(data.unavailable.length?' Unavailable: '+data.unavailable.join(', ')+'.':'')+(data.model_unavailable?' Local NLI unavailable.':''));
+  for(const item of data.results){
+   const row=document.createElement('section'),link=document.createElement('a'),note=document.createElement('small'),excerpt=document.createElement('p');
+   link.href=item.source;link.target='_blank';link.rel='noreferrer noopener';link.textContent=item.title;
+   note.textContent=(item.provider==='factcheck'?'FactCheck.org · '+item.date:'Wikipedia · revision link')+' · '+(item.signal||'review');
+   excerpt.textContent=item.passage;
+   row.append(link,note,excerpt);$('results').append(row)
+  }
+ }catch(e){if(stamp===queryStamp)text('researchStatus','Search unavailable. Use up to 16 public keywords.')}
+ finally{if(stamp===queryStamp)$('searchPublic').disabled=false}
+};
+$('expanded').onchange=()=>compareLive(!!$('manual').value.trim());
+$('useNli').onchange=()=>{$('expanded').disabled=!$('useNli').checked;invalidateLookup();compareLive(!!$('manual').value.trim())};
 function wipeFacts(){
+ clearTimeout(autoTimer);autoToken='';$('autoPublic').checked=$('expanded').checked=false;
+ invalidateLookup();$('meaning').replaceChildren();$('claim').value=$('topic').value='';
  historyTurns.clear();assignments.clear();comparison++;
  $('refFile').value=$('refs').value=$('manual').value='';$('facts').replaceChildren();$('checks').replaceChildren()
 }
@@ -155,19 +242,29 @@ function renderFacts(list){
  }
 }
 async function compareLive(manual=false){
+ if(!manual&&$('autoPublic').checked)autoLookup();
  profiles();
  const stamp=++comparison,box=$('checks'),facts=$('facts');
- box.replaceChildren();facts.replaceChildren();
+ box.replaceChildren();facts.replaceChildren();$('meaning').replaceChildren();
  const turns=[...historyTurns.values()];
  if(!manual&&!assignments.size)return;
  const raw=manual?$('manual').value:turns.map(t=>[(t.start_ms/1000).toFixed(3),(t.end_ms/1000).toFixed(3),t.uncertain?'?':(assignments.get(turnId(t))||'?'),t.text.replace(/[\r\n]/g,' ')].join(' | ')).join('\n');
  try{
   const references=JSON.parse($('refs').value.trim()||'[]');
-  const response=await fetch('/api/studio/compare',{method:'POST',cache:'no-store',headers:{'Content-Type':'application/json'},body:JSON.stringify({text:raw,references})});
+  const response=await fetch('/api/studio/compare',{method:'POST',cache:'no-store',headers:{'Content-Type':'application/json'},body:JSON.stringify({text:raw,references,semantic:$('useNli').checked,expanded:$('expanded').checked})});
   const result=await response.json();if(stamp!==comparison)return;
   if(!response.ok)throw Error();
-  if(manual||references.length||result.facts.length)renderFacts(result.facts);
-  if(!result.pairs.length&&!result.facts.length)box.textContent='No difference found by the local rules. Check the transcript.';
+  text('modelNote',result.model_unavailable?'Meaning checks unavailable. Run python scripts/setup_nli.py after installing dependencies. Literal checks remain active.':'Possible changes in meaning need human review. No credibility score.');
+  for(const pair of result.semantic||[]){
+   const card=document.createElement('article'),label=document.createElement('b');
+   label.textContent=(pair.exploratory?'Review these passages · Speaker ':'Possible change in meaning · Speaker ')+pair.speaker;card.append(label);
+   for(const [ms,passage] of [[pair.start,pair.earlier],[pair.end,pair.later]]){
+    const line=document.createElement('small');line.textContent=fmt(ms)+' · '+passage;card.append(line)
+   }
+   $('meaning').append(card)
+  }
+  if(result.facts.length||((manual||references.length)&&!result.semantic?.length))renderFacts(result.facts);
+  if(!result.pairs.length&&!result.facts.length&&!result.semantic?.length)box.textContent='No difference found by the local rules. Check the transcript.';
   for(const pair of result.pairs.slice(-3)){
    const line=document.createElement('p');
    line.textContent=fmt(pair.claim_a_ms)+' and '+fmt(pair.claim_b_ms)+' · '+pair.explanation+'\n'+pair.follow_up;
@@ -192,7 +289,7 @@ $('refFile').onchange=async()=>{
  }catch(e){if(stamp===comparison)text('checks','Choose a JSON array of up to 250 records under 96 KB.')}
 };
 $('refs').oninput=()=>{$('refFile').value='';compareLive()};
-$('manual').oninput=()=>{comparison++;$('facts').replaceChildren();$('checks').replaceChildren()};
+$('manual').oninput=()=>{comparison++;$('meaning').replaceChildren();$('facts').replaceChildren();$('checks').replaceChildren()};
 $('runFacts').onclick=()=>compareLive(!!$('manual').value.trim());
 $('sampleFacts').onclick=()=>{
  if($('refs').value.trim()||$('manual').value.trim()){text('checks','Clear the inputs before loading the example.');return}
@@ -329,7 +426,7 @@ async function begin(demo){
   const result=await api('start',{demo,camera:Number($('camera').value),mic:$('mic').value===''?null:Number($('mic').value),language:demo?'pt':$('language').value,model:$('model').value});
   if(run!==epoch){api('stop',{},result.key).catch(()=>{});return}
   key=result.key;mode(true);$('credit').hidden=!demo;
-  text('info',demo?'Public recording. Camera and microphone remain off.':'Keep one face in view and speak normally. Recalibrate when the speaker changes. All processing runs locally.');
+  text('info',demo?'Public recording. Camera and microphone remain off.':'Keep one face in view and speak normally. Recalibrate when the speaker changes. Media stays local. Public search can send keywords.');
   text('ready','Preparing models');text('tip','The first load may take a few seconds.');
   poll(run)
  }catch(e){reset(e.message)}

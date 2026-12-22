@@ -15,6 +15,7 @@ FILES = {
     "tokenizer.json": "d0091a328b3441d754e481db5a390d7f3b8dabc6016869fd13ba350d23ddc4cd",
 }
 LOCK = Lock()
+REVIEW_THRESHOLD = 0.5
 
 
 def intact(path, expected):
@@ -62,7 +63,7 @@ def infer(pairs):
     return scores
 
 
-def eligible(turns):
+def eligible(turns, expanded=False):
     high = -1
     for i, t in enumerate(turns):
         overlap = t["start_ms"] < high or (
@@ -76,7 +77,8 @@ def eligible(turns):
             or t["speaker"] != "entrevistado"
             or t.get("uncertain")
             or not 8 <= len(s) <= 380
-            or re.search(r'[?;"“”]|\.\s+\w', s)
+            or re.search(r'[?;"“”]', s)
+            or (not expanded and re.search(r"\.\s+\w", s))
             or SKIP.search(normalize(s))
         ):
             continue
@@ -99,20 +101,30 @@ def comparable(a, b):
     return bool(words(x) & words(y))
 
 
-def compare_meaning(turns, predict=infer):
+def candidates_for(turns, expanded=False):
     candidates = []
     by_id = {}
-    for t in eligible(turns):
+    for t in eligible(turns, expanded):
         older = by_id.setdefault(t["speaker_id"], [])
         for prev in older[-8:]:
             if comparable(prev["text"], t["text"]):
                 candidates.append((prev, t))
         older.append(t)
-    candidates = candidates[-16:]
+    return candidates[-16:]
+
+
+def pair_scores(candidates, predict=infer):
     pairs = [(a["text"], b["text"]) for a, b in candidates]
     pred = predict(pairs + [(b, a) for a, b in pairs])
+    return [(pred[i], pred[i + len(pairs)]) for i in range(len(pairs))]
+
+
+def compare_meaning(turns, predict=infer, *, expanded=False):
+    candidates = candidates_for(turns, expanded)
     out = []
-    for i, (a, b) in enumerate(candidates):
+    for (a, b), (left, right) in zip(
+        candidates, pair_scores(candidates, predict), strict=True
+    ):
 
         def negative(t):
             return bool(
@@ -122,15 +134,16 @@ def compare_meaning(turns, predict=infer):
                 )
             )
 
-        left, right = pred[i], pred[i + len(pairs)]
-        if (
+        strict = (
             negative(a) != negative(b)
             and max(left[2], right[2]) >= 0.88
             and min(left[2], right[2]) >= 0.15
             and max(left[0], right[0]) < 0.30
-        ):
+        )
+        if strict or (expanded and max(left[2], right[2]) >= REVIEW_THRESHOLD):
             out.append(
                 dict(
+                    exploratory=not strict,
                     speaker=a["speaker_id"],
                     earlier=a["text"],
                     later=b["text"],

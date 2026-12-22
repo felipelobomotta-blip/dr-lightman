@@ -14,6 +14,9 @@ if errorlevel 1 (
 ".venv\Scripts\python.exe" -m pip install -r requirements.txt || goto fail
 ".venv\Scripts\python.exe" -m pip check || goto fail
 ".venv\Scripts\python.exe" -B scripts\models.py --fetch || goto fail
+echo Verifying optional local meaning model...
+".venv\Scripts\python.exe" -B scripts\setup_nli.py
+if errorlevel 1 echo Optional meaning model unavailable. Retry scripts\setup_nli.py later.
 echo Ready. Open Run Lie To Me.cmd.
 pause
 exit /b 0

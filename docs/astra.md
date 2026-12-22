@@ -1,6 +1,6 @@
 # What do pictures and sound add?
 
-[Download the offline explorer](https://github.com/felipelobomotta-blip/lie-to-me/releases/download/v0.21.0/Lie-To-Me-Benchmark.html) · [Aggregate results](../reports/astra-v18.json) · [Scorer](../validation/paired.py)
+[Download the offline explorer](https://github.com/felipelobomotta-blip/lie-to-me/releases/download/v0.22.0/Lie-To-Me-Benchmark.html) · [Aggregate results](../reports/astra-v18.json) · [Scorer](../validation/paired.py)
 
 **GPT-6.3 Astra matched 103 of 120 courtroom labels. It matched 91 with the transcript alone.** That difference tells us something about these recordings. A courtroom, a news edit or a witness’s choice of words can give away the source. The experiment cannot isolate microexpressions or measure whether a particular statement was deliberately false.
 
