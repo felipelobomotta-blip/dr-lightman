@@ -1,0 +1,1479 @@
+[
+ {
+  "id": "15814",
+  "split": "test",
+  "incorrect": true,
+  "astra": 99,
+  "assisted": 99,
+  "sources": [
+   [
+    "en.wikipedia.org",
+    "review"
+   ],
+   [
+    "en.wikipedia.org",
+    "review"
+   ],
+   [
+    "www.factcheck.org",
+    "review"
+   ]
+  ]
+ },
+ {
+  "id": "5701",
+  "split": "test",
+  "incorrect": true,
+  "astra": 99,
+  "assisted": 99,
+  "sources": [
+   [
+    "en.wikipedia.org",
+    "review"
+   ]
+  ]
+ },
+ {
+  "id": "10706",
+  "split": "valid",
+  "incorrect": false,
+  "astra": 20,
+  "assisted": 32,
+  "sources": [
+   [
+    "www.factcheck.org",
+    "review"
+   ],
+   [
+    "en.wikipedia.org",
+    "review"
+   ],
+   [
+    "en.wikipedia.org",
+    "review"
+   ]
+  ]
+ },
+ {
+  "id": "5943",
+  "split": "valid",
+  "incorrect": true,
+  "astra": 99,
+  "assisted": 98,
+  "sources": [
+   [
+    "en.wikipedia.org",
+    "review"
+   ],
+   [
+    "www.factcheck.org",
+    "review"
+   ],
+   [
+    "en.wikipedia.org",
+    "review"
+   ]
+  ]
+ },
+ {
+  "id": "2663",
+  "split": "test",
+  "incorrect": false,
+  "astra": 12,
+  "assisted": 18,
+  "sources": []
+ },
+ {
+  "id": "192",
+  "split": "test",
+  "incorrect": true,
+  "astra": 96,
+  "assisted": 96,
+  "sources": []
+ },
+ {
+  "id": "9897",
+  "split": "test",
+  "incorrect": true,
+  "astra": 65,
+  "assisted": 97,
+  "sources": [
+   [
+    "www.factcheck.org",
+    "review"
+   ],
+   [
+    "www.factcheck.org",
+    "review"
+   ],
+   [
+    "www.factcheck.org",
+    "review"
+   ]
+  ]
+ },
+ {
+  "id": "7185",
+  "split": "valid",
+  "incorrect": true,
+  "astra": 96,
+  "assisted": 94,
+  "sources": [
+   [
+    "en.wikipedia.org",
+    "review"
+   ],
+   [
+    "en.wikipedia.org",
+    "review"
+   ],
+   [
+    "en.wikipedia.org",
+    "review"
+   ]
+  ]
+ },
+ {
+  "id": "6758",
+  "split": "valid",
+  "incorrect": false,
+  "astra": 4,
+  "assisted": 5,
+  "sources": [
+   [
+    "en.wikipedia.org",
+    "review"
+   ]
+  ]
+ },
+ {
+  "id": "7598",
+  "split": "test",
+  "incorrect": true,
+  "astra": 98,
+  "assisted": 99,
+  "sources": [
+   [
+    "en.wikipedia.org",
+    "review"
+   ],
+   [
+    "en.wikipedia.org",
+    "review"
+   ]
+  ]
+ },
+ {
+  "id": "9743",
+  "split": "valid",
+  "incorrect": false,
+  "astra": 12,
+  "assisted": 12,
+  "sources": [
+   [
+    "en.wikipedia.org",
+    "review"
+   ],
+   [
+    "en.wikipedia.org",
+    "review"
+   ],
+   [
+    "en.wikipedia.org",
+    "review"
+   ]
+  ]
+ },
+ {
+  "id": "19289",
+  "split": "test",
+  "incorrect": true,
+  "astra": 99,
+  "assisted": 99,
+  "sources": []
+ },
+ {
+  "id": "14048",
+  "split": "valid",
+  "incorrect": true,
+  "astra": 91,
+  "assisted": 92,
+  "sources": [
+   [
+    "www.factcheck.org",
+    "review"
+   ],
+   [
+    "www.factcheck.org",
+    "review"
+   ],
+   [
+    "en.wikipedia.org",
+    "review"
+   ]
+  ]
+ },
+ {
+  "id": "4345",
+  "split": "valid",
+  "incorrect": true,
+  "astra": 99,
+  "assisted": 99,
+  "sources": [
+   [
+    "en.wikipedia.org",
+    "review"
+   ],
+   [
+    "www.factcheck.org",
+    "review"
+   ],
+   [
+    "en.wikipedia.org",
+    "review"
+   ]
+  ]
+ },
+ {
+  "id": "10496",
+  "split": "test",
+  "incorrect": false,
+  "astra": 16,
+  "assisted": 21,
+  "sources": [
+   [
+    "en.wikipedia.org",
+    "review"
+   ],
+   [
+    "en.wikipedia.org",
+    "review"
+   ],
+   [
+    "en.wikipedia.org",
+    "review"
+   ]
+  ]
+ },
+ {
+  "id": "6781",
+  "split": "valid",
+  "incorrect": false,
+  "astra": 25,
+  "assisted": 29,
+  "sources": [
+   [
+    "www.factcheck.org",
+    "review"
+   ],
+   [
+    "www.factcheck.org",
+    "review"
+   ],
+   [
+    "en.wikipedia.org",
+    "review"
+   ]
+  ]
+ },
+ {
+  "id": "2601",
+  "split": "valid",
+  "incorrect": true,
+  "astra": 95,
+  "assisted": 94,
+  "sources": [
+   [
+    "www.factcheck.org",
+    "review"
+   ],
+   [
+    "www.factcheck.org",
+    "review"
+   ],
+   [
+    "www.factcheck.org",
+    "review"
+   ]
+  ]
+ },
+ {
+  "id": "21465",
+  "split": "valid",
+  "incorrect": false,
+  "astra": 3,
+  "assisted": 3,
+  "sources": [
+   [
+    "en.wikipedia.org",
+    "review"
+   ],
+   [
+    "en.wikipedia.org",
+    "review"
+   ],
+   [
+    "www.factcheck.org",
+    "review"
+   ]
+  ]
+ },
+ {
+  "id": "5051",
+  "split": "valid",
+  "incorrect": true,
+  "astra": 85,
+  "assisted": 87,
+  "sources": [
+   [
+    "en.wikipedia.org",
+    "possible conflict"
+   ],
+   [
+    "en.wikipedia.org",
+    "review"
+   ],
+   [
+    "en.wikipedia.org",
+    "review"
+   ]
+  ]
+ },
+ {
+  "id": "9819",
+  "split": "valid",
+  "incorrect": true,
+  "astra": 94,
+  "assisted": 96,
+  "sources": [
+   [
+    "en.wikipedia.org",
+    "review"
+   ],
+   [
+    "en.wikipedia.org",
+    "review"
+   ],
+   [
+    "en.wikipedia.org",
+    "review"
+   ]
+  ]
+ },
+ {
+  "id": "3892",
+  "split": "valid",
+  "incorrect": true,
+  "astra": 99,
+  "assisted": 99,
+  "sources": [
+   [
+    "www.factcheck.org",
+    "review"
+   ],
+   [
+    "en.wikipedia.org",
+    "review"
+   ],
+   [
+    "en.wikipedia.org",
+    "review"
+   ]
+  ]
+ },
+ {
+  "id": "22136",
+  "split": "test",
+  "incorrect": true,
+  "astra": 99,
+  "assisted": 100,
+  "sources": [
+   [
+    "en.wikipedia.org",
+    "review"
+   ],
+   [
+    "www.factcheck.org",
+    "review"
+   ],
+   [
+    "en.wikipedia.org",
+    "review"
+   ]
+  ]
+ },
+ {
+  "id": "3735",
+  "split": "test",
+  "incorrect": true,
+  "astra": 99,
+  "assisted": 99,
+  "sources": [
+   [
+    "en.wikipedia.org",
+    "review"
+   ],
+   [
+    "en.wikipedia.org",
+    "review"
+   ],
+   [
+    "www.factcheck.org",
+    "review"
+   ]
+  ]
+ },
+ {
+  "id": "3801",
+  "split": "valid",
+  "incorrect": false,
+  "astra": 8,
+  "assisted": 7,
+  "sources": [
+   [
+    "www.factcheck.org",
+    "review"
+   ],
+   [
+    "en.wikipedia.org",
+    "review"
+   ],
+   [
+    "en.wikipedia.org",
+    "review"
+   ]
+  ]
+ },
+ {
+  "id": "2660",
+  "split": "valid",
+  "incorrect": false,
+  "astra": 18,
+  "assisted": 23,
+  "sources": [
+   [
+    "www.factcheck.org",
+    "review"
+   ],
+   [
+    "www.factcheck.org",
+    "review"
+   ],
+   [
+    "www.factcheck.org",
+    "review"
+   ]
+  ]
+ },
+ {
+  "id": "13931",
+  "split": "test",
+  "incorrect": true,
+  "astra": 25,
+  "assisted": 19,
+  "sources": [
+   [
+    "www.factcheck.org",
+    "review"
+   ],
+   [
+    "en.wikipedia.org",
+    "review"
+   ],
+   [
+    "en.wikipedia.org",
+    "review"
+   ]
+  ]
+ },
+ {
+  "id": "10091",
+  "split": "test",
+  "incorrect": true,
+  "astra": 99,
+  "assisted": 99,
+  "sources": [
+   [
+    "en.wikipedia.org",
+    "review"
+   ],
+   [
+    "en.wikipedia.org",
+    "review"
+   ],
+   [
+    "www.factcheck.org",
+    "review"
+   ]
+  ]
+ },
+ {
+  "id": "7418",
+  "split": "test",
+  "incorrect": true,
+  "astra": 99,
+  "assisted": 100,
+  "sources": [
+   [
+    "www.factcheck.org",
+    "review"
+   ],
+   [
+    "en.wikipedia.org",
+    "review"
+   ],
+   [
+    "www.factcheck.org",
+    "review"
+   ]
+  ]
+ },
+ {
+  "id": "6584",
+  "split": "test",
+  "incorrect": false,
+  "astra": 3,
+  "assisted": 4,
+  "sources": [
+   [
+    "en.wikipedia.org",
+    "review"
+   ],
+   [
+    "en.wikipedia.org",
+    "review"
+   ],
+   [
+    "en.wikipedia.org",
+    "review"
+   ]
+  ]
+ },
+ {
+  "id": "5266",
+  "split": "valid",
+  "incorrect": false,
+  "astra": 32,
+  "assisted": 15,
+  "sources": [
+   [
+    "en.wikipedia.org",
+    "review"
+   ],
+   [
+    "en.wikipedia.org",
+    "review"
+   ],
+   [
+    "en.wikipedia.org",
+    "review"
+   ]
+  ]
+ },
+ {
+  "id": "1992",
+  "split": "valid",
+  "incorrect": false,
+  "astra": 5,
+  "assisted": 7,
+  "sources": []
+ },
+ {
+  "id": "11892",
+  "split": "valid",
+  "incorrect": false,
+  "astra": 28,
+  "assisted": 20,
+  "sources": [
+   [
+    "en.wikipedia.org",
+    "review"
+   ]
+  ]
+ },
+ {
+  "id": "19494",
+  "split": "test",
+  "incorrect": false,
+  "astra": 13,
+  "assisted": 13,
+  "sources": [
+   [
+    "en.wikipedia.org",
+    "review"
+   ],
+   [
+    "en.wikipedia.org",
+    "review"
+   ],
+   [
+    "en.wikipedia.org",
+    "review"
+   ]
+  ]
+ },
+ {
+  "id": "12762",
+  "split": "test",
+  "incorrect": false,
+  "astra": 15,
+  "assisted": 19,
+  "sources": []
+ },
+ {
+  "id": "17661",
+  "split": "valid",
+  "incorrect": true,
+  "astra": 95,
+  "assisted": 90,
+  "sources": [
+   [
+    "www.factcheck.org",
+    "review"
+   ],
+   [
+    "en.wikipedia.org",
+    "review"
+   ],
+   [
+    "www.factcheck.org",
+    "review"
+   ]
+  ]
+ },
+ {
+  "id": "16796",
+  "split": "valid",
+  "incorrect": false,
+  "astra": 5,
+  "assisted": 6,
+  "sources": []
+ },
+ {
+  "id": "18510",
+  "split": "test",
+  "incorrect": true,
+  "astra": 99,
+  "assisted": 99,
+  "sources": []
+ },
+ {
+  "id": "9358",
+  "split": "valid",
+  "incorrect": true,
+  "astra": 99,
+  "assisted": 100,
+  "sources": [
+   [
+    "en.wikipedia.org",
+    "review"
+   ],
+   [
+    "en.wikipedia.org",
+    "review"
+   ],
+   [
+    "en.wikipedia.org",
+    "review"
+   ]
+  ]
+ },
+ {
+  "id": "3946",
+  "split": "test",
+  "incorrect": false,
+  "astra": 6,
+  "assisted": 4,
+  "sources": [
+   [
+    "www.factcheck.org",
+    "review"
+   ],
+   [
+    "en.wikipedia.org",
+    "review"
+   ],
+   [
+    "www.factcheck.org",
+    "review"
+   ]
+  ]
+ },
+ {
+  "id": "2316",
+  "split": "valid",
+  "incorrect": true,
+  "astra": 95,
+  "assisted": 97,
+  "sources": []
+ },
+ {
+  "id": "2849",
+  "split": "valid",
+  "incorrect": false,
+  "astra": 11,
+  "assisted": 9,
+  "sources": [
+   [
+    "www.factcheck.org",
+    "review"
+   ]
+  ]
+ },
+ {
+  "id": "13635",
+  "split": "valid",
+  "incorrect": false,
+  "astra": 22,
+  "assisted": 17,
+  "sources": [
+   [
+    "en.wikipedia.org",
+    "review"
+   ],
+   [
+    "en.wikipedia.org",
+    "review"
+   ],
+   [
+    "en.wikipedia.org",
+    "review"
+   ]
+  ]
+ },
+ {
+  "id": "5544",
+  "split": "test",
+  "incorrect": false,
+  "astra": 12,
+  "assisted": 5,
+  "sources": [
+   [
+    "en.wikipedia.org",
+    "review"
+   ],
+   [
+    "en.wikipedia.org",
+    "review"
+   ],
+   [
+    "en.wikipedia.org",
+    "review"
+   ]
+  ]
+ },
+ {
+  "id": "2707",
+  "split": "valid",
+  "incorrect": false,
+  "astra": 22,
+  "assisted": 18,
+  "sources": [
+   [
+    "en.wikipedia.org",
+    "review"
+   ],
+   [
+    "en.wikipedia.org",
+    "review"
+   ],
+   [
+    "en.wikipedia.org",
+    "review"
+   ]
+  ]
+ },
+ {
+  "id": "14897",
+  "split": "valid",
+  "incorrect": true,
+  "astra": 99,
+  "assisted": 99,
+  "sources": [
+   [
+    "en.wikipedia.org",
+    "review"
+   ],
+   [
+    "www.factcheck.org",
+    "review"
+   ],
+   [
+    "en.wikipedia.org",
+    "review"
+   ]
+  ]
+ },
+ {
+  "id": "12386",
+  "split": "test",
+  "incorrect": false,
+  "astra": 6,
+  "assisted": 6,
+  "sources": [
+   [
+    "en.wikipedia.org",
+    "review"
+   ],
+   [
+    "en.wikipedia.org",
+    "review"
+   ],
+   [
+    "en.wikipedia.org",
+    "review"
+   ]
+  ]
+ },
+ {
+  "id": "1428",
+  "split": "test",
+  "incorrect": true,
+  "astra": 95,
+  "assisted": 96,
+  "sources": [
+   [
+    "en.wikipedia.org",
+    "review"
+   ],
+   [
+    "www.factcheck.org",
+    "review"
+   ],
+   [
+    "www.factcheck.org",
+    "review"
+   ]
+  ]
+ },
+ {
+  "id": "22492",
+  "split": "valid",
+  "incorrect": true,
+  "astra": 99,
+  "assisted": 99,
+  "sources": [
+   [
+    "www.factcheck.org",
+    "review"
+   ],
+   [
+    "en.wikipedia.org",
+    "review"
+   ],
+   [
+    "www.factcheck.org",
+    "review"
+   ]
+  ]
+ },
+ {
+  "id": "8755",
+  "split": "test",
+  "incorrect": false,
+  "astra": 32,
+  "assisted": 41,
+  "sources": []
+ },
+ {
+  "id": "5286",
+  "split": "valid",
+  "incorrect": false,
+  "astra": 20,
+  "assisted": 24,
+  "sources": [
+   [
+    "www.factcheck.org",
+    "review"
+   ],
+   [
+    "en.wikipedia.org",
+    "review"
+   ],
+   [
+    "www.factcheck.org",
+    "review"
+   ]
+  ]
+ },
+ {
+  "id": "9720",
+  "split": "valid",
+  "incorrect": true,
+  "astra": 35,
+  "assisted": 30,
+  "sources": [
+   [
+    "en.wikipedia.org",
+    "review"
+   ]
+  ]
+ },
+ {
+  "id": "1648",
+  "split": "test",
+  "incorrect": false,
+  "astra": 25,
+  "assisted": 12,
+  "sources": [
+   [
+    "en.wikipedia.org",
+    "review"
+   ],
+   [
+    "www.factcheck.org",
+    "review"
+   ],
+   [
+    "en.wikipedia.org",
+    "review"
+   ]
+  ]
+ },
+ {
+  "id": "11063",
+  "split": "test",
+  "incorrect": true,
+  "astra": 98,
+  "assisted": 99,
+  "sources": [
+   [
+    "en.wikipedia.org",
+    "review"
+   ],
+   [
+    "en.wikipedia.org",
+    "review"
+   ],
+   [
+    "en.wikipedia.org",
+    "review"
+   ]
+  ]
+ },
+ {
+  "id": "14256",
+  "split": "valid",
+  "incorrect": false,
+  "astra": 67,
+  "assisted": 56,
+  "sources": [
+   [
+    "en.wikipedia.org",
+    "review"
+   ],
+   [
+    "en.wikipedia.org",
+    "possible conflict"
+   ],
+   [
+    "en.wikipedia.org",
+    "review"
+   ]
+  ]
+ },
+ {
+  "id": "20165",
+  "split": "test",
+  "incorrect": false,
+  "astra": 5,
+  "assisted": 4,
+  "sources": [
+   [
+    "en.wikipedia.org",
+    "review"
+   ],
+   [
+    "en.wikipedia.org",
+    "review"
+   ],
+   [
+    "en.wikipedia.org",
+    "review"
+   ]
+  ]
+ },
+ {
+  "id": "13229",
+  "split": "test",
+  "incorrect": true,
+  "astra": 93,
+  "assisted": 96,
+  "sources": [
+   [
+    "en.wikipedia.org",
+    "review"
+   ],
+   [
+    "www.factcheck.org",
+    "review"
+   ],
+   [
+    "en.wikipedia.org",
+    "review"
+   ]
+  ]
+ },
+ {
+  "id": "12948",
+  "split": "valid",
+  "incorrect": true,
+  "astra": 95,
+  "assisted": 98,
+  "sources": [
+   [
+    "www.factcheck.org",
+    "review"
+   ],
+   [
+    "en.wikipedia.org",
+    "review"
+   ],
+   [
+    "en.wikipedia.org",
+    "review"
+   ]
+  ]
+ },
+ {
+  "id": "12306",
+  "split": "valid",
+  "incorrect": false,
+  "astra": 38,
+  "assisted": 76,
+  "sources": []
+ },
+ {
+  "id": "4003",
+  "split": "test",
+  "incorrect": false,
+  "astra": 13,
+  "assisted": 14,
+  "sources": [
+   [
+    "www.factcheck.org",
+    "review"
+   ]
+  ]
+ },
+ {
+  "id": "20343",
+  "split": "test",
+  "incorrect": true,
+  "astra": 99,
+  "assisted": 100,
+  "sources": [
+   [
+    "en.wikipedia.org",
+    "review"
+   ],
+   [
+    "www.factcheck.org",
+    "review"
+   ],
+   [
+    "www.factcheck.org",
+    "review"
+   ]
+  ]
+ },
+ {
+  "id": "19793",
+  "split": "test",
+  "incorrect": true,
+  "astra": 34,
+  "assisted": 65,
+  "sources": [
+   [
+    "en.wikipedia.org",
+    "review"
+   ],
+   [
+    "en.wikipedia.org",
+    "review"
+   ],
+   [
+    "en.wikipedia.org",
+    "review"
+   ]
+  ]
+ },
+ {
+  "id": "13149",
+  "split": "test",
+  "incorrect": true,
+  "astra": 99,
+  "assisted": 100,
+  "sources": [
+   [
+    "www.factcheck.org",
+    "review"
+   ]
+  ]
+ },
+ {
+  "id": "16633",
+  "split": "test",
+  "incorrect": false,
+  "astra": 4,
+  "assisted": 3,
+  "sources": [
+   [
+    "www.factcheck.org",
+    "review"
+   ],
+   [
+    "en.wikipedia.org",
+    "review"
+   ],
+   [
+    "www.factcheck.org",
+    "review"
+   ]
+  ]
+ },
+ {
+  "id": "11893",
+  "split": "test",
+  "incorrect": true,
+  "astra": 99,
+  "assisted": 99,
+  "sources": [
+   [
+    "en.wikipedia.org",
+    "review"
+   ],
+   [
+    "en.wikipedia.org",
+    "review"
+   ],
+   [
+    "www.factcheck.org",
+    "review"
+   ]
+  ]
+ },
+ {
+  "id": "13731",
+  "split": "test",
+  "incorrect": false,
+  "astra": 6,
+  "assisted": 4,
+  "sources": []
+ },
+ {
+  "id": "3992",
+  "split": "valid",
+  "incorrect": false,
+  "astra": 2,
+  "assisted": 1,
+  "sources": [
+   [
+    "www.factcheck.org",
+    "review"
+   ],
+   [
+    "en.wikipedia.org",
+    "review"
+   ],
+   [
+    "www.factcheck.org",
+    "review"
+   ]
+  ]
+ },
+ {
+  "id": "14290",
+  "split": "valid",
+  "incorrect": false,
+  "astra": 16,
+  "assisted": 12,
+  "sources": [
+   [
+    "www.factcheck.org",
+    "review"
+   ],
+   [
+    "en.wikipedia.org",
+    "review"
+   ],
+   [
+    "www.factcheck.org",
+    "review"
+   ]
+  ]
+ },
+ {
+  "id": "4179",
+  "split": "valid",
+  "incorrect": true,
+  "astra": 89,
+  "assisted": 90,
+  "sources": [
+   [
+    "www.factcheck.org",
+    "review"
+   ],
+   [
+    "en.wikipedia.org",
+    "review"
+   ],
+   [
+    "www.factcheck.org",
+    "review"
+   ]
+  ]
+ },
+ {
+  "id": "2724",
+  "split": "test",
+  "incorrect": false,
+  "astra": 3,
+  "assisted": 2,
+  "sources": [
+   [
+    "www.factcheck.org",
+    "review"
+   ],
+   [
+    "en.wikipedia.org",
+    "review"
+   ],
+   [
+    "en.wikipedia.org",
+    "review"
+   ]
+  ]
+ },
+ {
+  "id": "6864",
+  "split": "valid",
+  "incorrect": false,
+  "astra": 10,
+  "assisted": 8,
+  "sources": [
+   [
+    "www.factcheck.org",
+    "review"
+   ],
+   [
+    "www.factcheck.org",
+    "review"
+   ],
+   [
+    "en.wikipedia.org",
+    "review"
+   ]
+  ]
+ },
+ {
+  "id": "9148",
+  "split": "valid",
+  "incorrect": true,
+  "astra": 97,
+  "assisted": 96,
+  "sources": [
+   [
+    "www.factcheck.org",
+    "review"
+   ],
+   [
+    "en.wikipedia.org",
+    "review"
+   ],
+   [
+    "en.wikipedia.org",
+    "review"
+   ]
+  ]
+ },
+ {
+  "id": "15658",
+  "split": "test",
+  "incorrect": false,
+  "astra": 17,
+  "assisted": 7,
+  "sources": [
+   [
+    "en.wikipedia.org",
+    "review"
+   ],
+   [
+    "en.wikipedia.org",
+    "review"
+   ],
+   [
+    "en.wikipedia.org",
+    "review"
+   ]
+  ]
+ },
+ {
+  "id": "1610",
+  "split": "valid",
+  "incorrect": true,
+  "astra": 72,
+  "assisted": 67,
+  "sources": [
+   [
+    "en.wikipedia.org",
+    "review"
+   ],
+   [
+    "www.factcheck.org",
+    "review"
+   ],
+   [
+    "www.factcheck.org",
+    "review"
+   ]
+  ]
+ },
+ {
+  "id": "2056",
+  "split": "valid",
+  "incorrect": false,
+  "astra": 12,
+  "assisted": 6,
+  "sources": [
+   [
+    "en.wikipedia.org",
+    "review"
+   ],
+   [
+    "en.wikipedia.org",
+    "review"
+   ],
+   [
+    "en.wikipedia.org",
+    "review"
+   ]
+  ]
+ },
+ {
+  "id": "2966",
+  "split": "test",
+  "incorrect": false,
+  "astra": 5,
+  "assisted": 6,
+  "sources": [
+   [
+    "www.factcheck.org",
+    "review"
+   ],
+   [
+    "en.wikipedia.org",
+    "review"
+   ],
+   [
+    "www.factcheck.org",
+    "review"
+   ]
+  ]
+ },
+ {
+  "id": "7882",
+  "split": "valid",
+  "incorrect": false,
+  "astra": 6,
+  "assisted": 2,
+  "sources": [
+   [
+    "en.wikipedia.org",
+    "review"
+   ],
+   [
+    "en.wikipedia.org",
+    "review"
+   ],
+   [
+    "en.wikipedia.org",
+    "review"
+   ]
+  ]
+ },
+ {
+  "id": "15822",
+  "split": "valid",
+  "incorrect": true,
+  "astra": 94,
+  "assisted": 94,
+  "sources": [
+   [
+    "en.wikipedia.org",
+    "review"
+   ],
+   [
+    "en.wikipedia.org",
+    "review"
+   ],
+   [
+    "en.wikipedia.org",
+    "review"
+   ]
+  ]
+ },
+ {
+  "id": "4080",
+  "split": "valid",
+  "incorrect": true,
+  "astra": 94,
+  "assisted": 96,
+  "sources": [
+   [
+    "en.wikipedia.org",
+    "review"
+   ],
+   [
+    "www.factcheck.org",
+    "review"
+   ],
+   [
+    "en.wikipedia.org",
+    "review"
+   ]
+  ]
+ },
+ {
+  "id": "8813",
+  "split": "test",
+  "incorrect": true,
+  "astra": 99,
+  "assisted": 100,
+  "sources": [
+   [
+    "en.wikipedia.org",
+    "review"
+   ],
+   [
+    "en.wikipedia.org",
+    "review"
+   ],
+   [
+    "en.wikipedia.org",
+    "review"
+   ]
+  ]
+ },
+ {
+  "id": "6215",
+  "split": "test",
+  "incorrect": false,
+  "astra": 13,
+  "assisted": 4,
+  "sources": [
+   [
+    "www.factcheck.org",
+    "review"
+   ],
+   [
+    "www.factcheck.org",
+    "review"
+   ],
+   [
+    "www.factcheck.org",
+    "review"
+   ]
+  ]
+ }
+]

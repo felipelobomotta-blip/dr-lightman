@@ -37,10 +37,17 @@ def digest(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
-def rows(folder, excluded):
+def rows(folder, excluded, *, replication=False, previous=()):
     seen = set()
     items = []
-    for split, expected in HASHES.items():
+    files = (
+        {"train": "1d61a85be60d0f607f7d9bd8d59e447c3e91d3bac02fb91b715f5d9ff726e6d3"}
+        if replication
+        else HASHES
+    )
+    for r in previous:
+        seen.update(r[k] for k in ("speaker", "date", "id", "claim"))
+    for split, expected in files.items():
         path = folder / (split + ".csv")
         if digest(path) != expected:
             raise ValueError("Unexpected CSV")
@@ -84,7 +91,7 @@ def rows(folder, excluded):
                     incorrect=row["label"] == "1",
                 )
                 items.append(item)
-    rng = random.Random(231222)
+    rng = random.Random(231223 if replication else 231222)
     rng.shuffle(items)
     selected = []
     for label in [False, True]:
@@ -103,8 +110,8 @@ def rows(folder, excluded):
     return selected
 
 
-def build(folder, excluded):
-    selected = rows(folder, excluded)
+def build(folder, excluded, *, replication=False, previous=()):
+    selected = rows(folder, excluded, replication=replication, previous=previous)
     blind = folder / "blind"
     blind.mkdir(exist_ok=True)
     for i in range(4):
