@@ -1,0 +1,5 @@
+# Timing diagnostic
+
+The first blind readers reported frequent missing target phrases. A check on the early local transcripts showed that some subtitle timestamps were tens of seconds away from speech. The original comparison stays unchanged.
+
+Before computing paired scores, define an additional diagnostic. Fit a time offset per recording from the earlier 11-second-context local pass. Match only alphabetic words against publisher captions, hiding the entire target cue. Require a unique shared phrase of at least five words. Estimate its time within the ASR window from word position, compare with caption midpoint, and allow shifts of four to 180 seconds inside the recording. Use a new audio window with six seconds of padding around the corrected cue. Count how often a separate local pass recovers the publisher number without the alternate in that window. Compare the original short pass on the same subset. Do not change the original score or infer a new win over Astra. The offset uses an approximate speech rate and can fail across edits, pauses, caption errors and multiple broadcasts. This is a diagnostic on previously used data, not a new test.
